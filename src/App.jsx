@@ -148,9 +148,15 @@ function Gallery() {
       }
     }}>{photos[mode].map(([caption, file], i) => <figure key={file}><img src={'/assets/' + file} alt={'Toyota Sienna — ' + caption} loading="lazy" width="1200" height="675" /></figure>)}</div><div className="gallery-controls"><button aria-label="Previous photo" onClick={() => go(Math.max(0, index - 1))} disabled={index === 0}><CaretLeft size={20} /></button><p aria-live="polite">{photos[mode][index]?.[0]} <span>{index + 1} / 3</span></p><button aria-label="Next photo" onClick={() => go(Math.min(2, index + 1))} disabled={index === 2}><CaretRight size={20} /></button></div><div className="gallery-thumbnails">{photos[mode].map(([caption, file], i) => <button key={file} onClick={() => go(i)} aria-label={'Show photo ' + (i + 1)} aria-pressed={index === i}><img src={'/assets/' + file} alt={caption} loading="lazy" /></button>)}</div><div className="viewer-tabs" role="group" aria-label="Vehicle view"><button aria-pressed={mode === 'exterior'} onClick={() => setMode('exterior')}>Exterior</button><button aria-pressed={mode === 'interior'} onClick={() => setMode('interior')}>Interior</button></div><p className="fine-print">Illustrative and Toyota reference images. Vehicle year, color and trim may vary.</p></div>, lang);
 }
+function EliteWordmark() {
+  return <span className="elite-wordmark" translate="no">Jasper<span className="wordmark-lax">LAX</span>elite.com</span>;
+}
+function eliteBrandText(text) {
+  return text.split('JasperLAXelite.com').map((part, index) => <React.Fragment key={index}>{index > 0 && <EliteWordmark />}{part}</React.Fragment>);
+}
 function Upgrade() {
   const lang = useContext(LanguageContext);
-  return translateTree(<section className="upgrade section"><div><h2>Need more than a Sienna?</h2><p className="brand-positioning">{brandCopy[lang].relationship}</p><p>Upgrade your ride with a Cadillac Escalade. Traveling with a group? Discover more vehicle options at Jasperlimo.com.</p></div><div><Link href="https://jasperlimo.com" external>Explore more rides</Link><span className="link-caption">Jasperlimo.com</span></div><a className="upgrade-banner" href="https://jasperlimo.com" {...ext} aria-label="Jasperlimo.com"><img src="/assets/jasperlimo-introduction.webp" alt="Jasper Limousine Service — Mercedes-Benz sedan and Cadillac Escalade in Los Angeles" width="2138" height="476" loading="lazy" /></a></section>, lang);
+  return translateTree(<section className="upgrade section"><div><h2>Need more than a Sienna?</h2><p className="brand-positioning">{eliteBrandText(brandCopy[lang].relationship.replaceAll('Jasperlimo.com', 'JasperLAXelite.com'))}</p><p>{eliteBrandText(translate('Upgrade your ride with a Cadillac Escalade. Traveling with a group? Discover more vehicle options at JasperLAXelite.com.', lang))}</p></div><div><Link href="https://jasperlaxelite.com/" external>Explore more rides</Link><a className="link-caption elite-brand-link" href="https://jasperlaxelite.com/" {...ext} aria-label="JasperLAXelite.com"><EliteWordmark /></a></div><a className="upgrade-banner" href="https://jasperlaxelite.com/" {...ext} aria-label="JasperLAXelite.com"><img src="/assets/jasperlimo-introduction.webp" alt="Jasper Limousine Service — Mercedes-Benz sedan and Cadillac Escalade in Los Angeles" width="2138" height="476" loading="lazy" /></a></section>, lang);
 }
 function Home({
   onBook

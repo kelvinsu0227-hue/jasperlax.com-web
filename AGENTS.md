@@ -116,3 +116,11 @@ Owner pricing update, 2026-10-21: Los Angeles private day charter is USD480 for1
 2026-11-24 owner requests switching JasperLAX Moovs to Jasperlimo's account. Target verified from https://www.jasperlimo.com/ booking link: https://customer.moovs.app/jasper-limousine-service/new/info. Supersedes old limomoli-inc account requirement. Centralize new/info, iframe and user/orders in src/booking-url.mjs; apply to hero, toolbar, shared booking modal, home/route/city/book embeds and My Booking across locales. Preserve website return controls, brand copy, prices and policies. This changes website routing only, not historical orders or Moovs backend settings. Local change; publication still requires explicit authorization.
 
 2026-11-24 owner explicitly authorizes saving and publishing the shared Jasperlimo Moovs account switch as Web1.4.5 to the original production target.
+
+2026-12-01 homepage upgrade referral: owner requests the selected Need more than a Sienna section link to https://jasperlaxelite.com/. Update both CTA and banner links, accessible label and displayed domain in all five locales. Scope is this homepage section; keep other referrals and Moovs account unchanged. Local only, not authorized for publication.
+
+2026-12-01 homepage elite referral wordmark: display JasperLAXelite.com using the existing site logo treatment (bold dark text, blue LAX with -8deg slant), including inline mentions and linked CTA caption. Preserve domain spelling and all locale translations. Local only.
+
+2026-12-01 elite wordmark color correction: LAX in the homepage JasperLAXelite.com referral wordmarks uses dark gold #745631, verified from the live jasperlaxelite.com header computed color rgb(116,86,49). This supersedes the blue treatment for elite referrals only; main JasperLAX logo remains blue.
+
+2026-12-01 owner explicitly authorizes saving and publishing the Elite homepage referral and dark-gold wordmarks as Web1.4.6 to the original jasperlax.com production target.
