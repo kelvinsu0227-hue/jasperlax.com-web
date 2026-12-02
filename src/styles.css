@@ -246,3 +246,19 @@ dialog.booking-portal>iframe{display:block;flex:1;min-height:0;width:100%;border
 .tourism-membership-copy>a:hover{text-decoration:underline}
 .about-contact>.tourism-membership{max-width:750px;margin:28px 0 36px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
 @media(max-width:700px){.tourism-membership-row{flex-direction:column;align-items:flex-start;gap:12px}.tourism-membership-logo{flex-basis:auto}.tourism-membership-logo img{width:150px}}
+
+.company-websites{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:28px;min-width:0}
+.company-websites>h3{font-size:16px;margin-bottom:20px}
+.company-websites-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.company-website>a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:20px;font-weight:700;letter-spacing:-.03em}
+.company-website>a>span:last-child{font-size:16px;color:var(--blue)}
+.company-website>a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer .company-website p{margin-top:4px;font-size:14px;line-height:1.65;max-width:360px}
+@media(max-width:700px){.company-websites-grid{grid-template-columns:1fr;gap:20px}.company-websites>h3{margin-bottom:12px}}
+
+.footer-affiliations{grid-column:1/-1;display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:40px;border-top:1px solid var(--rule);padding-top:24px;min-width:0}
+.footer-affiliations>.tourism-membership,.footer-affiliations>.company-websites{margin-top:0;padding-top:0;border-top:0;grid-column:auto;min-width:0}
+.footer-affiliations .company-websites-grid{gap:24px}
+.footer-affiliations .company-websites>h3{font-size:13px;margin-bottom:12px}
+.footer-affiliations .company-website>a{font-size:18px}
+@media(max-width:1000px){.footer-affiliations{grid-template-columns:1fr;gap:28px}}

@@ -128,3 +128,9 @@ Owner pricing update, 2026-10-21: Los Angeles private day charter is USD480 for1
 2026-12-02 owner confirms Los Angeles Tourism membership and approves visual proposal for LOCAL implementation: official colorful logo and discoverlosangeles.com external links below shared footer company description on all pages and in About company introduction, all five locales. Use Member of wording, not certification or endorsement. Official SVG source: https://www.discoverlosangeles.com/themes/custom/dla/dla_logo_gradient.svg . No publication authorized.
 
 2026-12-02 owner explicitly authorizes saving and publishing the Los Angeles Tourism membership update as Web1.4.7 to the original jasperlax.com target.
+
+2026-12-02 owner requests all three company websites at the very bottom of the shared footer: JasperLAXelite.com (Escalade ESV Los Angeles chauffeur service), Jasperlimo.com (luxury sedan/SUV/group transportation), JasperAsia.com (Japan, South Korea and China airport transfers/private car service). Add brief localized descriptions in five languages, external links, desktop three columns/mobile stacked. Preserve Elite dark-gold LAX branding. Local only pending publication authorization.
+
+2026-12-02 footer layout correction: place membership and other company websites together in one shared row above the language selector (membership left, company sites right on desktop; stack on smaller screens). Supersedes placing company sites below languages. Local only.
+
+2026-12-02 owner authorizes publishing company website footer links and membership-aligned layout as Web1.4.8 to original production.
