@@ -234,3 +234,15 @@ dialog.booking-portal>iframe{display:block;flex:1;min-height:0;width:100%;border
 .elite-brand-link{margin-top:8px;font-size:24px;line-height:1.2}
 
 .elite-wordmark .wordmark-lax{color:#745631}
+
+/* Owner-confirmed Los Angeles Tourism membership, shared across locales. */
+.tourism-membership{margin-top:24px;padding-top:20px;border-top:1px solid var(--rule);text-align:left}
+.tourism-membership-label{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--muted);margin-bottom:12px}
+.tourism-membership-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.tourism-membership-logo{display:block;flex:0 0 140px}
+.tourism-membership-logo img{width:140px;height:auto}
+.tourism-membership-copy{display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5}
+.tourism-membership-copy>a{color:var(--blue);min-height:44px;display:inline-flex;align-items:center;gap:5px}
+.tourism-membership-copy>a:hover{text-decoration:underline}
+.about-contact>.tourism-membership{max-width:750px;margin:28px 0 36px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+@media(max-width:700px){.tourism-membership-row{flex-direction:column;align-items:flex-start;gap:12px}.tourism-membership-logo{flex-basis:auto}.tourism-membership-logo img{width:150px}}

@@ -124,3 +124,7 @@ Owner pricing update, 2026-10-21: Los Angeles private day charter is USD480 for1
 2026-12-01 elite wordmark color correction: LAX in the homepage JasperLAXelite.com referral wordmarks uses dark gold #745631, verified from the live jasperlaxelite.com header computed color rgb(116,86,49). This supersedes the blue treatment for elite referrals only; main JasperLAX logo remains blue.
 
 2026-12-01 owner explicitly authorizes saving and publishing the Elite homepage referral and dark-gold wordmarks as Web1.4.6 to the original jasperlax.com production target.
+
+2026-12-02 owner confirms Los Angeles Tourism membership and approves visual proposal for LOCAL implementation: official colorful logo and discoverlosangeles.com external links below shared footer company description on all pages and in About company introduction, all five locales. Use Member of wording, not certification or endorsement. Official SVG source: https://www.discoverlosangeles.com/themes/custom/dla/dla_logo_gradient.svg . No publication authorized.
+
+2026-12-02 owner explicitly authorizes saving and publishing the Los Angeles Tourism membership update as Web1.4.7 to the original jasperlax.com target.
