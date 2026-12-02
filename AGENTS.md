@@ -134,3 +134,9 @@ Owner pricing update, 2026-10-21: Los Angeles private day charter is USD480 for1
 2026-12-02 footer layout correction: place membership and other company websites together in one shared row above the language selector (membership left, company sites right on desktop; stack on smaller screens). Supersedes placing company sites below languages. Local only.
 
 2026-12-02 owner authorizes publishing company website footer links and membership-aligned layout as Web1.4.8 to original production.
+
+2026-12-02 local footer refinement: four websites including JasperLAX.com in equal-width left columns; tourism membership standalone right column; top-align headings, shorten all five-language descriptions and tighten spacing. Tablet/mobile use responsive stacking. Not yet authorized for publication.
+
+2026-12-02 add OpenEastTravel.com as fifth equal-width website, with concise five-language description of private journeys in Japan, China and South Korea verified on its homepage. Keep membership separate on right. Local only.
+
+2026-12-02 owner authorizes saving and publishing five-site footer with separate right-side membership as Web1.4.9.

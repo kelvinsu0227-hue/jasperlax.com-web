@@ -1,19 +1,21 @@
 import React, {useContext} from 'react';
 import {LanguageContext} from './i18n.jsx';
 const copy = {
- en: ['Our other websites', 'Private Cadillac Escalade ESV transfers and chauffeur service in Los Angeles.', 'Luxury transportation, with sedan, SUV and group travel options.', 'Airport transfers and private car service in Japan, South Korea and China.'],
- zh: ['我们的其他网站', '洛杉矶 Cadillac Escalade ESV 私人接送与高端用车服务。', '豪华用车服务，提供轿车、SUV 及团队出行选择。', '日本、韩国和中国的机场接送与私人包车服务。'],
- es: ['Nuestros otros sitios web', 'Traslados privados y servicio con chófer en Cadillac Escalade ESV en Los Ángeles.', 'Transporte de lujo con opciones de sedán, SUV y viajes en grupo.', 'Traslados al aeropuerto y servicio de coche privado en Japón, Corea del Sur y China.'],
- ja: ['その他の運営サイト', 'ロサンゼルスでの Cadillac Escalade ESV によるプライベート送迎。', 'セダン、SUV、団体向け車両を提供する高級送迎サービス。', '日本・韓国・中国の空港送迎とプライベートチャーター。'],
- ko: ['다른 운영 웹사이트', '로스앤젤레스 Cadillac Escalade ESV 전용 이동 및 기사 서비스.', '세단, SUV 및 단체 이동을 위한 고급 차량 서비스.', '일본, 한국, 중국의 공항 이동 및 전용 차량 서비스.']
+ en: ['Our websites', 'Toyota Sienna airport transfers to & from LAX.', 'Los Angeles Escalade ESV chauffeur service.', 'Luxury sedans, SUVs and group travel.', 'Japan, Korea & China airport transfers and private rides.', 'Private journeys in Japan, China and South Korea.'],
+ zh: ['我们的网站', 'Toyota Sienna 私人机场接送，往返 LAX。', '洛杉矶 Escalade ESV 高端接送。', '豪华轿车、SUV 与团队用车。', '日本、韩国、中国机场接送与包车。', '日本、中国与韩国私人定制旅行。'],
+ es: ['Nuestros sitios web', 'Traslados Toyota Sienna hacia y desde LAX.', 'Escalade ESV con chófer en Los Ángeles.', 'Sedanes, SUV y transporte de lujo para grupos.', 'Traslados y coche privado en Japón, Corea y China.', 'Viajes privados por Japón, China y Corea del Sur.'],
+ ja: ['運営サイト', 'Toyota Sienna による LAX 空港送迎。', 'ロサンゼルスの Escalade ESV 高級送迎。', '高級セダン・SUV・団体送迎。', '日本・韓国・中国の空港送迎と貸切車。', '日本・中国・韓国のプライベート旅行。'],
+ ko: ['운영 웹사이트', 'Toyota Sienna LAX 공항 이동.', '로스앤젤레스 Escalade ESV 고급 이동.', '고급 세단, SUV 및 단체 이동.', '일본·한국·중국 공항 이동 및 전용 차량.', '일본·중국·한국 맞춤 프라이빗 여행.']
 };
 export default function CompanyWebsites() {
  const lang = useContext(LanguageContext);
  const [title, ...descriptions] = copy[lang] || copy.en;
  const sites = [
+  ['https://jasperlax.com/', <span className="elite-wordmark">Jasper<span className="wordmark-lax main-site-lax">LAX</span>.com</span>],
   ['https://jasperlaxelite.com/', <span className="elite-wordmark">Jasper<span className="wordmark-lax">LAX</span>elite.com</span>],
   ['https://jasperlimo.com/', 'Jasperlimo.com'],
-  ['https://jasperasia.com/', 'JasperAsia.com']
+  ['https://jasperasia.com/', 'JasperAsia.com'],
+  ['https://openeasttravel.com/', 'OpenEastTravel.com']
  ];
  return <section className="company-websites" aria-label={title}>
   <h3>{title}</h3>

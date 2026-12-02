@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.8",
-  "version": "1.4.8",
+  "name": "JasperLAX.com Web 1.4.9",
+  "version": "1.4.9",
   "release_date": "2026-12-02",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -33,9 +33,10 @@
     "All booking embeds, one-click portals and My Booking now use the shared Jasperlimo jasper-limousine-service Moovs account; website return controls retained",
     "Homepage upgrade referral links to JasperLAXelite.com with matching dark-gold LAX wordmarks across five languages",
     "Official Los Angeles Tourism membership logo and external links in all page footers and About introductions across five languages",
-    "Three company websites with localized introductions beside tourism membership in the shared footer"
+    "Three company websites with localized introductions beside tourism membership in the shared footer",
+    "Five equal-width company website introductions including OpenEastTravel, with separate right-side tourism membership and compact spacing"
   ],
-  "revision": 9,
+  "revision": 10,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",
