@@ -140,3 +140,7 @@ Owner pricing update, 2026-10-21: Los Angeles private day charter is USD480 for1
 2026-12-02 add OpenEastTravel.com as fifth equal-width website, with concise five-language description of private journeys in Japan, China and South Korea verified on its homepage. Keep membership separate on right. Local only.
 
 2026-12-02 owner authorizes saving and publishing five-site footer with separate right-side membership as Web1.4.9.
+
+2026-12-04 owner authorizes publishing the updated LAX pickup and drop-off guide and the Disneyland transportation guide to the original JasperLAX.com production site. Verify the guides and Anaheim quote link after release. Google Ads is outside the release scope.
+
+The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. For prebooked JasperLAX curbside pickup, use the designated LAX passenger pickup area. After collecting bags, send the driver the terminal and white pickup-column number and wait at the confirmed column. Use the published Orange County $119 starting rate as a budget reference, with a separate final Anaheim quote. Jasper Limousine Service can arrange a 15-seat Sprinter including the driver, up to 14 passengers, subject to availability and luggage fit.

@@ -27,7 +27,20 @@ for (const route of paths) {
   assert.equal((html.match(/rel="canonical"/g)||[]).length,1,`${route}: exactly one canonical`);
   assert.ok(html.includes(`rel="canonical" href="https://jasperlax.com${route}"`),`${route}: self canonical, never the other brand`);
   assert.ok(html.includes(`href="${localePath('/book/',parseLocale(route).lang)}"`),`${route}: booking discoverable without JavaScript`);
-  for(const [code] of languages) assert.ok(html.includes(`href="${localePath(parseLocale(route).path,code)}" lang="${code}"`),`${route}: crawlable language alternative ${code}`);
+  const {path,lang}=parseLocale(route);
+  for(const [code] of languages) {
+    assert.ok(html.includes(`href="${localePath(path,code)}" lang="${code}"`),`${route}: crawlable language link ${code}`);
+    const hreflang = code === 'zh' ? 'zh-Hans' : code;
+    assert.ok(html.includes(`rel="alternate" hreflang="${hreflang}" href="https://jasperlax.com${localePath(path,code)}"`), `${route}: actual localized alternate ${code}`);
+  }
+  if (path === '/guides/lax-to-disneyland/') {
+    const article=graph['@graph'].find(item=>item['@type']==='Article');
+    assert.equal(article?.inLanguage,lang,`${route}: structured article language`);
+    assert.ok(html.includes(`id="disneyland-guide-title">${article.headline}</h1>`),`${route}: article/schema headline parity`);
+    assert.equal(article.headline==='How to Get from LAX to Disneyland',lang==='en',`${route}: no English headline fallback`);
+    assert.ok(html.includes(`href="${localePath('/routes/anaheim-lax/',lang)}"`),`${route}: local Anaheim route`);
+    assert.match(html, /119[\s\S]+Sprinter/, `${route}: Sienna reference price and group vehicle`);
+  }
   const webpage=graph['@graph'].find(item=>item['@type']==='WebPage');
   assert.equal(webpage.url,`https://jasperlax.com${route}`,`${route}: structured page identity`);
   const organization=graph['@graph'].find(item=>item['@type']==='Organization');
@@ -58,7 +71,6 @@ for (const route of paths) {
   }
   assert.ok(!html.includes('$79'), 'No old unconfirmed rate');
   assert.ok(!html.includes('$XX'), 'Latest approved starting rates replace placeholders');
-  assert.ok(html.includes('hreflang="ko"')&&html.includes('hreflang="zh-Hans"'), 'Language alternates');
   assert.ok(!html.includes('sketchfab.com'), '360 viewer removed');
   if (/\/routes\/[^/]+\/$/.test(route) && !/\/(irvine|anaheim|pasadena)-lax\/$/.test(route)) {
     assert.ok(html.includes('class="route-booking"'),`${route}: embedded booking position`);
@@ -68,6 +80,16 @@ for (const route of paths) {
     assert.match(html, /<strong>\$.*?(99|119|129).*?<\/strong>/s,`${route}: starting price with dollar symbol`);
   }
 }
+for (const [lang] of languages) {
+  for (const page of ['/lax-pickup-guide/', '/routes/anaheim-lax/']) {
+    const url=localePath(page,lang);
+    const html=readFileSync(`dist/client${url}index.html`, 'utf8');
+    assert.ok(html.includes(`href="${localePath('/guides/lax-to-disneyland/',lang)}"`), `${url}: crawlers can discover the localized Disneyland guide`);
+  }
+  const html=readFileSync(`dist/client${localePath('/lax-pickup-guide/',lang)}index.html`, 'utf8');
+  assert.ok(html.includes('LAX-it'), `${lang}: contains updated curbside meeting information`);
+}
+assert.match(readFileSync('dist/client/lax-pickup-guide/index.html','utf8'), /<h1>LAX Airport Pickup &amp; Drop-Off Guide<\/h1>/);
 const home=readFileSync('dist/client/index.html','utf8');
 assert.ok(home.indexOf('sienna-exterior-3.jpg')<home.indexOf('sienna-business-v3.webp')&&home.indexOf('sienna-business-v3.webp')<home.indexOf('sienna-family-v2.webp'),'Exterior road / business / family order');
 assert.ok(home.includes('Which areas do you serve?') && home.includes('Riverside'), 'FAQ is prerendered');
