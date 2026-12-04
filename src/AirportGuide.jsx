@@ -2,6 +2,7 @@ import {useContext} from 'react';
 import {LanguageContext,translateTree} from './i18n.jsx';
 import {ArrowRight,WhatsappLogo,ChatText} from '@phosphor-icons/react';
 import {disneylandGuidePath} from './DisneylandGuide.jsx';
+import {FamilyGuideLink} from './FamilyGuide.jsx';
 
 import {airportGuideCopy} from './airport-guide-copy.js';
 
@@ -66,7 +67,7 @@ export default function AirportGuide({onBook,Book,faq}) {
       <div className="buffer-example"><h3>Need extra time? Add buffer time.</h3><p>Domestic arrival example</p><div className="buffer-equation"><div><strong>30 min</strong><span>Buffer time</span></div><b>+</b><div><strong>30 min</strong><span>Free waiting</span></div><b>=</b><div className="buffer-total"><strong>60 min</strong><span>Total after landing</span></div></div></div><p className="buffer-note">Please note: Buffer time delays your chauffeur’s airport arrival. Your chauffeur will not be on standby at the airport before the buffer period ends. For example, with a 30-minute buffer, your chauffeur arrives 30 minutes after actual landing, and your complimentary waiting period then begins.</p><p className="guide-fee">After your complimentary waiting period and any agreed buffer time, additional waiting costs $15 per 15 minutes.</p>
     </section>
     <section className="guide-section" id="guide-departures"><span className="eyebrow">03 / DEPARTURES</span><h2>{copy.dropOff}</h2><p className="guide-intro">{copy.dropOffText}</p><ol className="departure-flow"><li><span>01</span><h3>Ready 15 minutes early</h3><p>Your chauffeur arrives 15 minutes before your reservation time and waits on standby.</p></li><li><span>02</span><h3>15 minutes to get ready</h3><p>Free waiting starts at your scheduled pickup time. Extra waiting is $15 per 15 minutes.</p></li><li><span>03</span><h3>Your airline’s terminal</h3><p>Your chauffeur drops you at your airline’s designated terminal. Extra stops are priced by added distance and time.</p></li></ol></section>
-    <section className="guide-section"><h2>Your pickup questions.</h2>{faq}</section>
+    <section className="guide-section"><h2>Your pickup questions.</h2>{faq}<FamilyGuideLink/></section>
     <section className="guide-section"><h2>{copy.anaheim}</h2><a className="text-link" href={disneylandGuidePath}>{copy.disneyTitle}<ArrowRight size={18}/></a></section>
     <section className="guide-help"><div><h2>Need a hand?</h2><p>Text / WhatsApp: +1 (626) 704-2786</p></div><div><a className="text-link" href="sms:+16267042786">Text our team<ArrowRight size={18}/></a><a className="primary" href="https://wa.me/16267042786" target="_blank" rel="noopener noreferrer"><WhatsappLogo size={22}/>Chat on WhatsApp</a><Book onBook={onBook}/></div></section>
   </main>,lang);

@@ -19,6 +19,7 @@ import CityPlanning from './CityPlanning.jsx';
 import {routeDescription} from './search-metadata.js';
 import AirportGuide, {airportGuideMetadata} from './AirportGuide.jsx';
 import DisneylandGuide, {disneylandGuidePath, disneylandGuideMetadata} from './DisneylandGuide.jsx';
+import FamilyGuide, {familyGuidePath, familyGuideMetadata} from './FamilyGuide.jsx';
 import {airportGuideCopy} from './airport-guide-copy.js';
 import {faqGroups} from './faq.js';
 export {questions,guideQuestions} from './faq.js';
@@ -38,7 +39,7 @@ export const config = {
 };
 export const routes = [['los-angeles-lax', 'Los Angeles', 99], ['orange-county-lax', 'Orange County', 119], ['san-bernardino-lax', 'San Bernardino', 129], ['riverside-lax', 'Riverside', 129]];
 export const basePaths = ['/', '/routes/', ...routes.map(([s]) => `/routes/${s}/`), ...cityRoutes.map(([s]) => `/routes/${s}/`), '/book/', '/my-booking/', '/toyota-sienna/', '/faq/', '/lax-pickup-guide/', '/about/', '/contact/', '/policies/', '/privacy/'];
-basePaths.push('/tour-charter/', disneylandGuidePath);
+basePaths.push('/tour-charter/', disneylandGuidePath, familyGuidePath);
 export const paths = languages.flatMap(([lang]) => basePaths.map(path => localePath(path, lang)));
 export function metadata(fullPath) {
   const {
@@ -46,6 +47,7 @@ export function metadata(fullPath) {
     lang
   } = parseLocale(fullPath);
   if(path === disneylandGuidePath) return disneylandGuideMetadata(lang);
+  if(path === familyGuidePath) return familyGuideMetadata(lang);
   if(path === '/lax-pickup-guide/') return airportGuideMetadata(lang);
   if(path==='/tour-charter/') return {title:`${tourCopy[lang].title} | JasperLAX.com`,description:tourCopy[lang].description};
   const r = [...routes,...cityRoutes].find(([s]) => path === `/routes/${s}/`);
@@ -182,6 +184,7 @@ function Page({
   const r = routes.find(([s]) => path === `/routes/${s}/`);
   const city=cityRoutes.find(([slug])=>path===`/routes/${slug}/`);
   if(path === disneylandGuidePath) return <DisneylandGuide/>;
+  if(path === familyGuidePath) return <FamilyGuide/>;
   if(path==='/tour-charter/') return <TourCharter/>;
   if(path==='/about/'||path==='/contact/') return <AboutContact contact={path==='/contact/'}/>;
   if(city){

@@ -1,6 +1,7 @@
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
+import {FamilyGuideLink} from './FamilyGuide.jsx';
 import {disneylandGuideCopy} from './disneyland-guide-copy.js';
 
 export const disneylandGuidePath = '/guides/lax-to-disneyland/';
@@ -61,7 +62,8 @@ export default function DisneylandGuide() {
         <ul className="travel-checklist">
           {copy.checklist.map(([title, body]) => <li key={title}><strong>{title}</strong>{' '}{body}</li>)}
         </ul>
-        <a className="text-link" href={pickup}>{copy.pickupGuide}<ArrowRight size={17}/></a>
+        <p><a className="text-link" href={pickup}>{copy.pickupGuide}<ArrowRight size={17}/></a></p>
+        <FamilyGuideLink/>
       </section>
       <section className="guide-section" aria-labelledby="anaheim-private-transfer">
         <h2 id="anaheim-private-transfer">{copy.bookingTitle}</h2>

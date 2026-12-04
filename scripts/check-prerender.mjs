@@ -41,6 +41,14 @@ for (const route of paths) {
     assert.ok(html.includes(`href="${localePath('/routes/anaheim-lax/',lang)}"`),`${route}: local Anaheim route`);
     assert.match(html, /119[\s\S]+Sprinter/, `${route}: Sienna reference price and group vehicle`);
   }
+  if (path === '/guides/lax-airport-transfers-with-kids/') {
+    const article=graph['@graph'].find(item=>item['@type']==='Article');
+    assert.equal(article?.inLanguage,lang,`${route}: structured article language`);
+    assert.ok(html.includes(`id="family-guide-title">${article.headline}</h1>`),`${route}: article/schema headline parity`);
+    assert.equal(article.headline==='LAX Airport Transfers with Kids',lang==='en',`${route}: no English headline fallback`);
+    assert.match(html, /id="family-seat-title"[\s\S]+?<strong>[^<]*35[^<]*<\/strong>/, `${route}: published seat fee`);
+    assert.ok(html.includes(`class="primary" href="${localePath('/contact/',lang)}"`),`${route}: existing contact page`);
+  }
   const webpage=graph['@graph'].find(item=>item['@type']==='WebPage');
   assert.equal(webpage.url,`https://jasperlax.com${route}`,`${route}: structured page identity`);
   const organization=graph['@graph'].find(item=>item['@type']==='Organization');
@@ -85,6 +93,11 @@ for (const [lang] of languages) {
     const url=localePath(page,lang);
     const html=readFileSync(`dist/client${url}index.html`, 'utf8');
     assert.ok(html.includes(`href="${localePath('/guides/lax-to-disneyland/',lang)}"`), `${url}: crawlers can discover the localized Disneyland guide`);
+  }
+  for (const page of ['/lax-pickup-guide/', '/guides/lax-to-disneyland/']) {
+    const url=localePath(page,lang);
+    const html=readFileSync(`dist/client${url}index.html`, 'utf8');
+    assert.ok(html.includes(`href="${localePath('/guides/lax-airport-transfers-with-kids/',lang)}"`), `${url}: links to localized family guide`);
   }
   const html=readFileSync(`dist/client${localePath('/lax-pickup-guide/',lang)}index.html`, 'utf8');
   assert.ok(html.includes('LAX-it'), `${lang}: contains updated curbside meeting information`);
