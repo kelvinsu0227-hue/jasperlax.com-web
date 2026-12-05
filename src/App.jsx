@@ -21,6 +21,7 @@ import {routeDescription} from './search-metadata.js';
 import AirportGuide, {airportGuideMetadata} from './AirportGuide.jsx';
 import DisneylandGuide, {disneylandGuidePath, disneylandGuideMetadata} from './DisneylandGuide.jsx';
 import SanDiegoTransfer, {sanDiegoLabel, sanDiegoMetadata, sanDiegoPath, sanDiegoPrice} from './SanDiegoTransfer.jsx';
+import SanDiegoGuide, {sanDiegoGuideMetadata, sanDiegoGuidePaths} from './SanDiegoGuide.jsx';
 import DisneylandTrip, {DisneylandTripLinks, disneylandTripMetadata, tripPaths} from './DisneylandTrips.jsx';
 import {disneylandHomeLabels} from './disneyland-trip-copy.js';
 import FamilyGuide, {familyGuidePath, familyGuideMetadata} from './FamilyGuide.jsx';
@@ -43,7 +44,7 @@ export const config = {
 };
 export const routes = [['los-angeles-lax', 'Los Angeles', 99], ['orange-county-lax', 'Orange County', 119], ['san-bernardino-lax', 'San Bernardino', 129], ['riverside-lax', 'Riverside', 129]];
 export const basePaths = ['/', '/routes/', ...routes.map(([s]) => `/routes/${s}/`), ...cityRoutes.map(([s]) => `/routes/${s}/`), '/book/', '/my-booking/', '/toyota-sienna/', '/faq/', '/lax-pickup-guide/', '/about/', '/contact/', '/policies/', '/privacy/'];
-basePaths.push('/tour-charter/', disneylandGuidePath, familyGuidePath, ...Object.values(tripPaths), sanDiegoPath);
+basePaths.push('/tour-charter/', disneylandGuidePath, familyGuidePath, ...Object.values(tripPaths), sanDiegoPath, ...Object.values(sanDiegoGuidePaths));
 export const paths = languages.flatMap(([lang]) => basePaths.map(path => localePath(path, lang)));
 export function metadata(fullPath) {
   const {
@@ -51,6 +52,8 @@ export function metadata(fullPath) {
     lang
   } = parseLocale(fullPath);
   if(path === sanDiegoPath) return sanDiegoMetadata(lang);
+  const sanDiegoGuide = sanDiegoGuideMetadata(path,lang);
+  if(sanDiegoGuide) return sanDiegoGuide;
   if(path === '/routes/anaheim-lax/') return {title:`${disneyTransfer[lang].title} | JasperLAX.com`,description:`${disneyTransfer[lang].price}. ${disneyTransfer[lang].intro} ${disneyTransfer[lang].terms}`};
   if(path === disneylandGuidePath) return disneylandGuideMetadata(lang);
   if(path === familyGuidePath) return familyGuideMetadata(lang);
@@ -208,6 +211,7 @@ function Page({
   if(path === disneylandGuidePath) return <DisneylandGuide/>;
   if(path === familyGuidePath) return <FamilyGuide/>;
   if(path === sanDiegoPath) return <SanDiegoTransfer/>;
+  if(Object.values(sanDiegoGuidePaths).includes(path)) return <SanDiegoGuide path={path}/>;
   if(Object.values(tripPaths).includes(path)) return <DisneylandTrip path={path}/>;
   if(path==='/tour-charter/') return <TourCharter/>;
   if(path==='/about/'||path==='/contact/') return <AboutContact contact={path==='/contact/'}/>;

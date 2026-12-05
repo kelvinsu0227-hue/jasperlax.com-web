@@ -1,8 +1,9 @@
 import {useContext} from 'react';
-import {WhatsappLogo} from '@phosphor-icons/react';
+import {ArrowRight, WhatsappLogo} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
 import {contactNumber} from './transfer-quote.mjs';
+import {sanDiegoGuideCopy, sanDiegoGuidePaths} from './san-diego-guide-copy.js';
 
 export const sanDiegoPath = '/routes/san-diego-lax/';
 export const sanDiegoPrice = 339;
@@ -120,5 +121,10 @@ export default function SanDiegoTransfer() {
       <p>{c.familyText}</p>
       <FamilyGuideLink/>
     </section>
+    <nav className="guide-jumps" aria-label={c.downtown}>
+      {Object.entries(sanDiegoGuidePaths).map(([key,path]) =>
+        <a key={path} href={localePath(path,lang)}>{sanDiegoGuideCopy[lang][key].title}<ArrowRight size={17} aria-hidden="true"/></a>
+      )}
+    </nav>
   </main>;
 }
