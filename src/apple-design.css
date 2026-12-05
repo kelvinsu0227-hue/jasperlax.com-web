@@ -1,0 +1,133 @@
+/* Local Apple Design review: calm hierarchy, legible type and immediate feedback. */
+:root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','DM Sans',sans-serif;--muted:#5f636c;--rule:#e3e5e9}
+h1,h2,.hero-slogan{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:650;letter-spacing:-.035em;line-height:1.1;text-wrap:balance}
+.header{border-bottom:1px solid var(--rule)}
+.primary,.quote-secondary,.mobile-booking-launch{border-radius:12px;transition:background-color 160ms ease,transform 120ms ease;touch-action:manipulation}
+.primary:hover{transform:none}
+.primary:active,.quote-secondary:active,.mobile-booking-launch:active,.bottom-toolbar button:active{transform:scale(.97);transition-duration:60ms}
+:where(a,button,select,summary):focus-visible{outline:3px solid #005cf5;outline-offset:4px}
+.language-control select{border-radius:10px;background:#f5f6f8}
+.faq-tab-list button{min-height:44px}
+.faq-list summary{min-height:44px;font-size:1rem!important}
+.faq-list p{font-size:.9375rem!important;line-height:1.7}
+.route-row{padding:18px 16px;border-radius:12px;border-bottom:0;transition:background-color 160ms ease;min-height:82px}
+.route-row+.route-row{border-top:1px solid var(--rule)}
+.route-row:hover,.route-row:focus-visible{background:#f1f5fc}
+.route-row:active{background:#e5edfb}
+.route-row .city{font-size:1.125rem;font-weight:600;line-height:1.45}
+.route-row strong{font-variant-numeric:tabular-nums}
+.route-list{border:1px solid var(--rule);border-radius:18px;padding:4px;background:#fff}
+.service-overview{background:#f7f8fa}
+.service-facts{gap:24px}.service-facts>div{border:0;padding-top:0}
+.service-facts dt{font-size:1rem}.service-facts dd{line-height:1.65}
+.gallery-strip,.upgrade-banner img{border-radius:18px}
+.booking-instructions,.fee-summary,.before-booking-quote{border-radius:16px}
+.breadcrumb{margin-bottom:28px;line-height:1.6}
+.disney-transfer-hero h1{letter-spacing:-.035em}
+.disney-direction-actions .secondary{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--blue);border-radius:12px;color:var(--blue);font-weight:600;min-height:54px}
+.booking-portal-back,.mobile-booking-close{border-radius:10px;background:#f0f5ff;padding:10px 16px}
+@media(min-width:701px){
+ .hero-quote .hero-slogan{font-size:clamp(44px,4.8vw,72px);line-height:1.04;letter-spacing:-.045em}
+ .hero-quote h1.hero-intro{font-size:clamp(18px,1.6vw,24px);line-height:1.45;font-weight:450;letter-spacing:-.015em;margin-top:20px}
+ .hero-quote .hero-price{font-size:64px;letter-spacing:-.045em;margin-top:20px}
+ .hero-quote .quote-actions>a{flex:1;padding:14px 12px}
+ .routes-section{gap:clamp(32px,5vw,80px)}
+ .routes-section h2{font-size:clamp(36px,4vw,54px)}
+}
+@media(max-width:700px){
+ :root{--gutter:20px}
+ .hero-quote .hero-copy{padding:0 20px}
+ .hero-quote .hero-slogan{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-weight:650;font-size:44px;letter-spacing:-.045em;line-height:1.05}
+ .hero-quote h1.hero-intro{font-weight:450;font-size:17px;line-height:1.5;letter-spacing:-.015em}
+ .hero-quote .quote-price-explanation{font-size:15px;line-height:1.6}
+ .hero-quote .quote-rate-note{font-size:13px;line-height:1.6}
+ .hero-quote .quote-actions>a{font-size:14px;min-height:54px;border-radius:12px}
+ .hero-quote .service-areas{margin:14px 20px 22px;font-size:12px;line-height:1.6}
+ .section{padding:36px 20px}
+ .route-row{padding:14px 10px;gap:10px}
+ .route-row .city{font-size:16px}
+ .route-row strong{font-size:20px}
+ .route-overline{font-size:11px}
+ .routes-section h2,.sienna-heading h2,.faq-section h2,.upgrade h2{font-size:34px;line-height:1.15}
+ .routes-section .muted{font-size:14px;margin-bottom:20px}
+ .service-facts dd{font-size:15px}
+ .bottom-toolbar{background:rgba(255,255,255,.94);backdrop-filter:blur(20px) saturate(160%);border-top:1px solid #dce0e8;box-shadow:0 -4px 24px #17264008}
+ .bottom-toolbar button{border-radius:12px;min-height:48px;transition:transform 100ms ease}
+ .bottom-toolbar a{font-size:12px}
+ .inner-page{padding-inline:20px}
+ .footer{padding-bottom:100px}
+}
+@media(prefers-reduced-transparency:reduce){.bottom-toolbar{background:#fff;backdrop-filter:none}}
+@media(prefers-contrast:more){:root{--muted:#34383f;--rule:#737780}.bottom-toolbar{background:#fff;backdrop-filter:none}.quote-rate-note{color:#34383f}}
+@media(prefers-reduced-motion:reduce){.primary:active,.quote-secondary:active,.mobile-booking-launch:active,.bottom-toolbar button:active{transform:none}*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Shared page system: routes, travel guides, service pages and booking. */
+:root{--reading-ink:#4b5563;--surface:#f5f7fa;--corner:16px}
+.inner-page{padding-top:clamp(28px,4vw,52px);padding-bottom:64px}
+.inner-page h1{font-size:clamp(2.25rem,4.6vw,4rem);line-height:1.13;letter-spacing:-.035em;overflow-wrap:break-word}
+.inner-page h2,.guide-section>h2,.guide-help h2{font-family:inherit;font-size:clamp(1.75rem,3vw,2.75rem);font-weight:650;line-height:1.2;letter-spacing:-.025em}
+.inner-page h3{line-height:1.4;letter-spacing:-.01em}
+.inner-page .lead{font-size:clamp(1.0625rem,1.6vw,1.25rem);line-height:1.7;color:var(--reading-ink);max-width:68ch;margin:20px 0 28px}
+.inner-section{margin-top:44px}
+.inner-section>p,.information-section p,.guide-intro,.meeting-copy p,.departure-flow p,.city-planning-grid p,.route-planning-grid p{font-size:1rem;line-height:1.75;color:var(--reading-ink)}
+.inner-page article>p,.travel-checklist,.travel-stops{line-height:1.75}
+.travel-article article>h1{max-width:23ch;font-size:clamp(2.25rem,4.6vw,4rem)}
+.travel-article article>p{margin-block:18px;max-width:70ch}
+.travel-article .travel-quote,.guide-note,.buffer-example,.guide-help,.my-booking-card,.route-planning-note{border-radius:var(--corner)}
+.travel-article .travel-quote{padding:24px;line-height:1.7}
+.city-planning-grid,.route-planning-grid{gap:24px}
+.city-planning-grid>article,.city-planning-grid>section,.route-planning-grid>article{min-width:0;padding:24px;background:var(--surface);border:1px solid var(--rule);border-radius:var(--corner)}
+.travel-article .city-planning-grid>section{padding:24px;border-top:1px solid var(--rule)}
+.city-planning-grid h3,.route-planning-grid h3{font-size:1.1875rem;margin-bottom:12px}
+.city-planning-grid p+p{margin-top:12px}
+.guide-jumps{gap:10px;margin:24px 0 36px}
+.guide-jumps a{border-radius:12px;min-height:48px;line-height:1.45;font-size:.9375rem;background:#fff}
+.guide-section{padding-block:36px}
+.meeting-options article{border-radius:var(--corner);overflow:hidden;border:1px solid var(--rule)}
+.meeting-copy{padding:24px}
+.guide-help{align-items:flex-start}
+.route-booking,.home-booking-form{border-radius:var(--corner)}
+.route-booking-heading{padding:28px;gap:18px}
+.route-booking-heading h2,.home-booking-form>h2{font-family:inherit;font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.25;letter-spacing:-.025em}
+.route-booking-heading .booking-tip,.route-booking-heading .fee-summary{border-radius:12px;padding:20px}
+.booking-tip,.fee-summary{border-radius:12px}
+.booking-guidelines summary{min-height:44px;display:list-item;align-content:center}
+.booking-guidelines p,.booking-tip p,.fee-summary p{font-size:.9375rem;line-height:1.75}
+.faq-category>summary{min-height:64px;line-height:1.5}
+.faq-category>.faq-list{padding-left:16px}
+.faq-list details[open]{background:var(--surface);border-radius:12px;padding-inline:16px}
+.viewer-tabs button,.gallery-controls button,.gallery-thumbnails button{border-radius:10px}
+.gallery-controls button:not(:disabled):hover{background:var(--surface)}
+.gallery-controls button:not(:disabled):active{background:#e5edfb}
+:where(.text-link,.information-links a,.breadcrumb a){text-underline-offset:4px}
+.information-links{gap:12px 24px}
+.information-links a{min-height:44px;display:inline-flex;align-items:center}
+.footer-group a,.footer-channels a,.footer-languages a{min-height:44px;display:inline-flex;align-items:center}
+.footer .company-website p{font-size:.8125rem;line-height:1.65}
+.footer-group h3,.company-websites>h3,.tourism-membership-label{letter-spacing:.02em}
+.footer-affiliations{gap:24px}
+.primary svg,.quote-secondary svg,.guide-jumps svg{flex-shrink:0}
+.primary,.quote-secondary{white-space:normal;line-height:1.45}
+.bottom-toolbar .toolbar-book{border-radius:12px;min-height:48px;transition:background-color 160ms ease,transform 120ms ease;touch-action:manipulation}
+.bottom-toolbar .toolbar-book:active{transform:scale(.97)}
+@media(max-width:700px){
+ .inner-page h1,.airport-guide>h1,.about-contact h1,.tour-intro h1,.travel-article article>h1{font-size:clamp(2rem,8.7vw,2.625rem);line-height:1.18}
+ .inner-page h2,.guide-section>h2,.guide-help h2{font-size:1.75rem;line-height:1.25}
+ .inner-section{margin-top:32px}
+ .inner-page .lead{font-size:1.0625rem}
+ .city-planning-grid>article,.city-planning-grid>section,.route-planning-grid>article,.travel-article .city-planning-grid>section{padding:20px}
+ .city-planning-grid,.route-planning-grid{gap:16px}
+ .route-booking-heading{padding:20px;gap:16px}
+ .route-booking-heading .booking-tip,.route-booking-heading .fee-summary{padding:18px}
+ .meeting-copy,.travel-article .travel-quote,.my-booking-card{padding:20px}
+ .guide-jumps a{font-size:.9375rem;min-height:48px}
+ .guide-note,.guide-help{padding:20px}
+ .faq-category>.faq-list{padding-left:0}
+ .faq-tab-list button{font-size:.8125rem}
+ .footer{row-gap:24px}
+ .footer-group a{font-size:.875rem}
+ .company-website>a{white-space:normal;overflow-wrap:anywhere;min-height:44px;line-height:1.4}
+ .footer-affiliations .tourism-membership-copy>a{min-height:44px}
+}
+@media(prefers-contrast:more){:root{--reading-ink:#262b33;--surface:#fff}.city-planning-grid>article,.city-planning-grid>section,.route-planning-grid>article{border-color:#737780}}
+@media(prefers-reduced-motion:reduce){.bottom-toolbar .toolbar-book:active{transform:none}}

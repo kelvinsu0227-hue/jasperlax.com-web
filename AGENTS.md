@@ -168,3 +168,9 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-05 owner authorizes publishing the Downtown San Diego ↔ LAX route as Web 1.4.16 to JasperLAX.com after refining both quote controls. Use compact outlined buttons with short directional labels and a shared WhatsApp quote label. Preserve the full downtown destinations in the drafts. After verifying production, evaluate the next articles. Google Ads is a later task.
 
 2026-12-05 owner authorizes publishing both San Diego guides in all five languages as Web 1.4.17. Keep the five-hour minimum as a planning floor when leaving Downtown San Diego for LAX, with earlier pickup when the drive and the airline's terminal timing demand it. Verify the localized articles, sitemap and USD339 transfer links. Google Ads review is read-only.
+
+2026-12-05 Apple Design local review: owner prefers the original homepage text-over-photo composition; restore it instead of the proposed desktop split layout. Retain the local typography, button feedback, route-list and readability improvements. Keep the existing mobile hero composition. This is local preview only, not publication authorization.
+
+2026-12-05 owner approves extending the local Apple Design direction throughout the website. Use shared typography, readable body spacing, consistent quote/booking controls, grouped route/guide information, accessible footer touch targets and reduced-motion support. Preserve homepage text-over-photo composition, all factual content and the existing Moovs integration. Local only; no publication requested.
+
+2026-12-05 owner authorizes publishing the approved sitewide Apple Design refinements as Web 1.4.18 to original JasperLAX.com. Preserve homepage overlay composition and verify live navigation and booking return.
