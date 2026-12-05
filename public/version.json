@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.15",
-  "version": "1.4.15",
+  "name": "JasperLAX.com Web 1.4.16",
+  "version": "1.4.16",
   "release_date": "2026-12-05",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -40,9 +40,10 @@
     "Disneyland and Anaheim hotel transfer landing page in five languages, USD119 one-way starting price, directional WhatsApp quotes and prominent route list entry",
     "Three Disneyland trip planning guides and a John Wayne Airport transfer route in five languages",
     "Prominent directional Disneyland quotes, SNA on the homepage, and clearer sitewide quote, contact and booking controls",
-    "English LAX pickup search snippet, Disneyland airport and return guidance, and USD30 child-seat pricing across all five languages"
+    "English LAX pickup search snippet, Disneyland airport and return guidance, and USD30 child-seat pricing across all five languages",
+    "Five-language Downtown San Diego to and from LAX transfer route with USD339 one-way starting fare and compact directional WhatsApp controls"
   ],
-  "revision": 16,
+  "revision": 17,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",

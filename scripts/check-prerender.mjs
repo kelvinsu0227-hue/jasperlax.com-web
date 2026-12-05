@@ -117,12 +117,28 @@ for (const route of paths) {
     assert.equal(graph['@graph'].find(item=>item['@type']==='Article')?.inLanguage,lang,route + ': localized article schema');
     assert.ok(html.includes('href="'+localePath('/routes/sna-disneyland/',lang)+'"'),route + ': links to local SNA transfer page');
   }
-  if (/\/routes\/[^/]+\/$/.test(route) && path !== '/routes/sna-disneyland/' && !/\/(irvine|anaheim|pasadena)-lax\/$/.test(route)) {
+  if (/\/routes\/[^/]+\/$/.test(route) && !['/routes/sna-disneyland/','/routes/san-diego-lax/'].includes(path) && !/\/(irvine|anaheim|pasadena)-lax\/$/.test(route)) {
     assert.ok(html.includes('class="route-booking"'),`${route}: embedded booking position`);
     assert.ok(!html.includes('class="booking-pending"'),`${route}: configured booking replaces pending state`);
     assert.ok(html.includes('class="moovs-booking-frame"'),`${route}: booking iframe present`);
     assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/iframe"'),`${route}: exact user-provided Moovs account`);
     assert.match(html, /<strong>\$.*?(99|119|129).*?<\/strong>/s,`${route}: starting price with dollar symbol`);
+  }
+}
+for (const [lang] of languages) {
+  const route = localePath('/routes/san-diego-lax/',lang);
+  assert.ok(paths.includes(route), `${route}: published route inventory`);
+  const routeHtml = readFileSync(`dist/client${route}index.html`, 'utf8');
+  const actions = routeHtml.split('class="san-diego-quote-links"')[1]?.split('</nav>')[0] ?? '';
+  const drafts = Array.from(actions.matchAll(/href="(https:\/\/wa\.me\/16267042786\?text=[^"]+)"/g), ([,url]) => new URL(url).searchParams.get('text'));
+  assert.equal(new Set(drafts).size, 2, `${route}: distinct quote drafts`);
+  assert.match(drafts[0], /LAX → .+/);
+  assert.match(drafts[1], /.+ → LAX/);
+  assert.match(routeHtml, /class="disney-transfer-price">[^<]*339[^<]*</, `${route}: visible starting rate`);
+  for (const source of ['/', '/routes/']) {
+    const listing = readFileSync(`dist/client${localePath(source,lang)}index.html`, 'utf8');
+    const entry = listing.split('class="route-row" href="'+route+'"')[1]?.split('</a>')[0] ?? '';
+    assert.match(entry,/\$339/, `${source}: local route link and rate for ${lang}`);
   }
 }
 for (const [lang] of languages) {
