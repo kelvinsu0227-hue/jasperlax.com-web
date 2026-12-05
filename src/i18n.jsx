@@ -25,6 +25,7 @@ add('Final quote confirmed before booking.','预订前确认最终报价。','Co
 add('Find your route.','找到你的路线。','Encuentra tu ruta.','ルートを選ぶ。','이동 노선을 선택하세요.');
 add('Starting rates. Final quote depends on your trip.','以上为起价，最终报价取决于行程。','Tarifas desde. La cotización depende del viaje.','表示は最低料金です。最終料金は行程によって異なります。','시작 요금입니다. 최종 견적은 일정에 따라 달라집니다.');
 add('TO / FROM LAX','往返 LAX','HACIA / DESDE LAX','LAX 発着','LAX 왕복');
+add('TO / FROM SNA','往返 SNA','HACIA / DESDE SNA','SNA 発着','SNA 왕복');
 add('Los Angeles','洛杉矶','Los Ángeles','ロサンゼルス','로스앤젤레스');
 add('Orange County','橙县','Orange County','オレンジ郡','오렌지 카운티');
 add('San Bernardino','圣贝纳迪诺','San Bernardino','サンバーナーディーノ','샌버너디노');

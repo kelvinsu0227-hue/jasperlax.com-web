@@ -1,5 +1,5 @@
 import {useContext} from 'react';
-import {ArrowRight} from '@phosphor-icons/react';
+import {ArrowRight, WhatsappLogo} from '@phosphor-icons/react';
 import {LanguageContext,localePath,translate} from './i18n.jsx';
 import {disneyTransfer} from './DisneylandTransfer.jsx';
 import {tripCopy,tripLabels,tripPaths} from './disneyland-trip-copy.js';
@@ -52,9 +52,9 @@ export default function DisneylandTrip({path}) {
     <article aria-labelledby="disneyland-trip-title">
       <h1 id="disneyland-trip-title">{title}</h1>
       <p className="lead">{intro}</p>
-      {product && <nav className="guide-jumps" aria-label={title}>
-        <a href={quote(arrival)}>{inbound}<ArrowRight size={17}/></a>
-        <a href={quote(departure)}>{outbound}<ArrowRight size={17}/></a>
+      {product && <nav className="disney-direction-actions sna-quote-actions" aria-label={title}>
+        <a className="primary" href={quote(arrival)}><WhatsappLogo size={22} aria-hidden="true"/>{inbound}</a>
+        <a className="primary" href={quote(departure)}><WhatsappLogo size={22} aria-hidden="true"/>{outbound}</a>
       </nav>}
       {sections.map(([heading,body],index) => <section className="guide-section" aria-labelledby={`disneyland-trip-${index}`} key={heading}>
         <h2 id={`disneyland-trip-${index}`}>{heading}</h2>

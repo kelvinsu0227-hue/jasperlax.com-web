@@ -28,6 +28,16 @@ for (const route of paths) {
   assert.ok(html.includes(`rel="canonical" href="https://jasperlax.com${route}"`),`${route}: self canonical, never the other brand`);
   assert.ok(html.includes(`href="${localePath('/book/',parseLocale(route).lang)}"`),`${route}: booking discoverable without JavaScript`);
   const {path,lang}=parseLocale(route);
+  if (path === '/') {
+    const findRoute = target => html.split('class="route-row" href="'+localePath(target,lang)+'"')[1]?.split('</a>')[0] ?? '';
+    const laxDisney = findRoute('/routes/anaheim-lax/');
+    const snaDisney = findRoute('/routes/sna-disneyland/');
+    assert.match(laxDisney,/↔ LAX<\/span>.*\$119/,route + ': Disneyland LAX row and fare');
+    assert.match(snaDisney,/↔ SNA<\/span>.*\$99/,route + ': Disneyland SNA row and fare');
+    for(const entry of [laxDisney,snaDisney]) {
+      assert.doesNotMatch(entry,/hotels?|酒店|ホテル|호텔/i,route + ': short Disneyland route label');
+    }
+  }
   for(const [code] of languages) {
     assert.ok(html.includes(`href="${localePath(path,code)}" lang="${code}"`),`${route}: crawlable language link ${code}`);
     const hreflang = code === 'zh' ? 'zh-Hans' : code;
@@ -80,10 +90,23 @@ for (const route of paths) {
   assert.ok(!html.includes('$79'), 'No old unconfirmed rate');
   assert.ok(!html.includes('$XX'), 'Latest approved starting rates replace placeholders');
   assert.ok(!html.includes('sketchfab.com'), '360 viewer removed');
+  if (path === '/contact/') {
+    const actions = html.split('class="contact-actions"')[1]?.split('</div>')[0] ?? '';
+    assert.match(actions,/class="primary" href="https:\/\/wa\.me\/16267042786"/,route + ': prominent WhatsApp contact');
+    assert.match(actions,/class="quote-secondary action-button" href="sms:\+16267042786"/,route + ': prominent SMS contact');
+    assert.match(actions,/class="quote-secondary action-button" href="https:\/\/line\.me\//,route + ': prominent LINE contact');
+  }
+  if (path === '/routes/anaheim-lax/') {
+    const actions = html.split('class="disney-direction-actions"')[1]?.split('</div>')[0] ?? '';
+    const quotes = [...actions.matchAll(/class="primary" href="(https:\/\/wa\.me\/16267042786\?text=[^"]+)"/g)];
+    assert.equal(new Set(quotes.map(match=>match[1])).size,2,route + ': two prominent directional quotes');
+    assert.match(html,/class="quote-secondary action-button" href="https:\/\/customer\.moovs\.app\/jasper-limousine-service\/new\/info" data-booking-portal="true"/,route + ': separate booking button');
+  }
   if (path === '/routes/sna-disneyland/') {
-    const directionNav = html.split('class="guide-jumps"')[1]?.split('</nav>')[0] ?? '';
+    const directionNav = html.split('class="disney-direction-actions sna-quote-actions"')[1]?.split('</nav>')[0] ?? '';
     const quoteLinks = [...directionNav.matchAll(/https:\/\/wa\.me\/16267042786\?text=[^"]+/g)].map(match=>match[0]);
     assert.equal(new Set(quoteLinks).size,2,route + ': two distinct SNA quotes');
+    assert.equal((directionNav.match(/class="primary"/g) ?? []).length,2,route + ': both quotes use prominent buttons');
     for(const link of quoteLinks) assert.match(decodeURIComponent(link),/SNA/);
     assert.ok(html.includes('$99') || html.includes('99米ドル'),route + ': owner-approved SNA rate');
     assert.ok(!html.includes('class="moovs-booking-frame"'),route + ': SNA body uses directed quotes');

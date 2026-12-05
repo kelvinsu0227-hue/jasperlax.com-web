@@ -154,3 +154,7 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-05 owner authorizes publishing Disneyland transfer landing page and prominent route entry as Web1.4.12 to original JasperLAX.com after verification. Google Ads and articles remain outside scope.
 
 2026-12-05 owner authorizes publishing the Disneyland trip-planning guides together and confirms SNA ↔ Disneyland-area hotels starts at USD99 per vehicle one way in either direction. Use one bidirectional route page and reuse the site’s five locales. Confirm the final fare, availability and airport meeting point before booking. Keep LAX and SNA route prices separate.
+
+2026-12-05 owner requests prominent quote buttons on the SNA Disneyland landing page and a homepage route row for SNA ↔ Disneyland. Reuse full-width mobile quote buttons with directional WhatsApp drafts. Keep the homepage names free of “Hotels” for both Disneyland airport rows and preserve their distinct SNA USD99 and LAX USD119 one-way prices. Local preview for this refinement.
+
+2026-12-05 owner requests the same visibility review across the website and authorizes release after checking the website and existing ads. Use filled action buttons for primary WhatsApp quote paths, outlined controls for booking/contact alternatives and clear section navigation. Verify the five language versions against the original production domain.

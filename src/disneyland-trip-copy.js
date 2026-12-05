@@ -6,11 +6,19 @@ export const tripPaths = {
 };
 
 export const tripLabels = {
-  en: ['Disneyland trip guides', 'SNA to Disneyland hotels', 'Disneyland hotels to SNA'],
-  zh: ['迪士尼出行攻略', 'SNA 到迪士尼酒店', '迪士尼酒店到 SNA'],
-  es: ['Guías para visitar Disneyland', 'De SNA a tu hotel', 'De tu hotel a SNA'],
-  ja: ['ディズニーランド旅行ガイド', 'SNAからホテルへ', 'ホテルからSNAへ'],
-  ko: ['디즈니랜드 여행 가이드', 'SNA에서 호텔로', '호텔에서 SNA로']
+  en: ['Disneyland trip guides', 'Get a quote from SNA to Disneyland', 'Get a quote from Disneyland to SNA'],
+  zh: ['迪士尼出行攻略', 'SNA 到迪士尼询价', '迪士尼到 SNA 询价'],
+  es: ['Guías para visitar Disneyland', 'Cotizar de SNA a Disneyland', 'Cotizar de Disneyland a SNA'],
+  ja: ['ディズニーランド旅行ガイド', 'SNAからディズニーランドへの見積もり', 'ディズニーランドからSNAへの見積もり'],
+  ko: ['디즈니랜드 여행 가이드', 'SNA에서 디즈니랜드까지 견적 받기', '디즈니랜드에서 SNA까지 견적 받기']
+};
+
+export const disneylandHomeLabels = {
+  en: ['Disneyland & Anaheim', 'Disneyland'],
+  zh: ['迪士尼与 Anaheim', '迪士尼'],
+  es: ['Disneyland y Anaheim', 'Disneyland'],
+  ja: ['ディズニーランド・アナハイム', 'ディズニーランド'],
+  ko: ['디즈니랜드 및 애너하임', '디즈니랜드']
 };
 
 export const tripCopy = {
