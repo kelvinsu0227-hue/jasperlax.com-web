@@ -1,7 +1,8 @@
 import {useContext} from 'react';
 import {ArrowRight, WhatsappLogo} from '@phosphor-icons/react';
 import {LanguageContext,localePath,translate} from './i18n.jsx';
-import {disneyTransfer} from './DisneylandTransfer.jsx';
+import {disneyQuoteUrl,disneyTransfer} from './DisneylandTransfer.jsx';
+import {FamilyGuideLink} from './FamilyGuide.jsx';
 import {tripCopy,tripLabels,tripPaths} from './disneyland-trip-copy.js';
 
 export {tripPaths};
@@ -61,7 +62,18 @@ export default function DisneylandTrip({path}) {
         <p>{body}</p>
       </section>)}
       <section className="guide-section">
-        <a className={product?"text-link":"primary"} href={localePath(anaheimRoute,lang)}>{key==='return'?disneyTransfer[lang].directions[1]:disneyTransfer[lang].nav+' ↔ LAX'}<ArrowRight size={18}/></a>
+        {lang==='en' && product && <div><FamilyGuideLink/></div>}
+        {lang==='en' && key==='airports' ? <>
+          <h2>Check both airport transfer prices</h2>
+          <p>Starting rates are per vehicle, one way. Confirm the final price for your dates, hotel and passenger needs.</p>
+          <div className="disney-direction-actions">
+            <a className="primary" href={tripPaths.sna}>SNA ↔ Disneyland from $99<ArrowRight size={18} aria-hidden="true"/></a>
+            <a className="primary" href={anaheimRoute}>LAX ↔ Disneyland from $119<ArrowRight size={18} aria-hidden="true"/></a>
+          </div>
+        </> : lang==='en' && key==='return' ? <>
+          <a className="primary" href={disneyQuoteUrl(lang,1)} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={22} aria-hidden="true"/>Get a quote from Disneyland to LAX</a>
+          <div><a className="text-link" href={anaheimRoute}>Disneyland to LAX route details<ArrowRight size={18} aria-hidden="true"/></a></div>
+        </> : <a className={product?"text-link":"primary"} href={localePath(anaheimRoute,lang)}>{key==='return'?disneyTransfer[lang].directions[1]:disneyTransfer[lang].nav+' ↔ LAX'}<ArrowRight size={18}/></a>}
         {!product && <p><a className="text-link" href={localePath(laxGuide,lang)}>LAX → Disneyland<ArrowRight size={17}/></a></p>}
         <DisneylandTripLinks current={path}/>
         <ul className="travel-checklist">{sources[key].map(([label,url]) => <li key={url}><a className="text-link" href={url}>{label}</a></li>)}</ul>

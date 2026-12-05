@@ -158,3 +158,7 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-05 owner requests prominent quote buttons on the SNA Disneyland landing page and a homepage route row for SNA ↔ Disneyland. Reuse full-width mobile quote buttons with directional WhatsApp drafts. Keep the homepage names free of “Hotels” for both Disneyland airport rows and preserve their distinct SNA USD99 and LAX USD119 one-way prices. Local preview for this refinement.
 
 2026-12-05 owner requests the same visibility review across the website and authorizes release after checking the website and existing ads. Use filled action buttons for primary WhatsApp quote paths, outlined controls for booking/contact alternatives and clear section navigation. Verify the five language versions against the original production domain.
+
+2026-12-05 owner changes the JasperLAX child-seat fee to USD30 per seat across the website in all five languages, subject to availability and suitability. Name-sign Meet & Greet is a separate USD30 service. This price revision is local for review and supersedes the earlier child-seat price in historical notes.
+
+2026-12-05 owner authorizes publishing Web1.4.15 to the original JasperLAX.com production site. This release includes the staged English LAX pickup search and Disneyland travel-content edits plus the five-language USD30 child-seat fee. Verify the production guides, fee displays and route links. Google Ads and the Moovs operator configuration are outside this release.

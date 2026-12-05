@@ -1,7 +1,8 @@
 export const airportGuideCopy = {
   en: {
     title: 'LAX Airport Pickup & Drop-Off Guide',
-    description: 'Where to pick up passengers at LAX, how to meet a private driver, and where to drop off for a flight. Check terminal signs and pickup options.',
+    searchTitle: 'LAX Passenger Pickup & Drop-Off: Where to Meet',
+    description: 'Find the pickup curb at your LAX terminal, see which white column number to text your private driver, and find out where to drop off departing passengers.',
     lead: 'Picking someone up at LAX? Ask them to text their terminal and pickup column after they collect their bags. If you booked a private driver, check your confirmation for the meeting instructions. For a departing flight, check your airline’s terminal before leaving.',
     where: 'Where to pick up passengers at LAX',
     friends: 'Picking up friends or family',

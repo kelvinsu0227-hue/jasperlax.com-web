@@ -26,11 +26,11 @@ export const tripCopy = {
     return: ['Disneyland to LAX: Planning Your Last Day', 'How to fit in one last park visit, collect your bags after checkout and get from your Anaheim hotel to LAX.',
       'Decide where you’ll collect your suitcases before you decide how long to stay in the park. On checkout day, the walk back to the hotel and a stop at the bell desk can matter as much as the drive.',
       [
-        ['For an early flight, go straight from the hotel', 'Pack most of your bags the night before and arrange pickup at the hotel entrance. Send the hotel’s full name, street address and your flight number. If your hotel has a lobby entrance and a separate rideshare area, agree on one meeting point.'],
+        ['For an early flight, go straight from the hotel', 'Pack the night before and confirm which hotel entrance your driver will use. If you’re leaving before the front desk is fully staffed, ask the hotel when you can retrieve any bags it’s holding. Send us the hotel’s full name, street address, entrance and flight number.'],
         ['For a later flight, leave time to go back for the bags', 'Ask Bell Services or the front desk if they hold luggage after checkout and when you can collect it. Keep passports and medication with you. For a short outing, lunch in Downtown Disney gives you a clear stopping point. If you go into a park, set the time you’ll leave before you join one last queue.'],
-        ['Work backward from the airline’s arrival recommendation', 'Suppose your flight is at 5 p.m. and your airline wants you at LAX by 3 p.m. Allowing 75 minutes to drive, 15 minutes to load and 30 minutes for delays puts pickup at 1 p.m. Plan the walk back and bag collection before that. These are example allowances. Check traffic for the time you’ll actually leave Anaheim.'],
+        ['What time should I leave my Disneyland hotel for LAX?', 'Allow about 90 minutes for the drive during Monday–Friday rush hour and about 60 minutes on Saturdays and Sundays. Start with the time your airline wants you at the terminal, then work backward and add time to load the car and a buffer for traffic. For example, if you need to be at LAX by 9:00 a.m. and allow 15 minutes to load and 30 minutes for delays, that means a 6:45 a.m. weekday rush-hour pickup or 7:15 a.m. on a weekend. Check traffic for your travel date and confirm the pickup time with your driver.'],
         ['Taxi, rideshare, train or a prebooked ride?', 'Compare the vehicle size as well as the fare. With a light bag and a flexible schedule, you can get to Anaheim ARTIC, take a train to Los Angeles Union Station and board FlyAway to LAX. Check both schedules. If you need child seats or have a stroller and several suitcases, ask about the actual vehicle before travel day.'],
-        ['Private Sienna to LAX from $119', 'The starting rate is per vehicle, one way. A Sienna seats up to six. Child seats are $35 each, subject to fit and availability. For two seats and a stroller, send each child’s age, height and weight, the folded stroller size and the number of bags so we can confirm what fits and quote the trip.']
+        ['Private Sienna to LAX from $119', 'The starting rate is per vehicle, one way. A Sienna seats up to six. Child seats are $30 each, subject to fit and availability. For two seats and a stroller, send each child’s age, height and weight, the folded stroller size and the number of bags so we can confirm what fits and quote the trip.']
       ]],
     hotels: ['Where to Stay Near Disneyland Without a Car', 'Compare Harbor Boulevard, Downtown Disney and hotel shuttles by the walk to security, midday breaks and your airport ride.',
       'Before you book a hotel, walk the route on a map from the actual lobby to the park security entrance. A hotel across from the property and a hotel across from the entrance can mean very different walks with a tired four-year-old.',
@@ -41,19 +41,19 @@ export const tripCopy = {
         ['Decide how you’ll handle the airport before you skip the rental car', 'Compare the total for your stay: airport rides both ways, hotel parking if you rent, and any outings away from Anaheim. Ask the hotel where a driver can meet you and whether it holds bags after checkout. If children need seats, arrange those before travel day.']
       ]],
     airports: ['Which Airport Is Best for Disneyland? SNA, LAX or LGB', 'Compare nonstop flights, door-to-door trip time and ground transportation from John Wayne, Los Angeles and Long Beach airports.',
-      'Start with the flights you can actually book. A nonstop into LAX may work better for your family than a connection into a closer airport. When fares and flight times are similar, look at how you’ll get to your Anaheim hotel and back.',
+      'Start with the flights from your home airport. Pick the nonstop and arrival time that work best for your family. If both airports have convenient flights, compare the fare and the ride to your hotel.',
       [
         ['John Wayne Airport (SNA)', 'Check SNA first when you have a convenient nonstop and your trip is centered on Anaheim. Add the ride to your hotel and the ride back to the total. If you’re booking a private ride with seats for the kids, get the vehicle and seat details confirmed together.'],
-        ['Los Angeles International Airport (LAX)', 'If LAX gives you a nonstop or a better arrival time, compare the full door-to-door cost. Factor in ground transportation for your group, time to reach Anaheim, and the pickup plan at your arrival terminal. When checking the return, use the time you’ll actually leave the hotel.'],
+        ['Los Angeles International Airport (LAX)', 'If LAX has the flight that works best for you, it’s a practical choice. The drive from LAX to the Disneyland area takes about an hour outside peak traffic. That’s driving time after pickup, so allow time to collect bags and meet your driver.'],
         ['Long Beach Airport (LGB)', 'Check LGB when your airline offers a flight that works for your dates. Compare the flight and transfer together, and verify your ground transportation for the time you land. This is especially useful if you’re weighing LGB against a late arrival at another airport.'],
-        ['Compare the trip for the whole family', 'Put both flights, both airport rides, any child seats, and any rental-car parking on the same list. Then add the time from hotel lobby to airline check-in on departure day. The airport you fly into can differ from the one you fly out of if the combined schedule works better.']
+        ['Compare the trip for the whole family', 'Compare the same trip from each airport: the flights your whole group can take, the ride to and from the actual hotel entrance, and any child seats or rental-car parking. If SNA has a good nonstop, price that trip first. If LAX offers better flight times, compare the full fare and travel time before deciding. You can also fly into one airport and out of another.']
       ]],
     sna: ['John Wayne Airport (SNA) to Disneyland Transfers', 'Private Toyota Sienna between John Wayne Airport and Disneyland-area hotels in both directions, from $99 per vehicle one way.',
       'Private Toyota Sienna transfers between John Wayne Airport (SNA) and Disneyland-area hotels, from $99 per vehicle, one way. Send your flight and hotel details for availability, the meeting point and your final quote.',
       [
         ['SNA to your Disneyland-area hotel', 'Send your flight number and the full hotel address. After you land, collect your bags and follow the meeting instructions confirmed for your reservation. John Wayne Airport lists separate pickup instructions for different transportation services.'],
         ['Disneyland-area hotel to SNA', 'Share your departure flight, the hotel name and the entrance you’ll use. If you’re checking out and visiting the park first, arrange bag storage with your hotel and collect everything before pickup.'],
-        ['Six seats, with room to plan around bags', 'A private Sienna carries up to six passengers. Request child seats in advance at $35 each, subject to fit and availability. Send the number of suitcases and the folded size of any stroller, especially if you need all six seats.'],
+        ['Six seats, with room to plan around bags', 'A private Sienna carries up to six passengers. To request a child seat, tell us each child’s age, height and weight before booking. Seats are $30 each, subject to availability and suitability. Yes, a standard folded stroller fits in our Sienna. If you’re bringing a double stroller, using all six seats or traveling with several large suitcases, send the stroller’s folded dimensions and the number and sizes of your bags so we can confirm space before you book.'],
         ['What the $99 starting rate covers', 'It’s a one-way starting rate for the vehicle in either direction. Confirm the final price and pickup details before booking. Parking and highway tolls are included. Gratuity is extra.']
       ]]
   },
@@ -65,7 +65,7 @@ export const tripCopy = {
         ['晚一点的航班，可以留个短行程', '住迪士尼度假区酒店可以问礼宾部能否退房后寄存行李。其他 Anaheim 酒店先问前台寄存和取件时间。护照和药物随身带。只想吃午饭或买纪念品，可以去 Downtown Disney；要进园的话，先定好离园时间。'],
         ['从航空公司建议的到场时间倒推', '比如下午 5 点起飞、航空公司建议下午 3 点到，预留 75 分钟车程、15 分钟上车、30 分钟缓冲，可以把接车时间定在下午 1 点。走回酒店和取行李还要排在接车之前。具体以当天路况和航空公司指引为准。'],
         ['去 LAX 的几种选择', '打车或网约车先确认车型。行李少、时间宽裕，也可从 Anaheim ARTIC 坐火车到洛杉矶 Union Station，再换 FlyAway 巴士。提前查两个班次，并留出酒店到车站及换乘的时间。'],
-        ['私人 Sienna 每车单程 $119 起', '最多六人。儿童座椅 $35 每个，须确认适用性和供应。需要两个座椅、婴儿车和多个箱子时，请把孩子年龄、身高和体重、折叠后婴儿车尺寸及行李数量一并发来。']
+        ['私人 Sienna 每车单程 $119 起', '最多六人。儿童座椅 $30 每个，须确认适用性和供应。需要两个座椅、婴儿车和多个箱子时，请把孩子年龄、身高和体重、折叠后婴儿车尺寸及行李数量一并发来。']
       ]],
     hotels: ['不租车住哪里？Anaheim 迪士尼酒店与周边交通', '比较 Harbor Boulevard、西侧酒店、班车和步行路线，方便带娃选住宿并安排送机。',
       '订酒店前，从酒店大堂查走到园区安检入口的实际路线。晚上推车回去走多远、午睡能不能回房，比地图上标的直线距离更实用。',
@@ -88,7 +88,7 @@ export const tripCopy = {
       [
         ['从 SNA 去迪士尼酒店', '请提供航班号和酒店完整地址。落地后先取行李，再按订单确认的会合指引上车。不同交通服务在机场有各自的接载安排。'],
         ['从迪士尼酒店去 SNA', '请提供出发航班、酒店全名及会合入口。退房后还想进园的话，先和酒店安排好寄存，等车前把行李取齐。'],
-        ['最多六位乘客', '儿童座椅 $35 每个，提前预约并确认适用性。请告诉我们人数、行李数量和折叠婴儿车尺寸，尤其是六人同行时。'],
+        ['最多六位乘客', '儿童座椅 $30 每个，提前预约并确认适用性。请告诉我们人数、行李数量和折叠婴儿车尺寸，尤其是六人同行时。'],
         ['$99 是每车单程起价', '两个方向均适用，预订前确认最终价格和接送细节。价格包含停车费和高速公路通行费，小费另计。']
       ]]
   }
@@ -102,7 +102,7 @@ tripCopy.es = {
       ['Si aún tienes tiempo para visitar el parque', 'Pregunta en recepción si guardan el equipaje después de la salida y hasta qué hora. Lleva contigo los pasaportes y medicamentos. Si solo tienes un rato para comer o comprar un recuerdo, Downtown Disney es una opción.'],
       ['Calcula la hora de recogida hacia atrás', 'Empieza por la hora a la que tu aerolínea te pide llegar. Resta el trayecto, el tiempo para cargar el coche y un margen para el tráfico. Aparte, reserva tiempo para volver al hotel y recoger las maletas.'],
       ['Compara las opciones', 'Un taxi o un coche de aplicación puede ser práctico si el vehículo tiene espacio. Con poco equipaje y tiempo para transbordar, puedes ir de Anaheim ARTIC a Union Station en tren y tomar allí el FlyAway a LAX. Consulta los dos horarios.'],
-      ['Toyota Sienna privado desde $119', 'Precio inicial por vehículo y trayecto para hasta seis pasajeros. Cada silla infantil cuesta $35, previa confirmación de disponibilidad y adecuación. Indica la edad, estatura y peso de los niños, el tamaño del cochecito plegado y cuántas maletas llevas.']
+      ['Toyota Sienna privado desde $119', 'Precio inicial por vehículo y trayecto para hasta seis pasajeros. Cada silla infantil cuesta $30, previa confirmación de disponibilidad y adecuación. Indica la edad, estatura y peso de los niños, el tamaño del cochecito plegado y cuántas maletas llevas.']
     ]],
   hotels: ['Dónde alojarse cerca de Disneyland sin coche', 'Compara el paseo al parque desde Harbor Boulevard o el lado de Downtown Disney, los autobuses de hotel y el traslado al aeropuerto.',
     'Mira el itinerario a pie desde la entrada del hotel hasta el control de seguridad. Con un cochecito, el camino de regreso por la noche importa tanto como el de ida.',
@@ -125,7 +125,7 @@ tripCopy.es = {
     [
       ['De SNA a tu hotel', 'Indica el número de vuelo y la dirección completa. Después de recoger tus maletas, sigue las indicaciones de encuentro de la reserva. El aeropuerto tiene zonas distintas según el servicio.'],
       ['De tu hotel a SNA', 'Comparte el vuelo de salida y la entrada donde podrás esperar. Si vuelves al parque tras dejar la habitación, acuerda con el hotel cuándo recoger el equipaje.'],
-      ['Hasta seis pasajeros', 'Pide las sillas infantiles antes del viaje. Cuestan $35 cada una, previa confirmación de disponibilidad y adecuación. Facilita el número de maletas y el tamaño del cochecito plegado.'],
+      ['Hasta seis pasajeros', 'Pide las sillas infantiles antes del viaje. Cuestan $30 cada una, previa confirmación de disponibilidad y adecuación. Facilita el número de maletas y el tamaño del cochecito plegado.'],
       ['Desde $99 por vehículo y trayecto', 'La tarifa inicial se aplica en ambos sentidos. Confirma el precio antes de reservar. Incluye aparcamiento y peajes. La propina se paga aparte.']
     ]]
 };
@@ -138,7 +138,7 @@ tripCopy.ja = {
       ['午後の便で少し遊びたいとき', 'チェックアウト後に荷物を預けられるか、また何時に受け取れるかをホテルに確認します。パスポートや薬は手元に。短時間ならダウンタウン・ディズニーでの食事や買い物も選択肢です。'],
       ['集合時刻は空港到着から逆算', '航空会社が案内する到着時刻から、移動、積み込み、渋滞の余裕を引きます。パークからホテルに戻って荷物を受け取る時間は、その前に確保しましょう。'],
       ['移動手段を選ぶ', 'タクシーや配車アプリでは荷物に合う車種を確認。身軽な旅ならアナハイムのARTICから列車でロサンゼルス・ユニオン駅に行き、FlyAwayに乗り継げます。利用日の時刻表を確認してください。'],
-      ['専用車シエナは1台片道119米ドルから', '最大6名。チャイルドシートは1台35米ドルで、お子様に合うタイプと空き状況を事前に確認します。年齢・身長・体重、荷物の数、畳んだベビーカーのサイズをお知らせください。']
+      ['専用車シエナは1台片道119米ドルから', '最大6名。チャイルドシートは1台30米ドルで、お子様に合うタイプと空き状況を事前に確認します。年齢・身長・体重、荷物の数、畳んだベビーカーのサイズをお知らせください。']
     ]],
   hotels: ['車なしで楽しむディズニーランド：ホテルの選び方', 'ハーバー・ブルバード側とダウンタウン・ディズニー側の歩き方、ホテルのシャトル、空港への移動を比較。',
     '地図では、パークの中心よりもホテルのロビーから手荷物検査場までの徒歩ルートを見ましょう。昼に部屋へ戻る予定や、夜にベビーカーを押して帰ることも考えて選ぶと楽です。',
@@ -161,7 +161,7 @@ tripCopy.ja = {
     [
       ['SNAからホテルへ', '便名とホテルの住所をお知らせください。空港で荷物を受け取ったあとは、予約時にご案内した集合場所へお進みください。交通手段によって乗り場が異なります。'],
       ['ホテルからSNAへ', '出発便とホテルの集合入口をお知らせください。チェックアウト後も観光する場合は、送迎車が来る前に預けた荷物を受け取っておきましょう。'],
-      ['最大6名の専用車', 'チャイルドシートは1台35米ドルです。事前に適合と空きを確認します。荷物の数と畳んだベビーカーのサイズをお知らせください。'],
+      ['最大6名の専用車', 'チャイルドシートは1台30米ドルです。事前に適合と空きを確認します。荷物の数と畳んだベビーカーのサイズをお知らせください。'],
       ['1台片道99米ドルから', '両方向に同じ開始料金が適用されます。ご予約前に最終料金をご確認ください。駐車料金と高速道路料金を含み、チップは別途です。']
     ]]
 };
@@ -174,7 +174,7 @@ tripCopy.ko = {
       ['늦은 항공편이면 짧은 일정도 가능', '체크아웃 후 짐을 맡길 수 있는지, 몇 시까지 찾을 수 있는지 호텔에 물어보세요. 여권과 약은 직접 챙기세요. 짧은 시간이라면 다운타운 디즈니에서 식사하거나 기념품을 살 수 있습니다.'],
       ['공항 도착 시간부터 역산', '항공사가 안내한 도착 시간에서 이동 시간, 짐 싣는 시간, 교통 여유 시간을 빼세요. 공원에서 호텔로 돌아와 가방을 찾는 시간은 그 전에 따로 잡으세요.'],
       ['짐과 시간에 맞는 교통편', '택시나 차량 호출 서비스를 이용할 때는 짐에 맞는 차량인지 확인하세요. 짐이 적고 시간이 있다면 애너하임 ARTIC에서 기차를 타고 LA 유니언역에서 LAX행 FlyAway로 갈아탈 수 있습니다.'],
-      ['전용 시에나 차량당 편도 $119부터', '최대 6명까지 탑승합니다. 카시트는 개당 $35이며 적합성과 재고를 사전에 확인합니다. 아이의 나이, 키, 몸무게와 가방 개수, 접은 유모차 크기를 알려 주세요.']
+      ['전용 시에나 차량당 편도 $119부터', '최대 6명까지 탑승합니다. 카시트는 개당 $30이며 적합성과 재고를 사전에 확인합니다. 아이의 나이, 키, 몸무게와 가방 개수, 접은 유모차 크기를 알려 주세요.']
     ]],
   hotels: ['차 없이 디즈니랜드 가기: 애너하임 호텔 고르기', '하버 블러바드와 다운타운 디즈니 쪽의 도보 동선, 호텔 셔틀, 공항 이동을 비교하세요.',
     '지도에서 호텔 로비부터 공원 보안 검색대까지 실제로 걷는 길을 확인하세요. 낮잠을 위해 호텔에 돌아오거나 밤에 유모차를 밀고 갈 때의 거리도 중요합니다.',
@@ -197,7 +197,7 @@ tripCopy.ko = {
     [
       ['SNA에서 호텔로', '항공편 번호와 호텔 주소를 알려 주세요. 짐을 찾은 뒤 예약 확인서의 만남 안내를 따라 주세요. 교통수단마다 승차 장소가 다릅니다.'],
       ['호텔에서 SNA로', '출발 항공편과 만날 호텔 입구를 알려 주세요. 체크아웃 후 공원을 방문한다면 차량이 도착하기 전에 맡긴 짐을 찾아 두세요.'],
-      ['최대 6명 탑승', '카시트는 개당 $35이며 적합성과 재고를 미리 확인합니다. 가방 개수와 접은 유모차 크기를 함께 알려 주세요.'],
+      ['최대 6명 탑승', '카시트는 개당 $30이며 적합성과 재고를 미리 확인합니다. 가방 개수와 접은 유모차 크기를 함께 알려 주세요.'],
       ['차량당 편도 $99부터', '양방향 시작 요금입니다. 예약 전 최종 견적을 확인하세요. 주차비와 고속도로 통행료가 포함되며 팁은 별도입니다.']
     ]]
 };
