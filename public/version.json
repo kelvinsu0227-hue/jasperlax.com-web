@@ -1,7 +1,7 @@
 {
-  "name": "JasperLAX.com Web 1.4.11",
-  "version": "1.4.11",
-  "release_date": "2026-12-04",
+  "name": "JasperLAX.com Web 1.4.12",
+  "version": "1.4.12",
+  "release_date": "2026-12-05",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
     "Confirmed vehicle pricing, optional services and cancellation/refund terms",
@@ -36,9 +36,10 @@
     "Three company websites with localized introductions beside tourism membership in the shared footer",
     "Five equal-width company website introductions including OpenEastTravel, with separate right-side tourism membership and compact spacing",
     "Five-language LAX curbside pickup instructions and a Disneyland transportation guide linked to the corresponding Anaheim route page",
-    "Five-language LAX family transfer guide covering child-seat requests and fees, stroller and luggage fit, and quote preparation"
+    "Five-language LAX family transfer guide covering child-seat requests and fees, stroller and luggage fit, and quote preparation",
+    "Disneyland and Anaheim hotel transfer landing page in five languages, USD119 one-way starting price, directional WhatsApp quotes and prominent route list entry"
   ],
-  "revision": 12,
+  "revision": 13,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",

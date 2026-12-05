@@ -282,3 +282,6 @@ dialog.booking-portal>iframe{display:block;flex:1;min-height:0;width:100%;border
 .travel-article .travel-stops { display: grid; gap: 16px; }
 .travel-article .travel-stops dt { font-weight: 700; }
 .travel-article .travel-stops dd { margin: 3px 0 0; }
+
+/* Disneyland hotel transfer quote entry */
+.disney-transfer-hero{max-width:1000px;margin-bottom:32px}.disney-transfer-hero h1{font-size:clamp(36px,4.5vw,64px);line-height:1.12}.disney-transfer-price{font-size:clamp(24px,3vw,36px);font-weight:700;margin:24px 0 12px}.disney-direction-actions{display:flex;flex-wrap:wrap;gap:14px;margin:24px 0 18px}.disney-direction-actions a{padding:18px 22px;text-align:center;white-space:normal}.disney-transfer-hero+.city-planning{margin-top:36px}@media(max-width:700px){.disney-direction-actions{flex-direction:column}.disney-direction-actions a{width:100%}}

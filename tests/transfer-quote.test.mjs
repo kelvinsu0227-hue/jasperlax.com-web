@@ -37,7 +37,7 @@ test('booking consultation precedes fees and links directly to the unchanged for
  }
 });
 test('city quote headings and drafts preserve city, direction and blank actual addresses',()=>{
- for(const [slug,city] of [['irvine-lax','Irvine'],['anaheim-lax','Anaheim'],['pasadena-lax','Pasadena']])for(const [lang,prefix] of [['en',''],['zh','/zh']]){
+ for(const [slug,city] of [['irvine-lax','Irvine'],['pasadena-lax','Pasadena']])for(const [lang,prefix] of [['en',''],['zh','/zh']]){
   const html=render(`${prefix}/routes/${slug}/`),copy=cityQuoteCopy(city,lang);
   assert.ok(html.includes(copy.title));assert.ok(html.includes(copy.description));assert.ok(html.includes(copy.button));
   const intro=html.split('city-quote-entry')[1].split('class="route-booking"')[0];
@@ -94,6 +94,27 @@ test('all booking surfaces use Jasperlimo account without old account links',()=
    const html=render(prefix+path);
    assert.ok(!html.includes('customer.moovs.app/limomoli-inc'),prefix+path);
    assert.ok(html.includes('customer.moovs.app/jasper-limousine-service'),prefix+path);
+  }
+ }
+});
+
+test('Disneyland landing pages preserve price, directional drafts and prominent route discovery in five locales',()=>{
+ for(const lang of ['en','zh','es','ja','ko']){
+  const prefix=lang==='en'?'':'/'+lang;
+  const html=render(prefix+'/routes/anaheim-lax/');
+  const hero=html.split('class="disney-transfer-hero"')[1].split('</section>')[0];
+  assert.match(hero,/<h1>[^<]*Disneyland/);
+  assert.match(hero,/119/);assert.doesNotMatch(hero,/\$99/);
+  const drafts=[...hero.matchAll(/href="(https:\/\/wa\.me\/[^" ]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')).searchParams.get('text'));
+  assert.equal(drafts.length,2);
+  assert.match(drafts[0],/LAX → .*Disneyland/);assert.match(drafts[1],/Disneyland \/ Anaheim.*→ LAX/);
+  for(const draft of drafts)assert.equal(draft.split('\n').length,7);
+  assert.match(hero,/data-booking-portal="true"/);
+  assert.ok(html.includes(prefix+'/guides/lax-to-disneyland/'));
+  assert.ok(html.includes(prefix+'/lax-pickup-guide/'));
+  for(const page of ['/', '/routes/']){
+   const listing=render(prefix+page);
+   assert.ok(listing.includes('class="route-row" href="'+prefix+'/routes/anaheim-lax/"'));
   }
  }
 });
