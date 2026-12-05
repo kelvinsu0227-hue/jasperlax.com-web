@@ -1,6 +1,7 @@
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
+import {DisneylandTripLinks} from './DisneylandTrips.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
 import {disneylandGuideCopy} from './disneyland-guide-copy.js';
 
@@ -64,6 +65,7 @@ export default function DisneylandGuide() {
         </ul>
         <p><a className="text-link" href={pickup}>{copy.pickupGuide}<ArrowRight size={17}/></a></p>
         <FamilyGuideLink/>
+        <DisneylandTripLinks/>
       </section>
       <section className="guide-section" aria-labelledby="anaheim-private-transfer">
         <h2 id="anaheim-private-transfer">{copy.bookingTitle}</h2>

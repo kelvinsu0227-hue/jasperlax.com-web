@@ -80,7 +80,19 @@ for (const route of paths) {
   assert.ok(!html.includes('$79'), 'No old unconfirmed rate');
   assert.ok(!html.includes('$XX'), 'Latest approved starting rates replace placeholders');
   assert.ok(!html.includes('sketchfab.com'), '360 viewer removed');
-  if (/\/routes\/[^/]+\/$/.test(route) && !/\/(irvine|anaheim|pasadena)-lax\/$/.test(route)) {
+  if (path === '/routes/sna-disneyland/') {
+    const directionNav = html.split('class="guide-jumps"')[1]?.split('</nav>')[0] ?? '';
+    const quoteLinks = [...directionNav.matchAll(/https:\/\/wa\.me\/16267042786\?text=[^"]+/g)].map(match=>match[0]);
+    assert.equal(new Set(quoteLinks).size,2,route + ': two distinct SNA quotes');
+    for(const link of quoteLinks) assert.match(decodeURIComponent(link),/SNA/);
+    assert.ok(html.includes('$99') || html.includes('99米ドル'),route + ': owner-approved SNA rate');
+    assert.ok(!html.includes('class="moovs-booking-frame"'),route + ': SNA body uses directed quotes');
+  }
+  if (['/guides/disneyland-to-lax/','/guides/disneyland-without-a-car/','/guides/best-airport-for-disneyland/'].includes(path)) {
+    assert.equal(graph['@graph'].find(item=>item['@type']==='Article')?.inLanguage,lang,route + ': localized article schema');
+    assert.ok(html.includes('href="'+localePath('/routes/sna-disneyland/',lang)+'"'),route + ': links to local SNA transfer page');
+  }
+  if (/\/routes\/[^/]+\/$/.test(route) && path !== '/routes/sna-disneyland/' && !/\/(irvine|anaheim|pasadena)-lax\/$/.test(route)) {
     assert.ok(html.includes('class="route-booking"'),`${route}: embedded booking position`);
     assert.ok(!html.includes('class="booking-pending"'),`${route}: configured booking replaces pending state`);
     assert.ok(html.includes('class="moovs-booking-frame"'),`${route}: booking iframe present`);

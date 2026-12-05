@@ -152,3 +152,5 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-05 owner requests promoting Disneyland/Anaheim ↔ LAX to the same large route row as Los Angeles, Orange County, San Bernardino and Riverside, USD119 starting price across five languages. Remove duplicate small city link alongside the full route list; preserve regional city discovery. Local preview only.
 
 2026-12-05 owner authorizes publishing Disneyland transfer landing page and prominent route entry as Web1.4.12 to original JasperLAX.com after verification. Google Ads and articles remain outside scope.
+
+2026-12-05 owner authorizes publishing the Disneyland trip-planning guides together and confirms SNA ↔ Disneyland-area hotels starts at USD99 per vehicle one way in either direction. Use one bidirectional route page and reuse the site’s five locales. Confirm the final fare, availability and airport meeting point before booking. Keep LAX and SNA route prices separate.
