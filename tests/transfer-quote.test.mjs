@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {render} from '../dist/ssr/entry-server.js';
+import {render,metadata,paths} from '../dist/ssr/entry-server.js';
 import {transferQuoteMessage,transferQuoteUrl,quoteCopy,cityQuoteCopy} from '../src/transfer-quote.mjs';
 import {contactEntry} from '../src/contact-events.mjs';
 
@@ -116,5 +116,56 @@ test('Disneyland landing pages preserve price, directional drafts and prominent 
    const listing=render(prefix+page);
    assert.ok(listing.includes('class="route-row" href="'+prefix+'/routes/anaheim-lax/"'));
   }
+ }
+});
+
+test('each Rancho Cucamonga route offers distinct quotes in both directions',()=>{
+ for(const [prefix,city] of [
+  ['', 'Rancho Cucamonga'], ['/zh', '兰乔库卡蒙加'], ['/es', 'Rancho Cucamonga'],
+  ['/ja', 'ランチョクカモンガ'], ['/ko', '랜초쿠카몽가']
+ ]){
+  const path=`${prefix}/routes/rancho-cucamonga-lax/`;
+  const main=render(path).split('</main>')[0];
+  assert.ok(main.includes(city),`${path}: route rendered in the selected language`);
+  const quoteNav=main.split('class="directional-quote-links"')[1]?.split('</nav>')[0] ?? '';
+  const drafts=Array.from(quoteNav.matchAll(/href="(https:\/\/wa\.me\/16267042786\?text=[^"]+)"/g),
+   ([,url])=>new URL(url).searchParams.get('text'));
+  assert.equal(drafts.length,2,`${path}: exactly two quote actions`);
+  assert.ok(drafts[0].includes(`LAX → ${city}`),`${path}: arrival draft direction`);
+  assert.ok(drafts[1].includes(`${city} → LAX`),`${path}: departure draft direction`);
+  assert.deepEqual(main.match(/\$\d+/g),['$129','$30'],`${path}: confirmed starting fare and child-seat fee`);
+  assert.ok(metadata(path).description.includes('$129'),`${path}: starting fare in route metadata`);
+ }
+});
+
+test('the San Bernardino regional route links to all five localized city transfer pages',()=>{
+ for(const prefix of ['', '/zh', '/es', '/ja', '/ko']){
+  const region=render(`${prefix}/routes/san-bernardino-lax/`).split('</main>')[0];
+  for(const slug of inlandSlugs.slice(0,5)){
+   assert.ok(region.includes(`href="${prefix}/routes/${slug}/"`),`${prefix}: county links to ${slug}`);
+  }
+ }
+});
+
+const inlandSlugs=['rancho-cucamonga-lax','ontario-lax','chino-lax','upland-lax','chino-hills-lax','riverside-lax'];
+
+test('Inland Empire routes expose their own localized trip planning and the confirmed fare',()=>{
+ for(const prefix of ['', '/zh', '/es', '/ja', '/ko']){
+  const planningTexts=new Set();
+  for(const slug of inlandSlugs){
+   const path=`${prefix}/routes/${slug}/`;
+   assert.ok(paths.includes(path),`${path}: in the prerender inventory`);
+   const main=render(path).split('</main>')[0];
+   const hero=main.split('class="disney-transfer-hero"')[1]?.split('</section>')[0] ?? '';
+   const planning=main.split('class="inland-transfer-planning"')[1]?.split('</article>')[0] ?? '';
+   assert.match(hero,/class="disney-transfer-price">[^<]*\$129/,path);
+   assert.ok(metadata(path).description.includes('$129'),path);
+   assert.equal((hero.match(/https:\/\/wa\.me\/16267042786\?text=/g) ?? []).length,2,path);
+   assert.equal((planning.match(/<h3>/g) ?? []).length,3,path);
+   if (slug==='ontario-lax') assert.match(hero,/ONT/,path);
+   if (slug==='riverside-lax') assert.match(main,/jasper-limousine-service\/iframe/,path);
+   planningTexts.add(planning.replace(/<[^>]+>/g,''));
+  }
+  assert.equal(planningTexts.size,6,`${prefix}: each route has its own planning text`);
  }
 });

@@ -1,8 +1,8 @@
 import {useContext} from 'react';
-import {ArrowRight, WhatsappLogo} from '@phosphor-icons/react';
+import {ArrowRight} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
-import {contactNumber} from './transfer-quote.mjs';
+import DirectionalTransferQuotes from './DirectionalTransferQuotes.jsx';
 import {sanDiegoGuideCopy, sanDiegoGuidePaths} from './san-diego-guide-copy.js';
 
 export const sanDiegoPath = '/routes/san-diego-lax/';
@@ -106,12 +106,7 @@ export default function SanDiegoTransfer() {
       <p className="lead">{c.intro}</p>
       <p className="disney-transfer-price">{c.rate}</p>
       <p className="muted">{c.terms}</p>
-      <p className="san-diego-quote-label" id="san-diego-quote-label">{translate('Request a quote',lang)} · WhatsApp</p>
-      <nav className="san-diego-quote-links" aria-labelledby="san-diego-quote-label">
-        {directions.map((direction,index) => <a className="quote-secondary" key={direction} href={`https://wa.me/${contactNumber}?text=${encodeURIComponent(`${c.request} ${direction}\n${c.details}`)}`} target="_blank" rel="noopener noreferrer">
-          <WhatsappLogo size={16} aria-hidden="true"/><span>{buttonLabels[index]}</span>
-        </a>)}
-      </nav>
+      <DirectionalTransferQuotes lang={lang} directions={directions} labels={buttonLabels} request={c.request} details={c.details}/>
     </section>
     <div className="city-planning city-planning-grid">
       {[c.arrival,c.departure].map((text,index) => <section key={directions[index]}><h2>{directions[index]}</h2><p>{text}</p></section>)}

@@ -174,3 +174,9 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-05 owner approves extending the local Apple Design direction throughout the website. Use shared typography, readable body spacing, consistent quote/booking controls, grouped route/guide information, accessible footer touch targets and reduced-motion support. Preserve homepage text-over-photo composition, all factual content and the existing Moovs integration. Local only; no publication requested.
 
 2026-12-05 owner authorizes publishing the approved sitewide Apple Design refinements as Web 1.4.18 to original JasperLAX.com. Preserve homepage overlay composition and verify live navigation and booking return.
+
+2026-12-05 owner approves a local Rancho Cucamonga ↔ LAX route page in the existing San Diego layout. Use five localized versions, separate directional WhatsApp quotes, confirmed Sienna capacity and USD30 child seats, white-column curbside guidance and a link from the San Bernardino regional route. Confirm trip-specific pricing before booking. No publication, Git push or Google Ads changes authorized.
+
+2026-12-05 owner confirms Rancho Cucamonga ↔ LAX starts at USD139 per vehicle, one way, in either direction. Show the starting fare in all five languages and confirm the final fare for the trip. Local only.
+
+2026-12-05 owner supersedes the Rancho Cucamonga price with USD129 per vehicle, one way, in both directions. This starting fare also applies to the approved Ontario, Chino, Upland, Chino Hills and Riverside LAX routes. Use five locales with separate city-specific trip planning and two directional quotes. Distinguish Ontario, California from Ontario International Airport (ONT). Keep the existing Riverside URL and Moovs embed and confirm all final quotes for the trip. Owner authorizes publishing the website pages as Web 1.4.19 to original JasperLAX.com after verification.

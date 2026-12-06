@@ -296,7 +296,7 @@ dialog.booking-portal>iframe{display:block;flex:1;min-height:0;width:100%;border
  .contact-actions{align-items:stretch;flex-direction:column}
 }
 
-.san-diego-quote-label{margin-top:20px;font-size:14px;font-weight:700}
-.san-diego-quote-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.san-diego-quote-links .quote-secondary{min-height:44px;gap:6px;padding:7px 10px;font-size:14px;line-height:1.25}
-.san-diego-quote-links svg{flex:none}
+.directional-quote-label{margin-top:20px;font-size:14px;font-weight:700}
+.directional-quote-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.directional-quote-links .quote-secondary{min-height:44px;gap:6px;padding:7px 10px;font-size:14px;line-height:1.25}
+.directional-quote-links svg{flex:none}
