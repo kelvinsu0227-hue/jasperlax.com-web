@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {inlandCityPaths,inlandSharedCopy,inlandTransferCopy} from '../src/inland-transfer-copy.js';
 import assert from 'node:assert/strict';
+import {inlandGuides} from '../src/inland-guide-copy.js';
 import {paths,parseLocale,localePath,languages} from '../dist/ssr/entry-server.js';
 import {robotsMeta,robotsFile} from './seo-policy.mjs';
 const {profile}=JSON.parse(readFileSync('dist/seo-build.json','utf8'));
@@ -39,10 +40,23 @@ for (const route of paths) {
       assert.doesNotMatch(entry,/hotels?|酒店|ホテル|호텔/i,route + ': short Disneyland route label');
     }
   }
+  const inlandGuide = inlandGuides[path];
   for(const [code] of languages) {
-    assert.ok(html.includes(`href="${localePath(path,code)}" lang="${code}"`),`${route}: crawlable language link ${code}`);
+    const languageTarget = code !== 'en' && inlandGuide ? inlandGuide.route : path;
+    assert.ok(html.includes(`href="${localePath(languageTarget,code)}" lang="${code}"`),`${route}: crawlable language link ${code}`);
     const hreflang = code === 'zh' ? 'zh-Hans' : code;
-    assert.ok(html.includes(`rel="alternate" hreflang="${hreflang}" href="https://jasperlax.com${localePath(path,code)}"`), `${route}: actual localized alternate ${code}`);
+    if (!inlandGuide) assert.ok(html.includes(`rel="alternate" hreflang="${hreflang}" href="https://jasperlax.com${localePath(path,code)}"`), `${route}: actual localized alternate ${code}`);
+  }
+  if (inlandGuide) {
+    assert.equal(lang, 'en', `${route}: published in its approved language`);
+    assert.doesNotMatch(html, /rel="alternate" hreflang=/, `${route}: no unbuilt translations advertised`);
+    assert.ok(html.includes(`href="${inlandGuide.route}"`), `${route}: guide links to its service page`);
+    const article = graph['@graph'].find(item => item['@type'] === 'Article');
+    assert.equal(article?.headline, inlandGuide.title, `${route}: matching Article structured data`);
+    if (inlandGuide.route !== '/routes/') {
+      const servicePage = readFileSync(`dist/client${inlandGuide.route}index.html`, 'utf8');
+      assert.ok(servicePage.includes(`href="${route}"`), `${route}: discoverable from the corresponding route`);
+    }
   }
   if (path === '/guides/lax-to-disneyland/') {
     const article=graph['@graph'].find(item=>item['@type']==='Article');

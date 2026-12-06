@@ -12,9 +12,9 @@ export const searchCopy={
  ko:{headline:'Toyota Sienna로 LAX 전용 공항 이동.',about:'JasperLAX 공항 이동 소개',intro:'JasperLAX.com은 로스앤젤레스 국제공항(LAX) 왕복 Toyota Sienna 전용 공항 이동 예약에 집중하는 웹사이트입니다.',scope:'공항 이동을 위한 Sienna',scopeText:'최대 6명을 위한 전용 차량을 예약하세요. 인원, 가방 크기, 유모차와 카시트 필요 사항을 알려주시면 예약 전에 공간을 확인합니다. 소재지는 캘리포니아 San Marino입니다.',other:'JasperLAX와 다른 차량 선택',otherText:'이 사이트는 Toyota Sienna 공항 이동을 안내합니다. 세단, Cadillac Escalade 또는 단체 이동은 Jasperlimo.com에서 확인하세요. 표시된 Google 후기는 Jasper Limousine Service의 후기로, 일부는 Sienna가 아닌 SUV와 Sprinter 이용 경험입니다.',process:'온라인 예약 방법',processText:'이 사이트의 예약 양식은 Moovs가 제공합니다. 일정을 입력하고 차량과 서비스 요금을 검토한 뒤 예약을 완료하세요. 견적 요청만으로 예약이 확정되지는 않습니다. 출발 전에 예약 확인과 픽업 안내를 검토하세요.',contact:'LAX 이동은 JasperLAX에 문의하세요',contactText:'문자, WhatsApp 또는 LINE으로 운행 가능 여부, 견적, 수하물 공간이나 기존 예약을 문의하세요.',prepare:'견적 요청에 필요한 정보',checklist:['정확한 승하차 주소, 호텔 또는 건물 이름과 만날 입구.','이동 날짜와 시각, 공항 픽업 항공편 번호와 원하는 여유 시간.','성인과 어린이 인원, 가방 수량과 크기, 유모차와 카시트 필요 사항.','경유지와 필요한 도착 시각. 기존 예약은 예약 확인에 기재된 정보를 준비하세요.'],channels:'문자 / WhatsApp / LINE',place:'캘리포니아 San Marino',book:'차량 예약',guide:'LAX 픽업 안내',policies:'요금, 대기 및 취소 안내',fit:'인원과 수하물 공간 계획',fitIntro:'Sienna는 최대 6명과 최소 4개의 짐을 수용합니다. 아래 예시는 계획을 위한 안내이며 적재 구성을 보장하지 않습니다.',fits:[['성인과 여행 가방','소규모 일행이라도 위탁 가방과 기내 수하물 수량 및 크기를 알려주세요.'],['가족과 유모차','접은 유모차 크기, 카시트 필요 사항과 모든 가방을 포함하세요. 카시트는 개당 $30이며 이용 가능 여부와 적합성을 확인해야 합니다.'],['6명 일행','예약 전에 좌석 구성과 수하물 공간을 함께 확인하세요. 정원 내 인원이라도 모든 짐을 실을 수 있는 것은 아닙니다.']],photo:'갤러리는 예시 이미지와 Toyota 참고 사진입니다. 예약 전에 차량 세부 사항을 확인하세요.'}
 };
 
-export function LanguageLinks({path}){
+export function LanguageLinks({path, fallbackPath}){
  const lang=useContext(LanguageContext);
- return <nav className="footer-languages" aria-label={translate('Language',lang)}>{languages.map(([code,,name])=><a key={code} href={localePath(path,code)} lang={code} hrefLang={code==='zh'?'zh-Hans':code} aria-current={code===lang?'page':undefined}>{name}</a>)}</nav>;
+ return <nav className="footer-languages" aria-label={translate('Language',lang)}>{languages.map(([code,,name])=><a key={code} href={localePath(code !== 'en' && fallbackPath ? fallbackPath : path,code)} lang={code} hrefLang={code==='zh'?'zh-Hans':code} aria-current={code===lang?'page':undefined}>{name}</a>)}</nav>;
 }
 export function LuggageExamples(){
  const lang=useContext(LanguageContext);const c=searchCopy[lang];

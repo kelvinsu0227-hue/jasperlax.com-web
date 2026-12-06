@@ -180,3 +180,5 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-05 owner confirms Rancho Cucamonga ↔ LAX starts at USD139 per vehicle, one way, in either direction. Show the starting fare in all five languages and confirm the final fare for the trip. Local only.
 
 2026-12-05 owner supersedes the Rancho Cucamonga price with USD129 per vehicle, one way, in both directions. This starting fare also applies to the approved Ontario, Chino, Upland, Chino Hills and Riverside LAX routes. Use five locales with separate city-specific trip planning and two directional quotes. Distinguish Ontario, California from Ontario International Airport (ONT). Keep the existing Riverside URL and Moovs embed and confirm all final quotes for the trip. Owner authorizes publishing the website pages as Web 1.4.19 to original JasperLAX.com after verification.
+
+2026-12-05 owner authorizes publication of the eight reviewed English Inland Empire guides as Web 1.4.20 on JasperLAX.com. Link the guides to the existing six routes. Keep unpublished language versions out of the sitemap and hreflang. Check Google indexing on Monday, December 7, Pacific time.

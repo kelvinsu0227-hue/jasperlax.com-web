@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.19",
-  "version": "1.4.19",
+  "name": "JasperLAX.com Web 1.4.20",
+  "version": "1.4.20",
   "release_date": "2026-12-05",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -44,9 +44,10 @@
     "Five-language Downtown San Diego to and from LAX transfer route with USD339 one-way starting fare and compact directional WhatsApp controls",
     "Five-language Downtown San Diego transport comparison and LAX departure planning guides with a five-hour minimum planning allowance",
     "Sitewide Apple Design typography, readability and booking-control refinements with the homepage photo overlay retained",
-    "Five-language $129 one-way Rancho Cucamonga, Ontario, Chino, Upland, Chino Hills and Riverside LAX transfer pages with local trip planning and directional WhatsApp quotes"
+    "Five-language $129 one-way Rancho Cucamonga, Ontario, Chino, Upland, Chino Hills and Riverside LAX transfer pages with local trip planning and directional WhatsApp quotes",
+    "Eight English Inland Empire airport guides linked from the six city routes"
   ],
-  "revision": 19,
+  "revision": 20,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",

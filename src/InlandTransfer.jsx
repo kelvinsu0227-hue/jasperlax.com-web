@@ -3,6 +3,7 @@ import {ArrowRight} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
 import DirectionalTransferQuotes from './DirectionalTransferQuotes.jsx';
+import {InlandGuideLinks} from './InlandGuide.jsx';
 import {inlandCountyPath, inlandSharedCopy, inlandTransferCopy} from './inland-transfer-copy.js';
 import {riversidePath} from './riverside-transfer-copy.js';
 
@@ -40,6 +41,7 @@ export default function InlandTransfer({path, children}) {
       <p>{shared.familyText}</p>
       <FamilyGuideLink/>
     </section>
+    {lang === 'en' && <InlandGuideLinks route={path}/>}
     {children}
   </main>;
 }
