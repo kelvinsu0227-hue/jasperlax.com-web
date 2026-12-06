@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 import {inlandCityPaths,inlandSharedCopy,inlandTransferCopy} from '../src/inland-transfer-copy.js';
 import assert from 'node:assert/strict';
 import {inlandGuides} from '../src/inland-guide-copy.js';
+import {laCityPaths,laTransferCopy,losAngelesRoutePath,pasadenaRoutePath} from '../src/la-city-routes.js';
 import {paths,parseLocale,localePath,languages} from '../dist/ssr/entry-server.js';
 import {robotsMeta,robotsFile} from './seo-policy.mjs';
 const {profile}=JSON.parse(readFileSync('dist/seo-build.json','utf8'));
@@ -86,7 +87,7 @@ for (const route of paths) {
   const inlandRoute=inlandTransferCopy[path];
   if (inlandRoute) {
     const service=graph['@graph'].find(item=>item['@type']==='Service');
-    const rate=inlandSharedCopy[lang].rate;
+    const rate=inlandSharedCopy[lang].rate(129);
     assert.ok(html.includes(`class="disney-transfer-price">${rate}</p>`),`${route}: localized one-way starting fare`);
     assert.ok(service.description.startsWith(rate),`${route}: starting fare in the service description`);
     assert.deepEqual(service.areaServed,['Los Angeles International Airport',inlandRoute.city],`${route}: service endpoints`);
@@ -140,7 +141,29 @@ for (const route of paths) {
     assert.equal(graph['@graph'].find(item=>item['@type']==='Article')?.inLanguage,lang,route + ': localized article schema');
     assert.ok(html.includes('href="'+localePath('/routes/sna-disneyland/',lang)+'"'),route + ': links to local SNA transfer page');
   }
-  if (/\/routes\/[^/]+\/$/.test(route) && !['/routes/sna-disneyland/','/routes/san-diego-lax/',...inlandCityPaths].includes(path) && !/\/(irvine|anaheim|pasadena)-lax\/$/.test(route)) {
+  if (laTransferCopy[path]) {
+    const city = laTransferCopy[path].copy[lang].city;
+    const quoteNav = html.split('class="directional-quote-links"')[1]?.split('</nav>')[0] ?? '';
+    const drafts = [...quoteNav.matchAll(/href="(https:\/\/wa\.me\/16267042786\?text=[^"]+)"/g)]
+      .map(([, link]) => new URL(link).searchParams.get('text'));
+    assert.equal(drafts.length, 2, `${route}: two directional quotes`);
+    assert.ok(drafts[0].includes(`LAX → ${city}`) && drafts[1].includes(`${city} → LAX`), `${route}: quotes include the correct city and direction`);
+    assert.ok(drafts.every(draft => draft.endsWith(inlandSharedCopy[lang].details)), `${route}: quote fields remain blank`);
+    const rate = inlandSharedCopy[lang].rate(99);
+    const service = graph['@graph'].find(item => item['@type'] === 'Service');
+    assert.ok(html.includes(`class="disney-transfer-price">${rate}</p>`), `${route}: USD99 localized one-way starting fare`);
+    assert.ok(service?.description.startsWith(rate), `${route}: starting fare in the service description`);
+    assert.ok(service?.areaServed.includes(laTransferCopy[path].city), `${route}: service identifies its city`);
+    if (path === pasadenaRoutePath) {
+      assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/iframe"'), `${route}: previously available booking form preserved`);
+    } else {
+      assert.ok(!graph['@graph'].some(item => item['@type'] === 'FAQPage'), `${route}: no FAQ markup without visible FAQ`);
+    }
+  }
+  if (path === losAngelesRoutePath || path === '/routes/') {
+    for (const city of laCityPaths) assert.ok(html.includes(`href="${localePath(city,lang)}"`), `${route}: discovers ${city}`);
+  }
+  if (/\/routes\/[^/]+\/$/.test(route) && !['/routes/sna-disneyland/','/routes/san-diego-lax/',...inlandCityPaths,...laCityPaths].includes(path) && !/\/(irvine|anaheim)-lax\/$/.test(route)) {
     assert.ok(html.includes('class="route-booking"'),`${route}: embedded booking position`);
     assert.ok(!html.includes('class="booking-pending"'),`${route}: configured booking replaces pending state`);
     assert.ok(html.includes('class="moovs-booking-frame"'),`${route}: booking iframe present`);

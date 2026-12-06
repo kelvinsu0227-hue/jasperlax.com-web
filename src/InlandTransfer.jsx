@@ -4,24 +4,24 @@ import {LanguageContext, localePath, translate} from './i18n.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
 import DirectionalTransferQuotes from './DirectionalTransferQuotes.jsx';
 import {InlandGuideLinks} from './InlandGuide.jsx';
-import {inlandCountyPath, inlandSharedCopy, inlandTransferCopy} from './inland-transfer-copy.js';
+import {inlandCountyPath, inlandStartingFare, inlandSharedCopy, inlandTransferCopy} from './inland-transfer-copy.js';
 import {riversidePath} from './riverside-transfer-copy.js';
 
-export default function InlandTransfer({path, children}) {
+export function CityAirportTransfer({copy, areaPath, areaName, startingFare, guides, children}) {
   const lang = useContext(LanguageContext);
-  const c = inlandTransferCopy[path].copy[lang];
+  const c = copy[lang];
   const shared = inlandSharedCopy[lang];
   const directions = [`LAX → ${c.city}`, `${c.city} → LAX`];
 
   return <main className="inner-page city-route-page">
     <div className="breadcrumb">
       <a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath('/routes/',lang)}>{translate('Routes',lang)}</a>
-      {path !== riversidePath && <> / <a href={localePath(inlandCountyPath,lang)}>{translate('San Bernardino',lang)}</a></>} / {c.city}
+      {areaPath && <> / <a href={localePath(areaPath,lang)}>{translate(areaName,lang)}</a></>} / {c.city}
     </div>
     <section className="disney-transfer-hero">
       <h1>{c.title}</h1>
       <p className="lead">{c.intro}</p>
-      <p className="disney-transfer-price">{shared.rate}</p>
+      <p className="disney-transfer-price">{shared.rate(startingFare)}</p>
       <p className="muted">{shared.terms}</p>
       <DirectionalTransferQuotes lang={lang} directions={directions} request={shared.request} details={shared.details}/>
     </section>
@@ -41,7 +41,19 @@ export default function InlandTransfer({path, children}) {
       <p>{shared.familyText}</p>
       <FamilyGuideLink/>
     </section>
-    {lang === 'en' && <InlandGuideLinks route={path}/>}
+    {guides}
     {children}
   </main>;
+}
+
+export default function InlandTransfer({path, children}) {
+  const lang = useContext(LanguageContext);
+  return <CityAirportTransfer
+    copy={inlandTransferCopy[path].copy}
+    areaPath={path === riversidePath ? undefined : inlandCountyPath}
+    areaName="San Bernardino"
+    startingFare={inlandStartingFare}
+    guides={lang === 'en' && <InlandGuideLinks route={path}/>}>
+    {children}
+  </CityAirportTransfer>;
 }

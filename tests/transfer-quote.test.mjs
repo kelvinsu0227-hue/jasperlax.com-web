@@ -36,9 +36,10 @@ test('booking consultation precedes fees and links directly to the unchanged for
   assert.ok(html.includes(`${prefix}/policies/`));
  }
 });
-test('city quote headings and drafts preserve city, direction and blank actual addresses',()=>{
- for(const [slug,city] of [['irvine-lax','Irvine'],['pasadena-lax','Pasadena']])for(const [lang,prefix] of [['en',''],['zh','/zh']]){
-  const html=render(`${prefix}/routes/${slug}/`),copy=cityQuoteCopy(city,lang);
+test('Irvine keeps the city quote heading and blank address fields',()=>{
+ const city='Irvine';
+ for(const [lang,prefix] of [['en',''],['zh','/zh']]){
+  const html=render(`${prefix}/routes/irvine-lax/`),copy=cityQuoteCopy(city,lang);
   assert.ok(html.includes(copy.title));assert.ok(html.includes(copy.description));assert.ok(html.includes(copy.button));
   const intro=html.split('city-quote-entry')[1].split('class="route-booking"')[0];
   assert.doesNotMatch(intro,/\$99|99美元/);

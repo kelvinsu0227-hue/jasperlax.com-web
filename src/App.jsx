@@ -21,7 +21,8 @@ import {routeDescription} from './search-metadata.js';
 import AirportGuide, {airportGuideMetadata} from './AirportGuide.jsx';
 import DisneylandGuide, {disneylandGuidePath, disneylandGuideMetadata} from './DisneylandGuide.jsx';
 import SanDiegoTransfer, {sanDiegoLabel, sanDiegoMetadata, sanDiegoPath, sanDiegoPrice} from './SanDiegoTransfer.jsx';
-import InlandTransfer from './InlandTransfer.jsx';
+import InlandTransfer, {CityAirportTransfer} from './InlandTransfer.jsx';
+import {laCityPaths, laStartingFare, laTransferCopy, losAngelesRoutePath, pasadenaRoutePath} from './la-city-routes.js';
 import InlandGuide, {inlandGuideMetadata} from './InlandGuide.jsx';
 import {inlandGuides} from './inland-guide-copy.js';
 import {inlandCityPaths, inlandCountyPath, inlandSharedCopy, inlandStartingFare, inlandTransferCopy} from './inland-transfer-copy.js';
@@ -50,6 +51,7 @@ export const config = {
 export const routes = [['los-angeles-lax', 'Los Angeles', 99], ['orange-county-lax', 'Orange County', 119], ['san-bernardino-lax', 'San Bernardino', 129], ['riverside-lax', 'Riverside', inlandStartingFare]];
 export const basePaths = ['/', '/routes/', ...routes.map(([s]) => `/routes/${s}/`), ...cityRoutes.map(([s]) => `/routes/${s}/`), '/book/', '/my-booking/', '/toyota-sienna/', '/faq/', '/lax-pickup-guide/', '/about/', '/contact/', '/policies/', '/privacy/'];
 basePaths.push('/tour-charter/', disneylandGuidePath, familyGuidePath, ...Object.values(tripPaths), sanDiegoPath, ...Object.values(sanDiegoGuidePaths), ...inlandCityPaths);
+basePaths.push(...laCityPaths.filter(path => !basePaths.includes(path)));
 export const paths = [...languages.flatMap(([lang]) => basePaths.map(path => localePath(path, lang))), ...Object.keys(inlandGuides)];
 export function metadata(fullPath) {
   const {
@@ -58,9 +60,13 @@ export function metadata(fullPath) {
   } = parseLocale(fullPath);
   if (lang === 'en' && inlandGuides[path]) return inlandGuideMetadata(path);
   if(path === sanDiegoPath) return sanDiegoMetadata(lang);
+  if (laTransferCopy[path]) {
+    const {title, intro} = laTransferCopy[path].copy[lang];
+    return {title: `${title} | JasperLAX.com`, description: `${inlandSharedCopy[lang].rate(laStartingFare)}. ${intro}`};
+  }
   if(inlandTransferCopy[path]) {
     const {title,intro} = inlandTransferCopy[path].copy[lang];
-    return {title:`${title} | JasperLAX.com`,description:`${inlandSharedCopy[lang].rate}. ${intro}`};
+    return {title:`${title} | JasperLAX.com`,description:`${inlandSharedCopy[lang].rate(inlandStartingFare)}. ${intro}`};
   }
   const sanDiegoGuide = sanDiegoGuideMetadata(path,lang);
   if(sanDiegoGuide) return sanDiegoGuide;
@@ -144,7 +150,11 @@ function RouteList({home=false}) {
 function CityLinks({region,includeInland=false}) {
  const lang=useContext(LanguageContext);
  const links=cityRoutes.filter(([slug,,parent])=>region?parent===region:slug!=='anaheim-lax')
-  .map(([slug,name])=>[`/routes/${slug}/`,slug==='anaheim-lax'?disneyTransfer[lang].nav:name]);
+  .map(([slug,name])=>[`/routes/${slug}/`,slug==='anaheim-lax'?disneyTransfer[lang].nav:name])
+  .filter(([path]) => !laTransferCopy[path]);
+ if (!region || `/routes/${region}/` === losAngelesRoutePath) {
+  links.push(...laCityPaths.map(path => [path, laTransferCopy[path].copy[lang].city]));
+ }
  if (includeInland || `/routes/${region}/` === inlandCountyPath) {
   links.push(...inlandCityPaths.map(path=>[path,inlandTransferCopy[path].copy[lang].city]));
  }
@@ -227,6 +237,19 @@ function Page({
   if(path === disneylandGuidePath) return <DisneylandGuide/>;
   if(path === familyGuidePath) return <FamilyGuide/>;
   if(path === sanDiegoPath) return <SanDiegoTransfer/>;
+  if (laTransferCopy[path]) return <CityAirportTransfer copy={laTransferCopy[path].copy}
+    areaPath={losAngelesRoutePath} areaName="Los Angeles" startingFare={laStartingFare}>
+    {path === pasadenaRoutePath ? translateTree(<>
+      <section className="route-booking" id="book-ride">
+        <div className="route-booking-heading"><h2>Book your ride</h2><BookingTip/><FeeSummary/></div>
+        <MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl}
+          title="JasperLAX online booking" allow="payment"/></MobileBooking>
+      </section>
+      <section className="inner-section"><h2>Questions before your ride?</h2><Faq collapsed/></section>
+    </>, lang) : <section className="inner-section">
+      <a className="quote-secondary action-button" href={localePath('/book/',lang)}>{translate('Book your ride',lang)}</a>
+    </section>}
+  </CityAirportTransfer>;
   if(inlandCityPaths.includes(path)) return <InlandTransfer path={path}/>;
   if(path === riversidePath) return <InlandTransfer path={path}>
     <RouteBooking route={r}/>
