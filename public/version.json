@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.22",
-  "version": "1.4.22",
+  "name": "JasperLAX.com Web 1.4.23",
+  "version": "1.4.23",
   "release_date": "2026-12-07",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -47,9 +47,10 @@
     "Five-language $129 one-way Rancho Cucamonga, Ontario, Chino, Upland, Chino Hills and Riverside LAX transfer pages with local trip planning and directional WhatsApp quotes",
     "Eight English Inland Empire airport guides linked from the six city routes",
     "Five-language Pasadena, Downtown Los Angeles, Santa Monica, Long Beach, Hollywood and Beverly Hills LAX routes, from USD99 per vehicle one way",
-    "Localized Disneyland round-trip child-seat benefits on both routes and two existing guides, with corrected one-way examples."
+    "Localized Disneyland round-trip child-seat benefits on both routes and two existing guides, with corrected one-way examples.",
+    "Show the LAX Disneyland round-trip child-seat benefit in the existing transportation guide fare section."
   ],
-  "revision": 22,
+  "revision": 23,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",

@@ -4,6 +4,7 @@ import {LanguageContext, localePath, translate} from './i18n.jsx';
 import {DisneylandTripLinks} from './DisneylandTrips.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
 import {disneylandGuideCopy} from './disneyland-guide-copy.js';
+import {disneylandRouteSeatOffer} from './disneyland-trip-copy.js';
 
 export const disneylandGuidePath = '/guides/lax-to-disneyland/';
 
@@ -15,6 +16,7 @@ export function disneylandGuideMetadata(lang) {
 export default function DisneylandGuide() {
   const lang = useContext(LanguageContext);
   const copy = disneylandGuideCopy[lang];
+  const [laxSeatOffer,,seatRequest] = disneylandRouteSeatOffer[lang];
   const anaheim = localePath('/routes/anaheim-lax/', lang);
   const pickup = localePath('/lax-pickup-guide/', lang);
   const orangeCounty = localePath('/routes/orange-county-lax/', lang);
@@ -34,6 +36,7 @@ export default function DisneylandGuide() {
         <div className="travel-quote">
           <p><strong>{copy.price}</strong></p>
           <p>{copy.priceDetails}</p>
+          <p><strong>{laxSeatOffer}</strong> {seatRequest}</p>
           <p><a className="text-link" href={orangeCounty}>{copy.regionalFare}<ArrowRight size={17}/></a></p>
           <a className="primary" href={anaheim}>{copy.quote}<ArrowRight size={18}/></a>
         </div>
