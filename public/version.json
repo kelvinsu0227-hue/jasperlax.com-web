@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.24",
-  "version": "1.4.24",
+  "name": "JasperLAX.com Web 1.4.25",
+  "version": "1.4.25",
   "release_date": "2026-12-07",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -49,7 +49,8 @@
     "Five-language Pasadena, Downtown Los Angeles, Santa Monica, Long Beach, Hollywood and Beverly Hills LAX routes, from USD99 per vehicle one way",
     "Localized Disneyland round-trip child-seat benefits on both routes and two existing guides, with corrected one-way examples.",
     "Show the LAX Disneyland round-trip child-seat benefit in the existing transportation guide fare section.",
-    "Five-language early and late LAX flight planning, guest pickup with tracking by arrangement, and distinct San Pedro and Long Beach cruise terminal quote links."
+    "Five-language early and late LAX flight planning, guest pickup with tracking by arrangement, and distinct San Pedro and Long Beach cruise terminal quote links.",
+    "Show the USD99 starting fare per vehicle, one way, in both directions for both LAX cruise terminal transfers in five languages."
   ],
   "revision": 23,
   "integration_notes": [

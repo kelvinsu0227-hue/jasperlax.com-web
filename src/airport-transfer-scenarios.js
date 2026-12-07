@@ -71,30 +71,35 @@ export const flightTiming = {
 
 export const cruiseTransfer = {
   en: {
+    rate: 'To or from LAX, from $99 per vehicle, one way',
     title: 'LAX transfers to and from the cruise terminals',
     intro: 'Check the terminal on your cruise documents before booking. San Pedro and Long Beach are separate ports. We confirm the route, pickup timing and fare for your sailing.',
     request: 'Hi JasperLAX, I’d like a private transfer quote for',
     details: 'Ship and sailing date:\nBoarding or disembarkation time:\nFlight number and time:\nPassengers, bags and child seats:',
   },
   zh: {
+    rate: '往返 LAX，两个方向均为每车单程 $99 起',
     title: 'LAX 往返邮轮码头专车接送',
     intro: '预订前先看船票上的码头。San Pedro 和 Long Beach 是两个不同的港口。我们会按您的船期确认接送路线、时间和报价。',
     request: '您好，我想咨询这条邮轮码头专车路线',
     details: '船名和航次日期：\n登船或下船时间：\n航班号和时间：\n人数、行李件数和儿童座椅需求：',
   },
   es: {
+    rate: 'Desde $99 por vehículo y trayecto, en ambos sentidos con LAX',
     title: 'Traslados entre LAX y las terminales de cruceros',
     intro: 'Revisa la terminal que figura en tus documentos de crucero. San Pedro y Long Beach son puertos distintos. Confirmaremos el trayecto, la hora de recogida y la tarifa para tu viaje.',
     request: 'Hola, JasperLAX. Quisiera una cotización de traslado privado para',
     details: 'Barco y fecha de salida:\nHora de embarque o desembarque:\nNúmero y hora del vuelo:\nPasajeros, maletas y sillas infantiles:',
   },
   ja: {
+    rate: 'LAX発・LAX行きとも、片道1台 $99から',
     title: 'LAXとクルーズターミナル間の専用車送迎',
     intro: '予約前に乗船書類でターミナルをご確認ください。サンペドロとロングビーチは別の港です。船のスケジュールに合わせてルート、お迎え時刻、料金をご案内します。',
     request: '次のクルーズターミナル送迎の見積もりをお願いします。',
     details: '船名と出航日：\n乗船または下船時刻：\n便名と時刻：\n人数・荷物の数・チャイルドシート：',
   },
   ko: {
+    rate: 'LAX 출발·도착 모두 차량 1대당 편도 $99부터',
     title: 'LAX와 크루즈 터미널 간 전용 차량',
     intro: '예약 전에 승선 서류에서 터미널을 확인해 주세요. 샌피드로와 롱비치는 서로 다른 항구입니다. 크루즈 일정에 맞춰 경로, 픽업 시간과 요금을 확인해 드립니다.',
     request: '다음 크루즈 터미널 전용 차량의 견적을 받고 싶습니다.',

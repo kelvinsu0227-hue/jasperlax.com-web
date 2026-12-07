@@ -49,6 +49,7 @@ export function CruiseTransfers() {
     <div className="city-planning-grid">
       {cruiseTerminals.map(({id, name, city, address, url}) => <article id={id} key={id}>
         <h3>{name}</h3>
+        <p><strong>{copy.rate}</strong></p>
         <p><a className="text-link" href={url}>{address}</a></p>
         <DirectionalTransferQuotes lang={lang} request={copy.request} details={copy.details}
           directions={[`LAX → ${name}`, `${name} → LAX`]}
