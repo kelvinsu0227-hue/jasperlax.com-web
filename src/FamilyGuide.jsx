@@ -1,7 +1,8 @@
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
-import {familyGuideCopy} from './family-guide-copy.js';
+import {familyDisneylandLinks,familyGuideCopy} from './family-guide-copy.js';
+import {disneylandRoundTripSeatOffer,tripPaths} from './disneyland-trip-copy.js';
 
 export const familyGuidePath = '/guides/lax-airport-transfers-with-kids/';
 
@@ -18,6 +19,7 @@ export function FamilyGuideLink() {
 export default function FamilyGuide() {
   const lang = useContext(LanguageContext);
   const copy = familyGuideCopy[lang];
+  const [disneylandLinksTitle,laxDisneyland,snaDisneyland] = familyDisneylandLinks[lang];
   const pickup = localePath('/lax-pickup-guide/', lang);
 
   return <main className="inner-page airport-guide travel-article">
@@ -51,6 +53,14 @@ export default function FamilyGuide() {
         <p>{copy.arrival}</p>
         <p>{copy.pickup}</p>
         <a className="text-link" href={pickup}>{copy.pickupLink}<ArrowRight size={17}/></a>
+      </section>
+      <section className="guide-section" aria-labelledby="family-disneyland-title">
+        <h2 id="family-disneyland-title">{disneylandLinksTitle}</h2>
+        <p>{disneylandRoundTripSeatOffer[lang]}</p>
+        <ul className="travel-checklist">
+          <li><a className="text-link" href={localePath('/routes/anaheim-lax/',lang)}>{laxDisneyland}<ArrowRight size={17} aria-hidden="true"/></a></li>
+          <li><a className="text-link" href={localePath(tripPaths.sna,lang)}>{snaDisneyland}<ArrowRight size={17} aria-hidden="true"/></a></li>
+        </ul>
       </section>
       <section className="guide-section" aria-labelledby="family-details-title">
         <h2 id="family-details-title">{copy.detailsTitle}</h2>

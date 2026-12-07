@@ -21,6 +21,30 @@ export const disneylandHomeLabels = {
   ko: ['디즈니랜드 및 애너하임', '디즈니랜드']
 };
 
+export const disneylandFamilyFare = {
+  en: ['One-way fare with two child seats', 'Child seats are $30 each. Add $60 to the starting vehicle fare and budget from $179 via LAX or $159 via SNA for one ride between the airport and your Disneyland-area hotel. Confirm the final fare and suitable seats before you book.'],
+  zh: ['加两个儿童座椅，单程多少钱？', '儿童座椅每个 $30，两个加 $60。迪士尼周边酒店往返机场，LAX 每车单程 $179 起，SNA 每车单程 $159 起。预订前请确认最终报价及是否有合适的座椅。'],
+  es: ['Precio por trayecto con dos sillas infantiles', 'Cada silla cuesta $30. Al sumar $60 al precio inicial del vehículo, un trayecto entre el aeropuerto y tu hotel de Disneyland cuesta desde $179 para LAX o $159 para SNA. Confirma el precio final y las sillas adecuadas antes de reservar.'],
+  ja: ['チャイルドシート2台付きの片道料金', 'チャイルドシートは1台30ドル、2台で60ドルです。空港とディズニーランド周辺ホテル間の片道料金は、車両1台あたりロサンゼルス国際空港（LAX）なら179ドルから、ジョン・ウェイン空港（SNA）なら159ドルから。ご予約前に最終料金とお子様に合うシートをご確認ください。'],
+  ko: ['카시트 2개를 포함한 편도 요금', '카시트는 개당 $30이며, 2개는 $60입니다. 공항과 디즈니랜드 인근 호텔 사이의 차량 1대 편도 요금은 LAX 이용 시 $179부터, SNA 이용 시 $159부터입니다. 예약 전에 최종 요금과 자녀에게 맞는 카시트를 확인해 주세요.']
+};
+
+export const disneylandRoundTripSeatOffer = {
+  en: 'Book both rides between LAX and your Disneyland-area hotel and we’ll waive the child-seat fee. For a round trip via SNA, car seats and boosters are included at no extra charge. Request them when you book so we can confirm which seats are available and suitable for your children.',
+  zh: '预订 LAX 往返迪士尼周边酒店的两程接送，免收儿童座椅费。预订 SNA 往返迪士尼周边酒店的两程接送，免费提供儿童安全座椅和增高座椅（Booster）。订车时请提前注明需要的座椅，我们会确认是否有适合孩子的款式。',
+  es: 'Reserva los dos trayectos entre LAX y tu hotel cerca de Disneyland y no te cobraremos las sillas infantiles. Si reservas ida y vuelta desde SNA, las sillas infantiles y los asientos elevadores están incluidos sin cargo adicional. Pídelos al reservar para que podamos confirmar qué opciones están disponibles y son adecuadas para tus hijos.',
+  ja: 'ロサンゼルス国際空港（LAX）とディズニーランド周辺ホテル間の往復送迎をご予約いただくと、チャイルドシート料金はかかりません。ジョン・ウェイン空港（SNA）との往復送迎では、チャイルドシートとジュニアシートを追加料金なしでご用意します。ご予約時にお申し出ください。お子様に合うシートの空き状況を確認します。',
+  ko: 'LAX와 디즈니랜드 인근 호텔 간 왕복 이동을 예약하면 카시트 요금이 면제됩니다. SNA에서 왕복 이동을 예약하면 카시트와 부스터 시트를 추가 요금 없이 제공합니다. 예약 시 필요한 좌석을 알려주시면 자녀에게 적합한 좌석의 이용 가능 여부를 확인해 드립니다.'
+};
+
+export const disneylandRouteSeatOffer = {
+  en: ['Child seats included with a round trip.', 'Car seats and boosters included with a round trip.', 'Request the seats when you book. We’ll confirm availability and fit.'],
+  zh: ['预订往返，免儿童座椅费。', '预订往返，免费提供儿童安全座椅和增高座椅。', '订车时请说明需要的座椅，我们会确认供应和适用性。'],
+  es: ['Sillas infantiles incluidas al reservar ida y vuelta.', 'Sillas infantiles y elevadores incluidos al reservar ida y vuelta.', 'Pide las sillas al reservar para confirmar disponibilidad e idoneidad.'],
+  ja: ['往復予約ならチャイルドシート無料。', '往復予約ならチャイルドシートとジュニアシート無料。', 'ご予約時にお申し出ください。空き状況と適合性を確認します。'],
+  ko: ['왕복 예약 시 카시트 요금이 면제됩니다.', '왕복 예약 시 카시트와 부스터 시트가 무료입니다.', '예약 시 필요한 좌석을 알려주시면 이용 가능 여부와 적합성을 확인해 드립니다.']
+};
+
 export const tripCopy = {
   en: {
     return: ['Disneyland to LAX: Planning Your Last Day', 'How to fit in one last park visit, collect your bags after checkout and get from your Anaheim hotel to LAX.',
@@ -53,7 +77,7 @@ export const tripCopy = {
       [
         ['SNA to your Disneyland-area hotel', 'Send your flight number and the full hotel address. After you land, collect your bags and follow the meeting instructions confirmed for your reservation. John Wayne Airport lists separate pickup instructions for different transportation services.'],
         ['Disneyland-area hotel to SNA', 'Share your departure flight, the hotel name and the entrance you’ll use. If you’re checking out and visiting the park first, arrange bag storage with your hotel and collect everything before pickup.'],
-        ['Six seats, with room to plan around bags', 'A private Sienna carries up to six passengers. To request a child seat, tell us each child’s age, height and weight before booking. Seats are $30 each, subject to availability and suitability. Yes, a standard folded stroller fits in our Sienna. If you’re bringing a double stroller, using all six seats or traveling with several large suitcases, send the stroller’s folded dimensions and the number and sizes of your bags so we can confirm space before you book.'],
+        ['Six seats, with room to plan around bags', 'A private Sienna carries up to six passengers. To request a child seat, tell us each child’s age, height and weight before booking. For a one-way booking, seats are $30 each, subject to availability and suitability. Yes, a standard folded stroller fits in our Sienna. If you’re bringing a double stroller, using all six seats or traveling with several large suitcases, send the stroller’s folded dimensions and the number and sizes of your bags so we can confirm space before you book.'],
         ['What the $99 starting rate covers', 'It’s a one-way starting rate for the vehicle in either direction. Confirm the final price and pickup details before booking. Parking and highway tolls are included. Gratuity is extra.']
       ]]
   },
@@ -88,7 +112,7 @@ export const tripCopy = {
       [
         ['从 SNA 去迪士尼酒店', '请提供航班号和酒店完整地址。落地后先取行李，再按订单确认的会合指引上车。不同交通服务在机场有各自的接载安排。'],
         ['从迪士尼酒店去 SNA', '请提供出发航班、酒店全名及会合入口。退房后还想进园的话，先和酒店安排好寄存，等车前把行李取齐。'],
-        ['最多六位乘客', '儿童座椅 $30 每个，提前预约并确认适用性。请告诉我们人数、行李数量和折叠婴儿车尺寸，尤其是六人同行时。'],
+        ['最多六位乘客', '单程预订儿童座椅 $30 每个，提前预约并确认适用性。请告诉我们人数、行李数量和折叠婴儿车尺寸，尤其是六人同行时。'],
         ['$99 是每车单程起价', '两个方向均适用，预订前确认最终价格和接送细节。价格包含停车费和高速公路通行费，小费另计。']
       ]]
   }
@@ -125,7 +149,7 @@ tripCopy.es = {
     [
       ['De SNA a tu hotel', 'Indica el número de vuelo y la dirección completa. Después de recoger tus maletas, sigue las indicaciones de encuentro de la reserva. El aeropuerto tiene zonas distintas según el servicio.'],
       ['De tu hotel a SNA', 'Comparte el vuelo de salida y la entrada donde podrás esperar. Si vuelves al parque tras dejar la habitación, acuerda con el hotel cuándo recoger el equipaje.'],
-      ['Hasta seis pasajeros', 'Pide las sillas infantiles antes del viaje. Cuestan $30 cada una, previa confirmación de disponibilidad y adecuación. Facilita el número de maletas y el tamaño del cochecito plegado.'],
+      ['Hasta seis pasajeros', 'Pide las sillas infantiles antes del viaje. En reservas de solo ida, cuestan $30 cada una, previa confirmación de disponibilidad y adecuación. Facilita el número de maletas y el tamaño del cochecito plegado.'],
       ['Desde $99 por vehículo y trayecto', 'La tarifa inicial se aplica en ambos sentidos. Confirma el precio antes de reservar. Incluye aparcamiento y peajes. La propina se paga aparte.']
     ]]
 };

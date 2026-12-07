@@ -1,3 +1,11 @@
+export const familyDisneylandLinks = {
+  en: ['Disneyland airport transfers', 'LAX ↔ Disneyland', 'SNA ↔ Disneyland'],
+  zh: ['迪士尼机场接送', 'LAX ↔ 迪士尼', 'SNA ↔ 迪士尼'],
+  es: ['Traslados al aeropuerto para Disneyland', 'LAX ↔ Disneyland', 'SNA ↔ Disneyland'],
+  ja: ['ディズニーランドの空港送迎', 'ロサンゼルス国際空港（LAX） ↔ ディズニーランド', 'ジョン・ウェイン空港（SNA） ↔ ディズニーランド'],
+  ko: ['디즈니랜드 공항 이동', 'LAX ↔ 디즈니랜드', 'SNA ↔ 디즈니랜드']
+};
+
 export const familyGuideCopy = {
   en: {
     title: 'LAX Airport Transfers with Kids',
@@ -22,7 +30,7 @@ export const familyGuideCopy = {
     pickup: 'Once you’ve collected your bags, text your driver your terminal and the number on the white pickup column. Wait there so the driver can pull up to your column.',
     ownSeatTitle: 'Bringing your own car seat?',
     ownSeat: 'Tell us the make and model, whether it will be used rear-facing or forward-facing, and whether it will ride in the cabin or travel as a spare. If it’s in a travel bag, include that bag in your luggage list. If you add a child or switch seats after booking, let us know so we can check the setup again.',
-    feeExample: 'For example, two seats requested for the same ride add US$70 in seat fees. For a round trip, check which seats and fees are listed for each leg.',
+    feeExample: 'For example, two seats requested for the same ride add US$60 in seat fees. For a round trip, check which seats and fees are listed for each leg.',
     measureTitle: 'Measure what you’ll actually bring',
     measure: 'Fold the stroller as you normally would and measure length × width × height, including the wheels and handle. Measure hard-shell suitcases on the outside, including wheels. List carry-ons, stroller bags and any extra box separately. If you don’t have a tape measure, send the stroller model and the suitcase sizes you know, and we’ll tell you what else we need.',
     arrivalTitle: 'Getting from baggage claim to the car',
@@ -57,7 +65,7 @@ export const familyGuideCopy = {
     pickup: '取完行李后，把航站楼和白色接客柱号发给司机。请在柱旁等候，司机会开到该柱接您。',
     ownSeatTitle: '如果我们自带座椅呢？',
     ownSeat: '请告诉我们座椅的品牌和型号、是后向还是前向，以及是上车时要用，还是只作为行李带走。如果座椅装在旅行袋里，也把这个袋子列进行李。订车后如果多带一位孩子或换了座椅，发个消息，我们会重新确认座位安排。',
-    feeExample: '例如，同一程需要两个儿童座椅，座椅费合计 70 美元。往返接送请分别核对每一程列了几个座椅、收多少费用。',
+    feeExample: '例如，同一程需要两个儿童座椅，座椅费合计 60 美元。往返接送请分别核对每一程列了几个座椅、收多少费用。',
     measureTitle: '行李和婴儿车怎么量？',
     measure: '把婴儿车按平时的方式折好，量长、宽、高，轮子和把手也算进去。硬壳箱量外部尺寸，别漏掉轮子。登机箱、婴儿车旅行袋和额外的纸箱请单独列出来。没有卷尺也可以先发婴儿车型号和知道的行李尺寸，我们会告诉您还需要确认什么。',
     arrivalTitle: '带孩子落地后，怎么和司机会合？',
@@ -92,7 +100,7 @@ export const familyGuideCopy = {
     pickup: 'Cuando recojas las maletas, envía al conductor tu terminal y el número de la columna blanca de recogida. Espera junto a esa columna para que el conductor pase a buscarte.',
     ownSeatTitle: '¿Traes tu propia silla?',
     ownSeat: 'Dinos la marca y el modelo, si la usarás a contramarcha o hacia delante y si irá instalada o como equipaje. Si va en una bolsa de viaje, añade la bolsa a tu lista de equipaje. Si después de reservar cambia el número de niños o de sillas, avísanos para revisar la distribución.',
-    feeExample: 'Por ejemplo, dos sillas para el mismo trayecto suman US$70. Para ida y vuelta, comprueba las sillas y los cargos de cada trayecto.',
+    feeExample: 'Por ejemplo, dos sillas para el mismo trayecto suman US$60. Para ida y vuelta, comprueba las sillas y los cargos de cada trayecto.',
     measureTitle: 'Cómo medir el cochecito y las maletas',
     measure: 'Pliega el cochecito como siempre y mide largo × ancho × alto, incluidas las ruedas y el manillar. Mide las maletas rígidas por fuera, con sus ruedas. Anota por separado el equipaje de mano, la bolsa del cochecito y cualquier caja. Si no tienes una cinta métrica, envíanos el modelo del cochecito y las medidas que sepas.',
     arrivalTitle: 'De la recogida de equipaje al auto',
@@ -127,7 +135,7 @@ export const familyGuideCopy = {
     pickup: '荷物を受け取ったら、ターミナルと白い乗車用の柱番号をドライバーにお送りください。その柱のそばでお待ちいただければ、ドライバーが迎えに上がります。',
     ownSeatTitle: 'チャイルドシートを持参する場合',
     ownSeat: 'メーカーと型番、後ろ向きか前向きか、乗車中に使うか荷物として運ぶかをお知らせください。旅行用バッグに入れる場合は、荷物の一覧にそのバッグも含めてください。予約後にお子様の人数やシートが変わった場合は、座席の配置を再確認しますのでご連絡ください。',
-    feeExample: 'たとえば同じ区間でシート2台をご希望の場合、シート代は合計70米ドルです。往復なら、区間ごとに台数と料金を確認してください。',
+    feeExample: 'たとえば同じ区間でシート2台をご希望の場合、シート代は合計60米ドルです。往復なら、区間ごとに台数と料金を確認してください。',
     measureTitle: 'ベビーカーとスーツケースの測り方',
     measure: '普段どおりにベビーカーを折りたたみ、車輪とハンドルも含めて縦・横・高さを測ってください。スーツケースも車輪を含めた外寸をお知らせください。機内持ち込みバッグ、ベビーカー用バッグ、箱は別に数えます。測れない場合は、ベビーカーの型番と分かる範囲の寸法をお送りください。',
     arrivalTitle: '到着後のドライバーとの待ち合わせ',
@@ -162,7 +170,7 @@ export const familyGuideCopy = {
     pickup: '짐을 찾은 뒤 터미널과 흰색 승차 기둥의 번호를 기사에게 보내 주세요. 기둥 옆에서 기다리시면 기사가 그곳으로 옵니다.',
     ownSeatTitle: '카시트를 직접 가져오시나요?',
     ownSeat: '제조사와 모델, 뒤보기인지 앞보기인지, 차 안에서 사용할지 짐으로만 실을지 알려 주세요. 여행용 가방에 담아 오신다면 그 가방도 짐 목록에 넣어 주세요. 예약 후 아이 인원이나 카시트가 바뀌면 알려 주시면 좌석 배치를 다시 확인해 드립니다.',
-    feeExample: '예를 들어 같은 구간에 카시트 두 개를 요청하면 카시트 요금은 총 미화 70달러입니다. 왕복 견적은 구간마다 카시트 개수와 요금을 확인하세요.',
+    feeExample: '예를 들어 같은 구간에 카시트 두 개를 요청하면 카시트 요금은 총 미화 60달러입니다. 왕복 견적은 구간마다 카시트 개수와 요금을 확인하세요.',
     measureTitle: '유모차와 가방 크기 재는 법',
     measure: '유모차를 평소처럼 접은 뒤 바퀴와 손잡이까지 포함해 길이 × 너비 × 높이를 재 주세요. 단단한 여행 가방은 바퀴를 포함한 바깥 치수를 알려 주세요. 기내 반입 가방, 유모차 가방, 별도 상자는 각각 적어 주세요. 줄자가 없다면 유모차 모델과 알고 계신 가방 크기부터 보내 주세요.',
     arrivalTitle: '짐을 찾고 기사와 만나는 방법',

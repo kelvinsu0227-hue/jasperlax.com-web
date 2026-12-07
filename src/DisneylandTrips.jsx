@@ -3,7 +3,7 @@ import {ArrowRight, WhatsappLogo} from '@phosphor-icons/react';
 import {LanguageContext,localePath,translate} from './i18n.jsx';
 import {disneyQuoteUrl,disneyTransfer} from './DisneylandTransfer.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
-import {tripCopy,tripLabels,tripPaths} from './disneyland-trip-copy.js';
+import {disneylandFamilyFare,disneylandRoundTripSeatOffer,disneylandRouteSeatOffer,tripCopy,tripLabels,tripPaths} from './disneyland-trip-copy.js';
 
 export {tripPaths};
 const tripByPath = Object.fromEntries(Object.entries(tripPaths).map(([key,path]) => [path,key]));
@@ -47,12 +47,14 @@ export default function DisneylandTrip({path}) {
   const [arrival,departure,details] = quoteMessages[lang];
   const quote = message => `https://wa.me/16267042786?text=${encodeURIComponent(`${message}\n${details}`)}`;
   const product = key === 'sna';
+  const [,snaSeatOffer,seatRequest] = disneylandRouteSeatOffer[lang];
 
   return <main className="inner-page airport-guide travel-article">
     <div className="breadcrumb"><a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath(anaheimRoute,lang)}>Disneyland</a></div>
     <article aria-labelledby="disneyland-trip-title">
       <h1 id="disneyland-trip-title">{title}</h1>
       <p className="lead">{intro}</p>
+      {product && <p className="fee-summary"><strong>{snaSeatOffer}</strong> {seatRequest}</p>}
       {product && <nav className="disney-direction-actions sna-quote-actions" aria-label={title}>
         <a className="primary" href={quote(arrival)}><WhatsappLogo size={22} aria-hidden="true"/>{inbound}</a>
         <a className="primary" href={quote(departure)}><WhatsappLogo size={22} aria-hidden="true"/>{outbound}</a>
@@ -61,6 +63,11 @@ export default function DisneylandTrip({path}) {
         <h2 id={`disneyland-trip-${index}`}>{heading}</h2>
         <p>{body}</p>
       </section>)}
+      {key==='airports' && <section className="guide-section" aria-labelledby="disneyland-family-fare">
+        <h2 id="disneyland-family-fare">{disneylandFamilyFare[lang][0]}</h2>
+        <p>{disneylandFamilyFare[lang][1]}</p>
+        <p>{disneylandRoundTripSeatOffer[lang]}</p>
+      </section>}
       <section className="guide-section">
         {lang==='en' && product && <div><FamilyGuideLink/></div>}
         {lang==='en' && key==='airports' ? <>
