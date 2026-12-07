@@ -1,10 +1,12 @@
 import {useContext} from 'react';
-import {LanguageContext,translateTree} from './i18n.jsx';
+import {LanguageContext,localePath,translateTree} from './i18n.jsx';
 import {ArrowRight,WhatsappLogo,ChatText} from '@phosphor-icons/react';
 import {disneylandGuidePath} from './DisneylandGuide.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
+import {GuestPickup} from './AirportTransferScenarios.jsx';
 
 import {airportGuideCopy} from './airport-guide-copy.js';
+import {cruiseTransfer, guestPickup} from './airport-transfer-scenarios.js';
 
 export function airportGuideMetadata(lang) {
   const {title, searchTitle = title, description} = airportGuideCopy[lang];
@@ -42,6 +44,15 @@ function MeetingDiagram({curb=false}) {
   </svg>;
 }
 
+function CruiseGuideLink() {
+  const lang = useContext(LanguageContext);
+  return <div className="guide-jumps">
+    <a href={`${localePath('/routes/long-beach-lax/',lang)}#cruise-transfers`}>
+      {cruiseTransfer[lang].title}<ArrowRight size={17} aria-hidden="true"/>
+    </a>
+  </div>;
+}
+
 export default function AirportGuide({onBook,Book,faq}) {
   const lang=useContext(LanguageContext);
   const copy = airportGuideCopy[lang];
@@ -49,7 +60,7 @@ export default function AirportGuide({onBook,Book,faq}) {
     <div className="breadcrumb"><a href="/">Home</a><span> / </span><span>LAX pickup &amp; drop-off guide</span></div>
     <h1>{copy.title}</h1>
     <p className="lead">{copy.lead}</p>
-    <nav className="guide-jumps" aria-label="Guide sections"><a href="#guide-arrivals">LAX arrivals<ArrowRight size={17}/></a><a href="#guide-waiting">Waiting & buffer time<ArrowRight size={17}/></a><a href="#guide-departures">LAX departures<ArrowRight size={17}/></a></nav>
+    <nav className="guide-jumps" aria-label="Guide sections"><a href="#guide-arrivals">LAX arrivals<ArrowRight size={17}/></a><a href="#guest-pickup">{guestPickup[lang].action}<ArrowRight size={17} aria-hidden="true"/></a><a href="#guide-waiting">Waiting & buffer time<ArrowRight size={17}/></a><a href="#guide-departures">LAX departures<ArrowRight size={17}/></a></nav>
     <section className="guide-section" aria-labelledby="lax-terminal-pickup">
       <h2 id="lax-terminal-pickup">{copy.where}</h2>
       <div className="city-planning-grid">
@@ -58,6 +69,7 @@ export default function AirportGuide({onBook,Book,faq}) {
       </div>
       <a className="text-link" href="https://www.flylax.com/lax-traffic-and-ground-transportation">{copy.updates}<ArrowRight size={17}/></a>
     </section>
+    <GuestPickup/>
     <section className="guide-section" id="guide-arrivals"><span className="eyebrow">01 / ARRIVALS</span><h2>{copy.meeting}</h2><p className="guide-intro">Your chauffeur contacts you by text and WhatsApp before your flight lands. Follow the meeting option arranged for your reservation.</p>
       <div className="meeting-options"><article><MeetingDiagram/><div className="meeting-copy"><h3>Meet & Greet</h3><p>Your chauffeur welcomes you with a name sign in the arrivals hall.</p><span className="guide-label">Inside the terminal</span></div></article><article><MeetingDiagram curb/><div className="meeting-copy"><h3>Curbside Pickup</h3><p>{lang === 'en' ? 'Bags in hand? Text your terminal and white column number. Stay by the column so your driver can pull up and find you.' : 'Collect your bags, then send the number on your white pickup column to your chauffeur.'}</p><span className="guide-label">B8 · 4A · 7F — example column numbers</span></div></article></div>
       <p className="fine-print">Illustrations show the meeting process, not an airport map. Confirm your terminal, level and designated white pickup column with your chauffeur and follow current airport signs.</p>
@@ -76,6 +88,7 @@ export default function AirportGuide({onBook,Book,faq}) {
       </>}
       <div><a className="text-link" href={disneylandGuidePath}>{copy.disneyTitle}<ArrowRight size={18} aria-hidden="true"/></a></div>
     </section>
+    <CruiseGuideLink/>
     <section className="guide-help"><div><h2>Need a hand?</h2><p>Text / WhatsApp: +1 (626) 704-2786</p></div><div><a className="quote-secondary action-button" href="sms:+16267042786"><ChatText size={20} aria-hidden="true"/>Text our team</a><a className="primary" href="https://wa.me/16267042786" target="_blank" rel="noopener noreferrer"><WhatsappLogo size={22}/>Chat on WhatsApp</a><Book onBook={onBook}/></div></section>
   </main>,lang);
 }

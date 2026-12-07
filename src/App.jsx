@@ -17,6 +17,7 @@ import Reviews from './Reviews.jsx';
 import AboutContact,{LanguageLinks,LuggageExamples,searchCopy} from './SearchContent.jsx';
 import {brandCopy} from './brand-copy.js';
 import CityPlanning from './CityPlanning.jsx';
+import {CruiseTransfers, FlightTiming} from './AirportTransferScenarios.jsx';
 import {routeDescription} from './search-metadata.js';
 import AirportGuide, {airportGuideMetadata} from './AirportGuide.jsx';
 import DisneylandGuide, {disneylandGuidePath, disneylandGuideMetadata} from './DisneylandGuide.jsx';
@@ -239,6 +240,8 @@ function Page({
   if(path === sanDiegoPath) return <SanDiegoTransfer/>;
   if (laTransferCopy[path]) return <CityAirportTransfer copy={laTransferCopy[path].copy}
     areaPath={losAngelesRoutePath} areaName="Los Angeles" startingFare={laStartingFare}>
+    {path === pasadenaRoutePath && <FlightTiming/>}
+    {path === '/routes/long-beach-lax/' && <CruiseTransfers/>}
     {path === pasadenaRoutePath ? translateTree(<>
       <section className="route-booking" id="book-ride">
         <div className="route-booking-heading"><h2>Book your ride</h2><BookingTip/><FeeSummary/></div>
@@ -252,6 +255,7 @@ function Page({
   </CityAirportTransfer>;
   if(inlandCityPaths.includes(path)) return <InlandTransfer path={path}/>;
   if(path === riversidePath) return <InlandTransfer path={path}>
+    <FlightTiming/>
     <RouteBooking route={r}/>
     <RoutePlanning route={r} onBook={onBook} Book={Book} contactUrl={wa("Hi JasperLAX, I'd like to ask about a Toyota Sienna transfer between Riverside and LAX.")}/>
     {translateTree(<>
@@ -265,7 +269,7 @@ function Page({
   if(path==='/about/'||path==='/contact/') return <AboutContact contact={path==='/contact/'}/>;
   if(city){
    const [slug,name,parent,notes]=city;const region=routes.find(r=>r[0]===parent);const c=serviceCopy[lang];
-   return translateTree(<main className="inner-page city-route-page"><div className="breadcrumb"><a href="/">Home</a> / <a href="/routes/">Routes</a> / {name}</div><span className="eyebrow">PRIVATE TOYOTA SIENNA TRANSFERS</span>{slug==='anaheim-lax'?<><DisneylandTransferHero/><DisneylandTransferPlanning/></>:<><h1>{quoteLanguages.has(lang)?cityQuoteCopy(name,lang).title:`${name} ↔ LAX`}</h1>{quoteLanguages.has(lang)?<CityQuote city={name}/>:<p className="lead">{`Private Toyota Sienna airport transfers between ${name} and LAX, in either direction.`}</p>}</>}<section className="route-booking" id="book-ride"><div className="route-booking-heading"><h2>Book your ride</h2><p>{notes[['en','zh','es','ja','ko'].indexOf(lang)]}</p><BookingTip/><FeeSummary/></div><MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} title="JasperLAX online booking" allow="payment"/></MobileBooking></section>{slug!=='anaheim-lax'&&<CityPlanning city={city}/>}<section className="inner-section"><LuggageCheck quoteUrl={quoteLanguages.has(lang)?transferQuoteUrl(lang,name):undefined}/><p>{c.areaText}</p><Link href={`/routes/${parent}/`}>{region[1]} ↔ LAX</Link><Link href="/lax-pickup-guide/">{c.guide}</Link>{slug === 'anaheim-lax' && <><Link href={disneylandGuidePath}>{airportGuideCopy[lang].disneyTitle}</Link><DisneylandTripLinks/></>}</section><section className="inner-section"><h2>Questions before your ride?</h2><Faq collapsed/></section><section className="inner-section"><h2>Other service areas.</h2><RouteList/><CityLinks/></section></main>,lang);
+   return translateTree(<main className="inner-page city-route-page"><div className="breadcrumb"><a href="/">Home</a> / <a href="/routes/">Routes</a> / {name}</div><span className="eyebrow">PRIVATE TOYOTA SIENNA TRANSFERS</span>{slug==='anaheim-lax'?<><DisneylandTransferHero/><DisneylandTransferPlanning/></>:<><h1>{quoteLanguages.has(lang)?cityQuoteCopy(name,lang).title:`${name} ↔ LAX`}</h1>{quoteLanguages.has(lang)?<CityQuote city={name}/>:<p className="lead">{`Private Toyota Sienna airport transfers between ${name} and LAX, in either direction.`}</p>}</>}<section className="route-booking" id="book-ride"><div className="route-booking-heading"><h2>Book your ride</h2><p>{notes[['en','zh','es','ja','ko'].indexOf(lang)]}</p><BookingTip/><FeeSummary/></div><MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} title="JasperLAX online booking" allow="payment"/></MobileBooking></section>{slug!=='anaheim-lax'&&<CityPlanning city={city}/>}{slug==='irvine-lax'&&<FlightTiming/>}<section className="inner-section"><LuggageCheck quoteUrl={quoteLanguages.has(lang)?transferQuoteUrl(lang,name):undefined}/><p>{c.areaText}</p><Link href={`/routes/${parent}/`}>{region[1]} ↔ LAX</Link><Link href="/lax-pickup-guide/">{c.guide}</Link>{slug === 'anaheim-lax' && <><Link href={disneylandGuidePath}>{airportGuideCopy[lang].disneyTitle}</Link><DisneylandTripLinks/></>}</section><section className="inner-section"><h2>Questions before your ride?</h2><Faq collapsed/></section><section className="inner-section"><h2>Other service areas.</h2><RouteList/><CityLinks/></section></main>,lang);
   }
   if (path === '/privacy/' || path === '/policies/') return <ServiceInformation privacy={path === '/privacy/'}/>;
   if (path === '/my-booking/') return translateTree(<main className="inner-page my-booking-page"><div className="breadcrumb"><a href="/">Home</a> / My Booking</div><h1>My Booking</h1><p className="lead">Sign in to Moovs to view your reservations.</p><section className="my-booking-card"><h2>Already booked?</h2><ol><li>Open the Moovs customer portal below.</li><li>If you see a booking form, select Login. Use the phone number or email address from your reservation and enter the verification code.</li><li>Once signed in, select Orders from the account menu to view your bookings.</li></ol><a className="primary" href={config.customerPortalUrl} {...ext}>Open Moovs · My bookings<ArrowUpRight size={20}/></a><p className="muted">Moovs redirects guests to its booking form before login. Your reservations are available after you sign in.</p></section><section className="inner-section"><h2>Need help finding your booking?</h2><p>You can also use the reservation link in your confirmation email, or contact our team.</p><a className="quote-secondary action-button" href={wa()} {...ext}>Chat with us on WhatsApp</a></section></main>,lang);
