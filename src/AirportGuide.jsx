@@ -3,6 +3,8 @@ import {LanguageContext,localePath,translateTree} from './i18n.jsx';
 import {ArrowRight,WhatsappLogo,ChatText} from '@phosphor-icons/react';
 import {disneylandGuidePath} from './DisneylandGuide.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
+import {ranchoGuidePath} from './inland-guide-copy.js';
+import {ranchoCucamongaPath} from './rancho-cucamonga-copy.js';
 import {GuestPickup} from './AirportTransferScenarios.jsx';
 
 import {airportGuideCopy} from './airport-guide-copy.js';
@@ -60,15 +62,24 @@ export default function AirportGuide({onBook,Book,faq}) {
     <div className="breadcrumb"><a href="/">Home</a><span> / </span><span>LAX pickup &amp; drop-off guide</span></div>
     <h1>{copy.title}</h1>
     <p className="lead">{copy.lead}</p>
-    <nav className="guide-jumps" aria-label="Guide sections"><a href="#guide-arrivals">LAX arrivals<ArrowRight size={17}/></a><a href="#guest-pickup">{guestPickup[lang].action}<ArrowRight size={17} aria-hidden="true"/></a><a href="#guide-waiting">Waiting & buffer time<ArrowRight size={17}/></a><a href="#guide-departures">LAX departures<ArrowRight size={17}/></a></nav>
+    {lang !== 'en' && <nav className="guide-jumps" aria-label="Guide sections"><a href="#guide-arrivals">LAX arrivals<ArrowRight size={17}/></a><a href="#guest-pickup">{guestPickup[lang].action}<ArrowRight size={17} aria-hidden="true"/></a><a href="#guide-waiting">Waiting & buffer time<ArrowRight size={17}/></a><a href="#guide-departures">LAX departures<ArrowRight size={17}/></a></nav>}
     <section className="guide-section" aria-labelledby="lax-terminal-pickup">
       <h2 id="lax-terminal-pickup">{copy.where}</h2>
       <div className="city-planning-grid">
-        <article><h3>{copy.friends}</h3><p>{copy.friendsText}</p><a className="text-link" href="https://www.flylax.com/parking-at-lax">{copy.parking}<ArrowRight size={17}/></a></article>
-        <article><h3>{copy.curb}</h3><p>{copy.authorized}</p><p>{copy.bags}{' '}<strong>{copy.whiteColumn}</strong>{' '}{copy.wait}</p></article>
+        <article id={lang === 'en' ? 'friends-family-pickup' : undefined}><h3>{copy.friends}</h3>
+          {lang === 'en' ? <ol className="travel-checklist">{copy.friendsSteps.map(step => <li key={step}>{step}</li>)}</ol> : <p>{copy.friendsText}</p>}
+          <a className="text-link" href={lang === 'en' ? 'https://www.flylax.com/lax-traffic-and-ground-transportation' : 'https://www.flylax.com/parking-at-lax'}>{copy.parking}<ArrowRight size={17}/></a>
+        </article>
+        <article id={lang === 'en' ? 'private-car-pickup' : undefined}><h3>{copy.curb}</h3><p>{copy.authorized}</p>
+          {lang === 'en' ? <>
+            <ol className="travel-checklist"><li>{copy.bags}</li><li><strong>{copy.whiteColumn}</strong></li><li>{copy.wait}</li></ol>
+            <p>Booked Meet &amp; Greet? Follow your confirmation to meet your driver with a name sign inside the arrivals hall.</p>
+          </> : <p>{copy.bags}{' '}<strong>{copy.whiteColumn}</strong>{' '}{copy.wait}</p>}
+        </article>
       </div>
       <a className="text-link" href="https://www.flylax.com/lax-traffic-and-ground-transportation">{copy.updates}<ArrowRight size={17}/></a>
     </section>
+    {lang === 'en' && <nav className="guide-jumps" aria-label="Guide sections"><a href="#guide-arrivals">LAX arrivals<ArrowRight size={17}/></a><a href="#guest-pickup">{guestPickup[lang].action}<ArrowRight size={17} aria-hidden="true"/></a><a href="#guide-waiting">Waiting & buffer time<ArrowRight size={17}/></a><a href="#guide-departures">LAX departures<ArrowRight size={17}/></a></nav>}
     <GuestPickup/>
     <section className="guide-section" id="guide-arrivals"><span className="eyebrow">01 / ARRIVALS</span><h2>{copy.meeting}</h2><p className="guide-intro">Your chauffeur contacts you by text and WhatsApp before your flight lands. Follow the meeting option arranged for your reservation.</p>
       <div className="meeting-options"><article><MeetingDiagram/><div className="meeting-copy"><h3>Meet & Greet</h3><p>Your chauffeur welcomes you with a name sign in the arrivals hall.</p><span className="guide-label">Inside the terminal</span></div></article><article><MeetingDiagram curb/><div className="meeting-copy"><h3>Curbside Pickup</h3><p>{lang === 'en' ? 'Bags in hand? Text your terminal and white column number. Stay by the column so your driver can pull up and find you.' : 'Collect your bags, then send the number on your white pickup column to your chauffeur.'}</p><span className="guide-label">B8 · 4A · 7F — example column numbers</span></div></article></div>
@@ -88,6 +99,10 @@ export default function AirportGuide({onBook,Book,faq}) {
       </>}
       <div><a className="text-link" href={disneylandGuidePath}>{copy.disneyTitle}<ArrowRight size={18} aria-hidden="true"/></a></div>
     </section>
+    {lang === 'en' && <section className="guide-section">
+      <h2>Continuing to the Inland Empire?</h2>
+      <p>For a door-to-door ride, see our <a href={ranchoCucamongaPath}>LAX to Rancho Cucamonga transfer</a>. Compare the train, FlyAway and private car in our <a href={ranchoGuidePath}>Rancho Cucamonga airport guide</a>.</p>
+    </section>}
     <CruiseGuideLink/>
     <section className="guide-help"><div><h2>Need a hand?</h2><p>Text / WhatsApp: +1 (626) 704-2786</p></div><div><a className="quote-secondary action-button" href="sms:+16267042786"><ChatText size={20} aria-hidden="true"/>Text our team</a><a className="primary" href="https://wa.me/16267042786" target="_blank" rel="noopener noreferrer"><WhatsappLogo size={22}/>Chat on WhatsApp</a><Book onBook={onBook}/></div></section>
   </main>,lang);

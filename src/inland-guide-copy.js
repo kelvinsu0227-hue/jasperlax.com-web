@@ -1,5 +1,7 @@
+export const ranchoGuidePath = '/guides/rancho-cucamonga-to-lax/';
+
 export const inlandGuides = {
-  "/guides/rancho-cucamonga-to-lax/": {
+  [ranchoGuidePath]: {
     title: "Rancho Cucamonga to LAX: Train, Rideshare or Private Car?",
     route: "/routes/rancho-cucamonga-lax/",
     content: [
@@ -8,7 +10,7 @@ export const inlandGuides = {
       ["p", ["One public transit option is Metrolink’s San Bernardino Line to LA Union Station, followed by the LAX FlyAway bus. You’ll need a way to reach the Rancho station, time to change from train to bus, and a schedule that gets you to the terminal when your airline asks. On the way home, check the last usable train before counting on the connection. ", {"link": "https://metrolinktrains.com/schedules/?lineName=San+Bernardino+Line&type=line", "text": "Metrolink schedules"}, " · ", {"link": "https://www.flylax.com/flyaway-bus/union-station", "text": "Union Station FlyAway"}]],
       ["h3", ["When does a direct ride make sense?"]],
       ["p", ["Rideshare can work if the price and vehicle size fit when you check. For a prebooked ride, ask what the quote covers and share your bag count before you choose the vehicle. If you’re staying near Victoria Gardens, send the street address and the hotel entrance. For a gated home, tell us which gate a driver can use and where the car can pull up."]],
-      ["p", ["On arrival at LAX, collect your bags first. For a prebooked JasperLAX pickup, send the driver your terminal and the number on the white pickup column, then wait where the driver confirms. The ", {"link": "/routes/rancho-cucamonga-lax/", "text": "Rancho Cucamonga–LAX route"}, " starts at ", {"strong": "$129 per vehicle, one way"}, ". The exact address, travel time and any requested stops are used to confirm the fare."]],
+      ["p", ["On arrival at LAX, collect your bags first. For a prebooked JasperLAX pickup, send the driver your terminal and the number on the white pickup column, then wait where the driver confirms. The ", {"link": "/routes/rancho-cucamonga-lax/", "text": "Rancho Cucamonga–LAX route"}, " starts at ", {"strong": "$129 per vehicle, one way"}, ". The exact address, travel time and any requested stops are used to confirm the fare. See the ", {"link": "/lax-pickup-guide/#private-car-pickup", "text": "LAX curbside pickup steps"}, " before you land."]],
     ]
   },
   "/guides/ontario-ca-to-lax/": {

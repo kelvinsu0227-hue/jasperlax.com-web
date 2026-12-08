@@ -4,10 +4,12 @@ import {LanguageContext, localePath, translate} from './i18n.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
 import DirectionalTransferQuotes from './DirectionalTransferQuotes.jsx';
 import {InlandGuideLinks} from './InlandGuide.jsx';
+import {ranchoGuidePath} from './inland-guide-copy.js';
+import {ranchoCucamongaPath} from './rancho-cucamonga-copy.js';
 import {inlandCountyPath, inlandStartingFare, inlandSharedCopy, inlandTransferCopy} from './inland-transfer-copy.js';
 import {riversidePath} from './riverside-transfer-copy.js';
 
-export function CityAirportTransfer({copy, areaPath, areaName, startingFare, guides, children}) {
+export function CityAirportTransfer({copy, areaPath, areaName, startingFare, guides, tripGuide, children}) {
   const lang = useContext(LanguageContext);
   const c = copy[lang];
   const shared = inlandSharedCopy[lang];
@@ -32,6 +34,7 @@ export function CityAirportTransfer({copy, areaPath, areaName, startingFare, gui
         <section><h3>{c.departureTitle}</h3><p>{c.departure}</p></section>
       </div>
       <section className="inner-section"><h3>{c.tipTitle}</h3><p>{c.tip}</p></section>
+      {tripGuide && <p>Comparing the train, rideshare and a private car? Read our <a href={tripGuide}>Rancho Cucamonga to LAX transportation guide</a>.</p>}
       <div className="guide-jumps">
         <a href={localePath('/lax-pickup-guide/',lang)}>{translate('LAX pickup & drop-off guide',lang)}<ArrowRight size={17} aria-hidden="true"/></a>
       </div>
@@ -48,12 +51,14 @@ export function CityAirportTransfer({copy, areaPath, areaName, startingFare, gui
 
 export default function InlandTransfer({path, children}) {
   const lang = useContext(LanguageContext);
+  const tripGuide = lang === 'en' && path === ranchoCucamongaPath ? ranchoGuidePath : undefined;
   return <CityAirportTransfer
     copy={inlandTransferCopy[path].copy}
     areaPath={path === riversidePath ? undefined : inlandCountyPath}
     areaName="San Bernardino"
     startingFare={inlandStartingFare}
-    guides={lang === 'en' && <InlandGuideLinks route={path}/>}>
+    tripGuide={tripGuide}
+    guides={lang === 'en' && <InlandGuideLinks route={tripGuide ? undefined : path}/>}>
     {children}
   </CityAirportTransfer>;
 }
