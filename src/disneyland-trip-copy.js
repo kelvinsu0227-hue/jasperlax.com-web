@@ -6,11 +6,11 @@ export const tripPaths = {
 };
 
 export const tripLabels = {
-  en: ['Disneyland trip guides', 'Get a quote from SNA to Disneyland', 'Get a quote from Disneyland to SNA'],
-  zh: ['迪士尼出行攻略', 'SNA 到迪士尼询价', '迪士尼到 SNA 询价'],
-  es: ['Guías para visitar Disneyland', 'Cotizar de SNA a Disneyland', 'Cotizar de Disneyland a SNA'],
-  ja: ['ディズニーランド旅行ガイド', 'SNAからディズニーランドへの見積もり', 'ディズニーランドからSNAへの見積もり'],
-  ko: ['디즈니랜드 여행 가이드', 'SNA에서 디즈니랜드까지 견적 받기', '디즈니랜드에서 SNA까지 견적 받기']
+  en: ['Disneyland trip guides', 'SNA → Disneyland', 'Disneyland → SNA'],
+  zh: ['迪士尼出行攻略', 'SNA → 迪士尼', '迪士尼 → SNA'],
+  es: ['Guías para visitar Disneyland', 'SNA → Disneyland', 'Disneyland → SNA'],
+  ja: ['ディズニーランド旅行ガイド', 'SNA → ディズニーランド', 'ディズニーランド → SNA'],
+  ko: ['디즈니랜드 여행 가이드', 'SNA → 디즈니랜드', '디즈니랜드 → SNA']
 };
 
 export const disneylandHomeLabels = {

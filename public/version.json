@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.31",
-  "version": "1.4.31",
+  "name": "JasperLAX.com Web 1.4.32",
+  "version": "1.4.32",
   "release_date": "2026-12-08",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -56,7 +56,8 @@
     "Add Fountain Valley business visitor airport rides and a dedicated WhatsApp quote on the English Orange County route.",
     "Keep separate floating LINE and WhatsApp buttons clear of mobile quote controls and simplify the English and Chinese homepage fare note.",
     "Keep WhatsApp visible in its original mobile position, with room beside wide quote controls and temporary collision avoidance for LINE.",
-    "Shorten the Anaheim quote labels, improve narrow-screen Irvine typography, and separate Fountain Valley quote instructions from ride updates."
+    "Shorten the Anaheim quote labels, improve narrow-screen Irvine typography, and separate Fountain Valley quote instructions from ride updates.",
+    "Keep the homepage, SNA route and LAX pickup guide wordmarks on one line at narrow widths, and shorten the homepage and SNA quote labels."
   ],
   "revision": 23,
   "integration_notes": [

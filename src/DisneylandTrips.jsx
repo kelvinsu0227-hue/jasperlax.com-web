@@ -55,10 +55,13 @@ export default function DisneylandTrip({path}) {
       <h1 id="disneyland-trip-title">{title}</h1>
       <p className="lead">{intro}</p>
       {product && <p className="fee-summary"><strong>{snaSeatOffer}</strong> {seatRequest}</p>}
-      {product && <nav className="disney-direction-actions sna-quote-actions" aria-label={title}>
-        <a className="primary" href={quote(arrival)}><WhatsappLogo size={22} aria-hidden="true"/>{inbound}</a>
-        <a className="primary" href={quote(departure)}><WhatsappLogo size={22} aria-hidden="true"/>{outbound}</a>
-      </nav>}
+      {product && <>
+        <p className="disney-quote-label" id="sna-quote-label">{translate('Request a quote',lang)}</p>
+        <nav className="disney-direction-actions sna-quote-actions" aria-labelledby="sna-quote-label">
+          <a className="primary" href={quote(arrival)}><WhatsappLogo size={22} aria-hidden="true"/>{inbound}</a>
+          <a className="primary" href={quote(departure)}><WhatsappLogo size={22} aria-hidden="true"/>{outbound}</a>
+        </nav>
+      </>}
       {sections.map(([heading,body],index) => <section className="guide-section" aria-labelledby={`disneyland-trip-${index}`} key={heading}>
         <h2 id={`disneyland-trip-${index}`}>{heading}</h2>
         <p>{body}</p>
