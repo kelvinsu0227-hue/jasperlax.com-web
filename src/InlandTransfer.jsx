@@ -9,19 +9,20 @@ import {ranchoCucamongaPath} from './rancho-cucamonga-copy.js';
 import {inlandCountyPath, inlandStartingFare, inlandSharedCopy, inlandTransferCopy} from './inland-transfer-copy.js';
 import {riversidePath} from './riverside-transfer-copy.js';
 
-export function CityAirportTransfer({copy, areaPath, areaName, startingFare, guides, tripGuide, children}) {
+export function CityAirportTransfer({copy, areaPath, areaName, startingFare, guides, tripGuide, keepCityTogether, children}) {
   const lang = useContext(LanguageContext);
   const c = copy[lang];
   const shared = inlandSharedCopy[lang];
   const directions = [`LAX → ${c.city}`, `${c.city} → LAX`];
+  const title = keepCityTogether ? c.title.replace(c.city, c.city.replaceAll(" ", "\u00a0")) : c.title;
 
-  return <main className="inner-page city-route-page">
+  return <main className="inner-page city-route-page" data-title-city={keepCityTogether ? c.city : undefined}>
     <div className="breadcrumb">
       <a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath('/routes/',lang)}>{translate('Routes',lang)}</a>
       {areaPath && <> / <a href={localePath(areaPath,lang)}>{translate(areaName,lang)}</a></>} / {c.city}
     </div>
     <section className="disney-transfer-hero">
-      <h1>{c.title}</h1>
+      <h1>{title}</h1>
       <p className="lead">{c.intro}</p>
       <p className="disney-transfer-price">{shared.rate(startingFare)}</p>
       <p className="muted">{shared.terms}</p>
@@ -58,6 +59,7 @@ export default function InlandTransfer({path, children}) {
     areaName="San Bernardino"
     startingFare={inlandStartingFare}
     tripGuide={tripGuide}
+    keepCityTogether={path === ranchoCucamongaPath}
     guides={lang === 'en' && <InlandGuideLinks route={tripGuide ? undefined : path}/>}>
     {children}
   </CityAirportTransfer>;

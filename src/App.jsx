@@ -248,7 +248,8 @@ function Page({
   if(path === familyGuidePath) return <FamilyGuide/>;
   if(path === sanDiegoPath) return <SanDiegoTransfer/>;
   if (laTransferCopy[path]) return <CityAirportTransfer copy={laTransferCopy[path].copy}
-    areaPath={losAngelesRoutePath} areaName="Los Angeles" startingFare={laStartingFare}>
+    areaPath={losAngelesRoutePath} areaName="Los Angeles" startingFare={laStartingFare}
+    keepCityTogether={path === '/routes/long-beach-lax/'}>
     {path === pasadenaRoutePath && <FlightTiming/>}
     {path === '/routes/long-beach-lax/' && <CruiseTransfers/>}
     {path === pasadenaRoutePath ? translateTree(<>
@@ -396,7 +397,7 @@ export function App({
     path,
     lang
   } = parseLocale(fullPath);
-  const compactBrand = ["/", "/routes/irvine-lax/", "/lax-pickup-guide/", tripPaths.sna].includes(path);
+  const compactBrand = ["/", "/routes/irvine-lax/", "/lax-pickup-guide/", tripPaths.sna, ranchoCucamongaPath, sanDiegoPath, "/routes/long-beach-lax/"].includes(path);
   const activeCity=cityRoutes.find(([slug])=>path===`/routes/${slug}/`);
   const transferContact=quoteLanguages.has(lang)&&(activeCity||path==='/'||path==='/book/')?transferQuoteUrl(lang,activeCity?.[1]):wa();
   const [menu, setMenu] = useState(false);
