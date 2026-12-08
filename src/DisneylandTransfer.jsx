@@ -13,6 +13,14 @@ export const disneyTransfer={
  ko:{title:'LAX와 Disneyland 간 전용 공항 픽업·샌딩',nav:'Disneyland 및 Anaheim 호텔',price:'차량 1대 편도 US$119부터',intro:'전용 Toyota Sienna로 LAX와 Disneyland 또는 Anaheim 호텔 사이를 편안하게 이동하세요. 최대 6명 탑승 가능합니다.',terms:'날짜, 주소 및 추가 서비스에 따라 최종 견적을 확인합니다. 주차비와 고속도로 통행료 포함, 팁 별도.',directions:['LAX → Disneyland 호텔','Disneyland / Anaheim 호텔 → LAX'],book:'차량 예약',plan:'Disneyland 여행 공항 이동',arrival:'기사님이 항공편을 확인합니다. 짐을 찾은 후 터미널과 바깥쪽 흰색 픽업 기둥 번호를 기사님에게 보내주세요. 기사님이 확인한 도로변 기둥에서 탑승하세요.',departure:'호텔 정식 이름, 주소, 만날 입구와 항공편 출발 시각을 알려주세요. 픽업 시각을 확인한 뒤 이용 항공사의 터미널로 모셔다드립니다.',family:'어린이와 수하물 안내',familyText:'편도 예약 시 카시트는 개당 US$30입니다. 아이의 나이, 키, 몸무게를 미리 알려 적합성과 이용 가능 여부를 확인하세요. 유모차나 많은 짐은 크기와 수량을 먼저 확인해 주세요. 이름표 Meet & Greet는 US$30 추가입니다.',fields:['호텔 이름, 주소 및 만날 입구','이용 날짜와 픽업 시각','항공사, 항공편 번호 및 시각','승객 수','짐과 유모차 크기 및 수량','카시트 수량 및 아이 나이, 키, 몸무게'],request:'안녕하세요 JasperLAX, 다음 방향의 견적을 요청합니다:'}
 };
 export function disneyQuoteUrl(lang,direction){const c=disneyTransfer[lang];return `https://wa.me/16267042786?text=${encodeURIComponent(`${c.request} ${c.directions[direction]}\n${c.fields.map(f=>`${f}:`).join('\n')}`)}`;}
+const disneyQuoteLabels = {
+  en: ['LAX → Disneyland Hotels', 'Disneyland Hotels → LAX'],
+  zh: ['LAX → 迪士尼酒店', '迪士尼酒店 → LAX'],
+  es: ['LAX → Hoteles de Disneyland', 'Hoteles de Disneyland → LAX'],
+  ja: ['LAX → ディズニーランド周辺ホテル', 'ディズニーランド周辺ホテル → LAX'],
+  ko: ['LAX → 디즈니랜드 호텔', '디즈니랜드 호텔 → LAX'],
+};
+
 export function DisneylandTransferHero(){
   const lang = useContext(LanguageContext);
   const c = disneyTransfer[lang];
@@ -23,7 +31,12 @@ export function DisneylandTransferHero(){
     <p className="disney-transfer-price">{c.price}</p>
     <p className="muted">{c.terms}</p>
     <p className="fee-summary"><strong>{laxSeatOffer}</strong> {seatRequest}</p>
-    <div className="disney-direction-actions">{c.directions.map((label,i)=><a key={label} className="primary" href={disneyQuoteUrl(lang,i)} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={22} aria-hidden="true"/><span>{translate('Request a quote',lang)} · {label}</span></a>)}</div>
+    <p className="disney-quote-label" id="disney-quote-label">{translate('Request a quote',lang)}</p>
+    <div className="disney-direction-actions" role="group" aria-labelledby="disney-quote-label">
+      {disneyQuoteLabels[lang].map((label,i)=><a key={label} className="primary" href={disneyQuoteUrl(lang,i)} target="_blank" rel="noopener noreferrer">
+        <WhatsappLogo size={22} aria-hidden="true"/><span>{label}</span>
+      </a>)}
+    </div>
     <a className="quote-secondary action-button" href={bookingPortalUrl} data-booking-portal="true"><CalendarBlank size={20} aria-hidden="true"/>{c.book}</a>
   </section>;
 }

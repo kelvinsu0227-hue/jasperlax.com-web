@@ -139,3 +139,11 @@ h1,h2,.hero-slogan{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-
  .before-booking-quote .quote-actions,.city-quote-entry .quote-actions{padding-inline-end:54px}
  .sna-quote-actions .primary{padding-block:14px}
 }
+
+.disney-quote-label{margin:20px 0 0;font-size:1rem;font-weight:650}
+.disney-quote-label+.disney-direction-actions{margin-top:8px}
+#fountain-valley-business-rides p+p{margin-top:12px}
+@media(max-width:700px){
+ .city-route-page[data-irvine-route]:has(.city-quote-entry)>h1{font-size:clamp(1.625rem,8.2vw,2.125rem);line-height:1.18}
+ .header[data-irvine-route] .wordmark{font-size:clamp(1.25rem,6.25vw,1.5rem);white-space:nowrap}
+}
