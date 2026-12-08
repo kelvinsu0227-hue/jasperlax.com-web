@@ -330,6 +330,59 @@ function Page({
   }[path];
   return translateTree(<main className="inner-page"><div className="breadcrumb"><a href="/">Home</a> / Information</div><h1>{c?.[0] || 'Page not found.'}</h1><p className="lead">{c?.[1] || 'Let’s get you back to your airport ride.'}</p><p>{c?.[2]}</p><section className="inner-section"><Link href={c ? wa() : '/'} external={!!c}>{c ? 'Chat with JasperLAX' : 'Back to home'}</Link>{path === '/contact/' && <p>WhatsApp: +1 (626) 704-2786</p>}</section></main>, lang);
 }
+function ContactFloats({whatsappContact}) {
+  const line = useRef(null);
+  const whatsapp = useRef(null);
+
+  useEffect(() => {
+    const mobile = window.matchMedia('(max-width: 700px)');
+    const buttons = [line.current, whatsapp.current].filter(Boolean);
+    let frame;
+
+    const update = () => {
+      const quotes = mobile.matches
+        ? [...document.querySelectorAll('main a[href^="https://wa.me/"], main a[data-booking-portal]')]
+            .map(link => link.getBoundingClientRect())
+            .filter(rect => rect.width && rect.height)
+        : [];
+
+      for (const button of buttons) {
+        const rect = button.getBoundingClientRect();
+        const overlaps = rect.width && rect.height && quotes.some(quote =>
+          rect.left < quote.right && rect.right > quote.left &&
+          rect.top < quote.bottom && rect.bottom > quote.top
+        );
+        button.classList.toggle('contact-behind-quote', Boolean(overlaps));
+      }
+    };
+
+    const schedule = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.querySelector('main'));
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
+  const lang = useContext(LanguageContext);
+  return translateTree(<>
+    {config.lineUrl
+      ? <a ref={line} className="line-float" href={config.lineUrl} {...ext} aria-label="Chat on LINE"><b>LINE</b><span>Chat on LINE</span></a>
+      : <button className="line-float" disabled title="LINE link coming soon" aria-label="LINE link coming soon"><b>LINE</b><span>LINE link coming soon</span></button>}
+    <a ref={whatsapp} className="whatsapp-float" href={whatsappContact} {...ext} aria-label="Chat with JasperLAX on WhatsApp"><WhatsappLogo size={26} /><span>Chat with us</span></a>
+  </>, lang);
+}
+
 function Footer({path}) {
   const lang = useContext(LanguageContext);
   const city=cityRoutes.find(([slug])=>path===`/routes/${slug}/`);
@@ -361,7 +414,7 @@ export function App({
   useEffect(() => {
     if (booking) dialog.current?.showModal();else dialog.current?.close();
   }, [booking]);
-  return translateTree(<LanguageContext.Provider value={lang}><><a className="skip-link" href="#main">Skip to content</a><header className="header"><a className="wordmark" href="/" aria-label="JasperLAX.com">{path === '/book/' ? <img className="booking-wordmark" src="/assets/jasperlax-wordmark.svg" alt="JasperLAX.com" width="620" height="90"/> : <>Jasper<span className="wordmark-lax">LAX</span>.com</>}</a><nav className={menu ? 'top-nav open' : 'top-nav'} aria-label="Main navigation"><a href="/my-booking/">My Booking</a><a className="nav-guide" href="/lax-pickup-guide/">LAX guide</a><a href="/faq/">Q&A</a><Book onBook={book} compact /></nav><label className="language-control"><span className="sr-only">Language</span><select aria-label="Language" value={lang} onChange={e => window.location.assign(localePath(e.target.value !== 'en' ? inlandGuides[path]?.route ?? path : path, e.target.value))}>{languages.map(([code, label, name]) => <option key={code} value={code} lang={code}>{name}</option>)}</select></label><button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={26} /> : <List size={28} />}</button></header><div id="main">{path === '/' ? <Home onBook={book} /> : <Page path={path} onBook={book} />}</div><Footer path={path}/><BookingPortal/>{config.lineUrl ? <a className="line-float" href={config.lineUrl} {...ext} aria-label="Chat on LINE"><b>LINE</b><span>Chat on LINE</span></a> : <button className="line-float" disabled title={translate("LINE link coming soon",lang)} aria-label="LINE link coming soon"><b>LINE</b><span>LINE link coming soon</span></button>}<a className="whatsapp-float" href={path==='/tour-charter/'?tourWhatsapp(lang):transferContact} {...ext} aria-label="Chat with JasperLAX on WhatsApp"><WhatsappLogo size={26} /><span>Chat with us</span></a><nav className="bottom-toolbar" aria-label="Mobile navigation"><a href="/" className={path === '/' ? 'active' : ''}><House size={22} weight={path === '/' ? 'fill' : 'regular'} /><span>Home</span></a><a href="/my-booking/" className={path === "/my-booking/" ? "active" : ""}><CalendarBlank size={22} /><span>My Booking</span></a><a className="toolbar-book" href={bookingPortalUrl} data-booking-portal="true"><CalendarBlank size={22} />Book</a></nav><dialog ref={dialog} onCancel={() => setBooking(false)} onClick={e => {
+  return translateTree(<LanguageContext.Provider value={lang}><><a className="skip-link" href="#main">Skip to content</a><header className="header"><a className="wordmark" href="/" aria-label="JasperLAX.com">{path === '/book/' ? <img className="booking-wordmark" src="/assets/jasperlax-wordmark.svg" alt="JasperLAX.com" width="620" height="90"/> : <>Jasper<span className="wordmark-lax">LAX</span>.com</>}</a><nav className={menu ? 'top-nav open' : 'top-nav'} aria-label="Main navigation"><a href="/my-booking/">My Booking</a><a className="nav-guide" href="/lax-pickup-guide/">LAX guide</a><a href="/faq/">Q&A</a><Book onBook={book} compact /></nav><label className="language-control"><span className="sr-only">Language</span><select aria-label="Language" value={lang} onChange={e => window.location.assign(localePath(e.target.value !== 'en' ? inlandGuides[path]?.route ?? path : path, e.target.value))}>{languages.map(([code, label, name]) => <option key={code} value={code} lang={code}>{name}</option>)}</select></label><button className="menu-toggle" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? <X size={26} /> : <List size={28} />}</button></header><div id="main">{path === '/' ? <Home onBook={book} /> : <Page path={path} onBook={book} />}</div><Footer path={path}/><BookingPortal/><ContactFloats whatsappContact={path==='/tour-charter/' ? tourWhatsapp(lang) : transferContact}/><nav className="bottom-toolbar" aria-label="Mobile navigation"><a href="/" className={path === '/' ? 'active' : ''}><House size={22} weight={path === '/' ? 'fill' : 'regular'} /><span>Home</span></a><a href="/my-booking/" className={path === "/my-booking/" ? "active" : ""}><CalendarBlank size={22} /><span>My Booking</span></a><a className="toolbar-book" href={bookingPortalUrl} data-booking-portal="true"><CalendarBlank size={22} />Book</a></nav><dialog ref={dialog} onCancel={() => setBooking(false)} onClick={e => {
         if (e.target === e.currentTarget) setBooking(false);
       }}><button className="dialog-close" aria-label="Close booking information" onClick={() => setBooking(false)}><X size={24} /></button><span className="eyebrow">LET’S PLAN YOUR TRIP</span><h2>Your airport ride starts here.</h2><p>Our dedicated online booking portal is coming soon. For now, chat with JasperLAX about your pickup location, destination, date, and time.</p><a className="primary" href={transferContact} {...ext}><WhatsappLogo size={24} />Chat on WhatsApp</a><p className="fine-print">+1 (626) 704-2786 · Rates confirmed before booking.</p></dialog></></LanguageContext.Provider>, lang);
 }

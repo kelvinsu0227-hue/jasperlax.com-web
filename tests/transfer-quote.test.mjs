@@ -16,7 +16,9 @@ test('airport quote drafts contain blank trip fields and optional flight number'
 test('both homepages put quote and direct booking links inside the hero',()=>{
  for(const [lang,prefix] of [['en',''],['zh','/zh']]){
   const html=render(prefix+'/');const hero=html.split('class="hero hero-quote"')[1].split('</section>')[0];
-  assert.ok(hero.includes(quoteCopy[lang].price));assert.ok(hero.includes(quoteCopy[lang].rates));
+  assert.ok(hero.includes(quoteCopy[lang].price));
+  assert.doesNotMatch(hero, /quote-rate-note/);
+  assert.equal(hero.match(/\$99/g)?.length, 1);
   assert.ok(hero.includes(quoteCopy[lang].helper));
   assert.ok(hero.includes('href="https://customer.moovs.app/jasper-limousine-service/new/info" data-entry-location="home_hero"'));
   assert.match(hero,/href="sms:\+16267042786"/);assert.match(hero,/href="tel:\+16267042786"/);

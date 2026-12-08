@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.28",
-  "version": "1.4.28",
+  "name": "JasperLAX.com Web 1.4.29",
+  "version": "1.4.29",
   "release_date": "2026-12-08",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -53,7 +53,8 @@
     "Show the USD99 starting fare per vehicle, one way, in both directions for both LAX cruise terminal transfers in five languages.",
     "Add contextual Rancho Cucamonga route and guide links and separate English LAX passenger and private curbside pickup instructions.",
     "Improve the English Irvine and Orange County transfer pages with local pickup guidance and contextual route and airport guide links.",
-    "Add Fountain Valley business visitor airport rides and a dedicated WhatsApp quote on the English Orange County route."
+    "Add Fountain Valley business visitor airport rides and a dedicated WhatsApp quote on the English Orange County route.",
+    "Keep separate floating LINE and WhatsApp buttons clear of mobile quote controls and simplify the English and Chinese homepage fare note."
   ],
   "revision": 23,
   "integration_notes": [
