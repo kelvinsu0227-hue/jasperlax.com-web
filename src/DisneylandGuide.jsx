@@ -1,3 +1,4 @@
+import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
@@ -24,7 +25,7 @@ export default function DisneylandGuide() {
   return <main className="inner-page airport-guide travel-article">
     <div className="breadcrumb"><a href={localePath('/', lang)}>{translate('Home', lang)}</a> / <a href={pickup}>{copy.pickupGuide}</a> / Disneyland</div>
     <article aria-labelledby="disneyland-guide-title">
-      <h1 id="disneyland-guide-title">{copy.title}</h1>
+      <h1 id="disneyland-guide-title"><HeadingPlaces text={copy.title}/></h1>
       <p className="lead">{copy.intro}</p>
       <nav className="guide-jumps" aria-label={copy.title}>
         <a href="#sienna-price">{copy.jumps[0]}<ArrowRight size={17}/></a>

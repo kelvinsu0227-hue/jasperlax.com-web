@@ -1,3 +1,4 @@
+import HeadingPlaces from './HeadingPlaces.jsx';
 import {ArrowRight} from '@phosphor-icons/react';
 import {inlandGuides} from './inland-guide-copy.js';
 
@@ -38,7 +39,7 @@ export default function InlandGuide({path}) {
   return <main className="inner-page airport-guide travel-article">
     <div className="breadcrumb"><a href="/">Home</a> / <a href="/routes/">Routes</a></div>
     <article aria-labelledby="inland-guide-title">
-      <h1 id="inland-guide-title">{guide.title}</h1>
+      <h1 id="inland-guide-title"><HeadingPlaces text={guide.title}/></h1>
       <p className="lead">{inline(intro)}</p>
       {guide.content.slice(1).map(([type, content], index) => {
         if (type === 'h3') return <h2 key={index}>{inline(content)}</h2>;

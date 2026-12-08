@@ -1,3 +1,4 @@
+import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
@@ -35,7 +36,7 @@ export default function SanDiegoGuide({path}) {
   return <main className="inner-page airport-guide travel-article">
     <div className="breadcrumb"><a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={route}>{sanDiegoLabel(lang)}</a></div>
     <article aria-labelledby="san-diego-guide-title">
-      <h1 id="san-diego-guide-title">{title}</h1>
+      <h1 id="san-diego-guide-title"><HeadingPlaces text={title}/></h1>
       <p className="lead">{intro}</p>
       {sections.map(([heading,body]) => <section className="guide-section" key={heading}>
         <h2>{heading}</h2><p>{body}</p>

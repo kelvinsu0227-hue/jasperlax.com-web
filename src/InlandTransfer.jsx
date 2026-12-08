@@ -1,3 +1,4 @@
+import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
@@ -9,20 +10,19 @@ import {ranchoCucamongaPath} from './rancho-cucamonga-copy.js';
 import {inlandCountyPath, inlandStartingFare, inlandSharedCopy, inlandTransferCopy} from './inland-transfer-copy.js';
 import {riversidePath} from './riverside-transfer-copy.js';
 
-export function CityAirportTransfer({copy, areaPath, areaName, startingFare, guides, tripGuide, keepCityTogether, children}) {
+export function CityAirportTransfer({copy, areaPath, areaName, startingFare, guides, tripGuide, children}) {
   const lang = useContext(LanguageContext);
   const c = copy[lang];
   const shared = inlandSharedCopy[lang];
   const directions = [`LAX → ${c.city}`, `${c.city} → LAX`];
-  const title = keepCityTogether ? c.title.replace(c.city, c.city.replaceAll(" ", "\u00a0")) : c.title;
 
-  return <main className="inner-page city-route-page" data-title-city={keepCityTogether ? c.city : undefined}>
+  return <main className="inner-page city-route-page" data-title-city={c.city}>
     <div className="breadcrumb">
       <a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath('/routes/',lang)}>{translate('Routes',lang)}</a>
       {areaPath && <> / <a href={localePath(areaPath,lang)}>{translate(areaName,lang)}</a></>} / {c.city}
     </div>
     <section className="disney-transfer-hero">
-      <h1>{title}</h1>
+      <h1><HeadingPlaces text={c.title}/></h1>
       <p className="lead">{c.intro}</p>
       <p className="disney-transfer-price">{shared.rate(startingFare)}</p>
       <p className="muted">{shared.terms}</p>
@@ -59,7 +59,6 @@ export default function InlandTransfer({path, children}) {
     areaName="San Bernardino"
     startingFare={inlandStartingFare}
     tripGuide={tripGuide}
-    keepCityTogether={path === ranchoCucamongaPath}
     guides={lang === 'en' && <InlandGuideLinks route={tripGuide ? undefined : path}/>}>
     {children}
   </CityAirportTransfer>;

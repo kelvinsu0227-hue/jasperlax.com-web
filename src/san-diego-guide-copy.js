@@ -5,7 +5,7 @@ export const sanDiegoGuidePaths = {
 
 export const sanDiegoGuideCopy = {
   en: {
-    quote: 'See the Downtown San Diego transfer and request a quote',
+    quote: 'Get a San Diego Quote',
     arrival: {
       title: 'LAX to Downtown San Diego: Shuttle, Train or Private Car?',
       intro: 'After a long flight, the real question is how many times you want to move your bags before you reach your hotel. Compare the shared shuttle, train and a private ride from your LAX terminal to your actual address in Downtown San Diego.',
@@ -51,7 +51,7 @@ export const sanDiegoGuideCopy = {
     }
   },
   es: {
-    quote: 'Ver el traslado al centro de San Diego y pedir una cotización',
+    quote: 'Cotizar traslado a San Diego',
     arrival: {
       title: 'De LAX al centro de San Diego: autobús, tren o traslado privado',
       intro: 'Compara el trayecto completo desde tu terminal de LAX hasta la puerta del hotel. La hora de llegada y las veces que tendrás que mover las maletas importan tanto como la tarifa.',

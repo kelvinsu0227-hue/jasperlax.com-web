@@ -62,7 +62,8 @@ for (const route of paths) {
   if (path === '/guides/lax-to-disneyland/') {
     const article=graph['@graph'].find(item=>item['@type']==='Article');
     assert.equal(article?.inLanguage,lang,`${route}: structured article language`);
-    assert.ok(html.includes(`id="disneyland-guide-title">${article.headline}</h1>`),`${route}: article/schema headline parity`);
+    const headline = html.match(/<h1 id="disneyland-guide-title">([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]*>/g,'');
+    assert.equal(headline,article.headline,`${route}: article/schema headline parity`);
     assert.equal(article.headline==='How to Get from LAX to Disneyland',lang==='en',`${route}: no English headline fallback`);
     assert.ok(html.includes(`href="${localePath('/routes/anaheim-lax/',lang)}"`),`${route}: local Anaheim route`);
     assert.match(html, /119[\s\S]+Sprinter/, `${route}: Sienna reference price and group vehicle`);

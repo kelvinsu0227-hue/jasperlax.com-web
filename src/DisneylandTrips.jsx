@@ -1,3 +1,4 @@
+import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
 import {ArrowRight, WhatsappLogo} from '@phosphor-icons/react';
 import {LanguageContext,localePath,translate} from './i18n.jsx';
@@ -52,7 +53,7 @@ export default function DisneylandTrip({path}) {
   return <main className="inner-page airport-guide travel-article">
     <div className="breadcrumb"><a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath(anaheimRoute,lang)}>Disneyland</a></div>
     <article aria-labelledby="disneyland-trip-title">
-      <h1 id="disneyland-trip-title">{title}</h1>
+      <h1 id="disneyland-trip-title"><HeadingPlaces text={title}/></h1>
       <p className="lead">{intro}</p>
       {product && <p className="fee-summary"><strong>{snaSeatOffer}</strong> {seatRequest}</p>}
       {product && <>

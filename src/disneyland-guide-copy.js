@@ -37,7 +37,7 @@ export const disneylandGuideCopy = {
     pickupGuide: 'LAX pickup and drop-off guide',
     bookingTitle: 'Private transfers between LAX and Anaheim',
     booking: 'Have your flight number, hotel address, travel date, passenger count and luggage details ready. For a round trip, also send the return flight and hotel pickup time so we can quote both rides and confirm which vehicle fits.',
-    quote: 'View the Anaheim route and get a quote',
+    quote: 'Get an Anaheim Quote',
   },
   zh: {
     title: '从 LAX 到迪士尼乐园怎么走',
@@ -117,7 +117,7 @@ export const disneylandGuideCopy = {
     pickupGuide: 'Guía de recogida y descenso en LAX',
     bookingTitle: 'Traslados privados entre LAX y Anaheim',
     booking: 'Ten a mano el número de vuelo, la dirección del hotel, la fecha, el número de pasajeros y los datos del equipaje. Para un viaje de ida y vuelta, indica también el vuelo de regreso y la hora de recogida en el hotel.',
-    quote: 'Ver la ruta de Anaheim y pedir una cotización',
+    quote: 'Cotizar traslado a Anaheim',
   },
   ja: {
     title: 'LAXからディズニーランドへの行き方',

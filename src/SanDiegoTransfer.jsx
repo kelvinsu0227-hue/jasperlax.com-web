@@ -1,3 +1,4 @@
+import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
 import {LanguageContext, localePath, translate} from './i18n.jsx';
@@ -102,7 +103,7 @@ export default function SanDiegoTransfer() {
       <a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath('/routes/',lang)}>{translate('Routes',lang)}</a> / {c.downtown}
     </div>
     <section className="disney-transfer-hero">
-      <h1>{c.title.replace(c.city, c.city.replaceAll(" ", "\u00a0"))}</h1>
+      <h1><HeadingPlaces text={c.title}/></h1>
       <p className="lead">{c.intro}</p>
       <p className="disney-transfer-price">{c.rate}</p>
       <p className="muted">{c.terms}</p>
