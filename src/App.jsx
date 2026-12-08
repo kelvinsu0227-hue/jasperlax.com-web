@@ -332,11 +332,11 @@ function Page({
 }
 function ContactFloats({whatsappContact}) {
   const line = useRef(null);
-  const whatsapp = useRef(null);
 
   useEffect(() => {
+    const button = line.current;
+    if (!button) return;
     const mobile = window.matchMedia('(max-width: 700px)');
-    const buttons = [line.current, whatsapp.current].filter(Boolean);
     let frame;
 
     const update = () => {
@@ -346,14 +346,12 @@ function ContactFloats({whatsappContact}) {
             .filter(rect => rect.width && rect.height)
         : [];
 
-      for (const button of buttons) {
-        const rect = button.getBoundingClientRect();
-        const overlaps = rect.width && rect.height && quotes.some(quote =>
-          rect.left < quote.right && rect.right > quote.left &&
-          rect.top < quote.bottom && rect.bottom > quote.top
-        );
-        button.classList.toggle('contact-behind-quote', Boolean(overlaps));
-      }
+      const rect = button.getBoundingClientRect();
+      const overlaps = rect.width && rect.height && quotes.some(quote =>
+        rect.left < quote.right && rect.right > quote.left &&
+        rect.top < quote.bottom && rect.bottom > quote.top
+      );
+      button.classList.toggle('contact-behind-quote', Boolean(overlaps));
     };
 
     const schedule = () => {
@@ -379,7 +377,7 @@ function ContactFloats({whatsappContact}) {
     {config.lineUrl
       ? <a ref={line} className="line-float" href={config.lineUrl} {...ext} aria-label="Chat on LINE"><b>LINE</b><span>Chat on LINE</span></a>
       : <button className="line-float" disabled title="LINE link coming soon" aria-label="LINE link coming soon"><b>LINE</b><span>LINE link coming soon</span></button>}
-    <a ref={whatsapp} className="whatsapp-float" href={whatsappContact} {...ext} aria-label="Chat with JasperLAX on WhatsApp"><WhatsappLogo size={26} /><span>Chat with us</span></a>
+    <a className="whatsapp-float" href={whatsappContact} {...ext} aria-label="Chat with JasperLAX on WhatsApp"><WhatsappLogo size={26} /><span>Chat with us</span></a>
   </>, lang);
 }
 
