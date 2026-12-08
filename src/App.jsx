@@ -305,6 +305,15 @@ function Page({
         </article>
       </div>
     </section>}
+    {lang === 'en' && path === '/routes/orange-county-lax/' &&
+      <section className="inner-section" id="fountain-valley-business-rides" aria-labelledby="fountain-valley-business-title">
+        <h2 id="fountain-valley-business-title">Airport Rides for Fountain Valley Business Visitors</h2>
+        <p>Have a client or colleague flying in for a meeting? Book a private Toyota Sienna for them between LAX or John Wayne Airport (SNA) and a Fountain Valley office or hotel, in either direction.</p>
+        <p>For a quote, send the travel date, flight number, passenger and luggage counts, and the street address with the building or visitor entrance. We monitor incoming flights and confirm the pickup point with your guest. With their permission, you can ask us to share the vehicle’s live location and let you know when they’re on board.</p>
+        <a className="quote-secondary action-button" href={wa("Hi JasperLAX, I’d like a quote for an airport ride for a business visitor in Fountain Valley.\nAirport and direction (LAX or SNA): \nDate and flight number: \nOffice or hotel address and entrance: \nPassengers and luggage: ")} {...ext}>
+          <WhatsappLogo size={20} aria-hidden="true"/> Get a Business Ride Quote
+        </a>
+      </section>}
     {lang === 'en' && (path === '/routes/' || path === inlandCountyPath) && <section className="inner-section">
       <h2>Getting between Rancho Cucamonga and LAX</h2>
       <p>Check our <a href={ranchoCucamongaPath}>private Rancho Cucamonga–LAX transfer</a> for a door-to-door ride. If you’re comparing options, our <a href={ranchoGuidePath}>Rancho Cucamonga to LAX guide</a> covers Metrolink and FlyAway, rideshare, and when a private car makes sense.</p>
