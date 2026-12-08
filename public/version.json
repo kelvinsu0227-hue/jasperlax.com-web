@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.26",
-  "version": "1.4.26",
+  "name": "JasperLAX.com Web 1.4.27",
+  "version": "1.4.27",
   "release_date": "2026-12-08",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -51,7 +51,8 @@
     "Show the LAX Disneyland round-trip child-seat benefit in the existing transportation guide fare section.",
     "Five-language early and late LAX flight planning, guest pickup with tracking by arrangement, and distinct San Pedro and Long Beach cruise terminal quote links.",
     "Show the USD99 starting fare per vehicle, one way, in both directions for both LAX cruise terminal transfers in five languages.",
-    "Add contextual Rancho Cucamonga route and guide links and separate English LAX passenger and private curbside pickup instructions."
+    "Add contextual Rancho Cucamonga route and guide links and separate English LAX passenger and private curbside pickup instructions.",
+    "Improve the English Irvine and Orange County transfer pages with local pickup guidance and contextual route and airport guide links."
   ],
   "revision": 23,
   "integration_notes": [

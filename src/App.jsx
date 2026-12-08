@@ -16,7 +16,7 @@ import HomeBooking from './HomeBooking.jsx';
 import Reviews from './Reviews.jsx';
 import AboutContact,{LanguageLinks,LuggageExamples,searchCopy} from './SearchContent.jsx';
 import {brandCopy} from './brand-copy.js';
-import CityPlanning from './CityPlanning.jsx';
+import CityPlanning, {LaxCurbsideLink} from './CityPlanning.jsx';
 import {CruiseTransfers, FlightTiming} from './AirportTransferScenarios.jsx';
 import {routeDescription} from './search-metadata.js';
 import AirportGuide, {airportGuideMetadata} from './AirportGuide.jsx';
@@ -78,6 +78,14 @@ export function metadata(fullPath) {
   const tripMetadata = disneylandTripMetadata(path,lang);
   if(tripMetadata) return tripMetadata;
   if(path === '/lax-pickup-guide/') return airportGuideMetadata(lang);
+  if (lang === 'en' && path === '/routes/irvine-lax/') return {
+    title: 'Irvine to LAX & LAX to Irvine Private Car Service | JasperLAX.com',
+    description: 'Book a private Toyota Sienna between Irvine and LAX. Plan an early flight, a campus or hotel pickup, and room for your group and bags.'
+  };
+  if (lang === 'en' && path === '/routes/orange-county-lax/') return {
+    title: 'Orange County to LAX Private Airport Transfers | JasperLAX.com',
+    description: 'Private Toyota Sienna rides between Orange County and LAX from $119 per vehicle, one way. Find Irvine, Anaheim and other pickup areas.'
+  };
   if(path==='/tour-charter/') return {title:`${tourCopy[lang].title} | JasperLAX.com`,description:tourCopy[lang].description};
   const r = [...routes,...cityRoutes].find(([s]) => path === `/routes/${s}/`);
   const t = {
@@ -276,6 +284,27 @@ function Page({
   if (path === '/my-booking/') return translateTree(<main className="inner-page my-booking-page"><div className="breadcrumb"><a href="/">Home</a> / My Booking</div><h1>My Booking</h1><p className="lead">Sign in to Moovs to view your reservations.</p><section className="my-booking-card"><h2>Already booked?</h2><ol><li>Open the Moovs customer portal below.</li><li>If you see a booking form, select Login. Use the phone number or email address from your reservation and enter the verification code.</li><li>Once signed in, select Orders from the account menu to view your bookings.</li></ol><a className="primary" href={config.customerPortalUrl} {...ext}>Open Moovs · My bookings<ArrowUpRight size={20}/></a><p className="muted">Moovs redirects guests to its booking form before login. Your reservations are available after you sign in.</p></section><section className="inner-section"><h2>Need help finding your booking?</h2><p>You can also use the reservation link in your confirmation email, or contact our team.</p><a className="quote-secondary action-button" href={wa()} {...ext}>Chat with us on WhatsApp</a></section></main>,lang);
   if (path === '/book/') return translateTree(<main className="inner-page booking-page"><div className="booking-page-heading"><h1>Book your ride</h1><Link href="/">Back to home</Link></div>{quoteLanguages.has(lang)&&<BeforeBookingQuote/>}<BookingTip/><FeeSummary/><MobileBooking id="transfer-booking-form"><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} title="JasperLAX online booking" allow="payment"/></MobileBooking></main>,lang);
   if (r || path === '/routes/') return translateTree(<main className="inner-page"><div className="breadcrumb"><a href="/">Home</a> / <a href="/routes/">Routes</a>{r && ` / ${r[1]}`}</div><span className="eyebrow">PRIVATE TOYOTA SIENNA TRANSFERS</span><h1>{r ? `${r[1]} ↔ LAX` : 'Find your route.'}</h1><p className="lead">{r ? `Private Toyota Sienna airport transfers between ${r[1]} and LAX, in either direction.` : 'Airport rides to and from LAX across five Southern California counties.'}</p>{r ? <RouteBooking route={r}/> : <div className="inline-book"><Book onBook={onBook} /><span>Starting rates. Final quote depends on your trip.</span></div>}{r ? <><RoutePlanning route={r} onBook={onBook} Book={Book} contactUrl={wa(`Hi JasperLAX, I'd like to ask about a Toyota Sienna transfer between ${r[1]} and LAX.`)}/><CityLinks region={r[0]}/></> : <><RouteList/><CityLinks includeInland/></>}
+    {lang === 'en' && path === '/routes/orange-county-lax/' && <section className="inner-section">
+      <h2>Choose your Orange County pickup or drop-off</h2>
+      <div className="city-planning-grid">
+        <article>
+          <h3>Irvine homes, hotels and offices</h3>
+          <p>For Irvine Spectrum, the airport-area business district or a campus visit, share the street address and meeting entrance. See the <a href="/routes/irvine-lax/">Irvine–LAX route and flight timing examples</a>.</p>
+        </article>
+        <article>
+          <h3>Anaheim and Disneyland</h3>
+          <p>Send your Anaheim hotel name, street address and luggage count. See our <a href="/routes/anaheim-lax/">Disneyland and Anaheim transfers to or from LAX</a> for quotes in either direction.</p>
+        </article>
+        <article>
+          <h3>Fountain Valley and other Orange County cities</h3>
+          <p>For an office, hotel or home in Fountain Valley, Costa Mesa, Westminster or another Orange County city, send the exact address, visitor entrance and preferred time. We’ll confirm availability and the fare for your trip.</p>
+        </article>
+        <article>
+          <h3>Landing at LAX?</h3>
+          <p>If you booked curbside pickup, collect your bags and send your terminal and white pickup-column number to your driver. See the <LaxCurbsideLink>LAX curbside pickup steps</LaxCurbsideLink> for where to wait.</p>
+        </article>
+      </div>
+    </section>}
     {lang === 'en' && (path === '/routes/' || path === inlandCountyPath) && <section className="inner-section">
       <h2>Getting between Rancho Cucamonga and LAX</h2>
       <p>Check our <a href={ranchoCucamongaPath}>private Rancho Cucamonga–LAX transfer</a> for a door-to-door ride. If you’re comparing options, our <a href={ranchoGuidePath}>Rancho Cucamonga to LAX guide</a> covers Metrolink and FlyAway, rideshare, and when a private car makes sense.</p>

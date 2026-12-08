@@ -4,7 +4,7 @@ import {LanguageContext,localePath} from './i18n.jsx';
 
 const localNotes={
  'irvine-lax':[
-  ['For an office or campus destination in Irvine, provide the building name and visitor entrance as well as the street address. If your meeting follows the flight, include the meeting time so pickup planning can account for baggage collection and the onward drive.','For an Irvine departure, identify the hotel lobby or residential entrance where your party will be ready. Include office, hotel or other intermediate stops in the quote request rather than adding them after the itinerary is confirmed.'],
+  ['Coming from LAX to Irvine Spectrum, the Irvine Business Complex or a campus? Send your flight number, street address and building entrance. If you have a meeting after landing, include its time so we can plan around baggage claim and traffic.','Going from Irvine to LAX? Tell us where to meet you: a hotel lobby, a residential gate or an office entrance. Share your flight time and any planned stops before we confirm your pickup.'],
   ['Irvine 办公室或园区接送请提供楼栋名称、访客入口和街道地址。如需落地后参加会议，请注明会议时间，方便统筹取行李及后续行程。','从 Irvine 出发，请确认酒店大堂或住宅会合入口。办公室、酒店等途中停靠应在询价时提出，以便报价涵盖完整行程。'],
   ['Para oficinas o campus en Irvine, indica edificio y entrada de visitantes además de la dirección. Si tienes una reunión después del vuelo, incluye la hora para planificar la recogida, el equipaje y el trayecto.','Al salir de Irvine, confirma el vestíbulo o entrada donde estará el grupo. Incluye paradas en oficinas u hoteles al pedir la cotización.'],
   ['Irvine のオフィスやキャンパスへの送迎は、住所に加えて建物名と訪問者用入口をお知らせください。到着後に会議がある場合は開始時刻も必要です。荷物の受け取りと移動を含めて計画します。','Irvine 出発時はホテルのロビーや住宅の合流入口を確認してください。オフィスやホテルなど途中の立ち寄りは見積もり時にご申告ください。'],
@@ -26,7 +26,33 @@ const localNotes={
  ]
 };
 const labels={en:['Plan your {city} airport transfer','Your destination & meeting point','Your return to LAX','LAX pickup guide','Request a trip quote'],zh:['规划{city}机场接送','目的地与会合地点','返程前往 LAX','LAX 接机指南','咨询行程报价'],es:['Planifica tu traslado de {city}','Destino y punto de encuentro','Tu regreso a LAX','Guía de recogida LAX','Solicitar cotización'],ja:['{city}の空港送迎を計画','目的地と合流場所','LAX へのお帰り','LAX お迎えガイド','見積もりを相談'],ko:['{city} 공항 이동 계획','목적지와 만날 장소','LAX로 돌아가는 일정','LAX 픽업 안내','견적 문의']};
+export function LaxCurbsideLink({children}) {
+  return <a className="text-link" href="/lax-pickup-guide/#private-car-pickup">{children}</a>;
+}
 export default function CityPlanning({city}){
  const lang=useContext(LanguageContext);const c=labels[lang];const notes=localNotes[city[0]][['en','zh','es','ja','ko'].indexOf(lang)];
- return <section className="inner-section city-planning"><h2>{c[0].replace('{city}',city[1])}</h2><div className="city-planning-grid">{notes.map((text,i)=><article key={text}><h3>{c[i+1]}</h3><p>{text}</p></article>)}</div><div className="information-links"><a className="text-link" href={localePath('/lax-pickup-guide/',lang)}>{c[3]} →</a><a className="quote-secondary action-button" href={quoteLanguages.has(lang)?transferQuoteUrl(lang,city[1]):"https://wa.me/16267042786"} target="_blank" rel="noopener noreferrer">{c[4]} ↗</a></div></section>;
+ const irvine = lang === 'en' && city[0] === 'irvine-lax';
+ return <section className="inner-section city-planning">
+   <h2>{c[0].replace('{city}',city[1])}</h2>
+   <div className="city-planning-grid">
+     {notes.map((text,i)=><article key={text}><h3>{irvine ? ['LAX pickup for Irvine', 'Irvine pickup for your flight'][i] : c[i+1]}</h3><p>{text}</p></article>)}
+     {irvine && <>
+       <article>
+         <h3>When to leave Irvine for LAX</h3>
+         <p>Start with the terminal arrival time your airline recommends. Work backward from there for the drive, loading bags and a traffic buffer. Use the early morning and late evening examples below to plan your own trip.</p>
+         <h3>Will our bags fit?</h3>
+         <p>If you have four travelers, checked bags and a folded stroller, send the bag count and stroller dimensions when you ask for a quote. We’ll confirm the fit and any child-seat request before booking.</p>
+       </article>
+       <figure className="irvine-vehicle-photo">
+         <img src="/assets/sienna-business-v3.webp" alt="Illustration of a Toyota Sienna for an airport transfer" width="1200" height="675" loading="lazy"/>
+         <figcaption>Illustrative photo. Vehicle color and trim may vary.</figcaption>
+       </figure>
+     </>}
+   </div>
+   <div className="information-links">
+     {irvine ? <LaxCurbsideLink>{c[3]} →</LaxCurbsideLink> :
+       <a className="text-link" href={localePath('/lax-pickup-guide/',lang)}>{c[3]} →</a>}
+     <a className="quote-secondary action-button" href={quoteLanguages.has(lang)?transferQuoteUrl(lang,city[1]):"https://wa.me/16267042786"} target="_blank" rel="noopener noreferrer">{c[4]} ↗</a>
+   </div>
+ </section>;
 }
