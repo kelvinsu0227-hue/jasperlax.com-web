@@ -172,6 +172,7 @@ add('Without buffer time, airport waiting starts when your flight actually lands
 add('Select Book your ride to open our Moovs booking form, or book directly on your route page. Enter your trip details and review the quote before completing your reservation. Contact JasperLAX on WhatsApp if you need help.','点击预订接送打开 Moovs 预订表单，或直接在路线页面预订。填写行程信息、确认报价后完成预订。如需帮助，请通过 WhatsApp 联系 JasperLAX。','Selecciona Reserva tu viaje para abrir el formulario de Moovs, o reserva en la página de tu ruta. Introduce los datos y revisa la cotización antes de completar la reserva. Si necesitas ayuda, contacta con JasperLAX por WhatsApp.','送迎を予約から Moovs の予約フォームを開くか、ルートページで直接予約できます。行程を入力し、見積もりを確認して予約を完了してください。ご不明な点は WhatsApp で JasperLAX にお問い合わせください。','차량 예약을 눌러 Moovs 예약 양식을 열거나 노선 페이지에서 바로 예약하세요. 일정을 입력하고 견적을 확인한 후 예약을 완료하세요. 도움이 필요하면 WhatsApp으로 JasperLAX에 문의하세요.');
 
 add('My Booking','我的预订','Mis reservas','予約確認','내 예약');
+add('Rewards','会员奖励','Recompensas','会員特典','회원 혜택');
 
 add('Sign in to Moovs to view your reservations.','登录 Moovs，查看您的预订。','Inicia sesión en Moovs para ver tus reservas.','Moovs にログインして予約を確認できます。','Moovs에 로그인하여 예약을 확인하세요.');
 add('Already booked?','已经预订？','¿Ya has reservado?','予約済みですか？','이미 예약하셨나요?');
