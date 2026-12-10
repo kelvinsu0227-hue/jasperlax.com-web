@@ -1,7 +1,7 @@
 {
-  "name": "JasperLAX.com Web 1.4.34",
-  "version": "1.4.34",
-  "release_date": "2026-12-08",
+  "name": "JasperLAX.com Web 1.4.35",
+  "version": "1.4.35",
+  "release_date": "2026-12-10",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
     "Confirmed vehicle pricing, optional services and cancellation/refund terms",
@@ -59,9 +59,10 @@
     "Shorten the Anaheim quote labels, improve narrow-screen Irvine typography, and separate Fountain Valley quote instructions from ride updates.",
     "Keep the homepage, SNA route and LAX pickup guide wordmarks on one line at narrow widths, and shorten the homepage and SNA quote labels.",
     "Keep the narrow-screen wordmark and city names together on the Rancho Cucamonga, Downtown San Diego and Long Beach route pages.",
-    "Use a sitewide single-line mobile wordmark, keep place names together in route and guide titles, and shorten English and Spanish guide quote links."
+    "Use a sitewide single-line mobile wordmark, keep place names together in route and guide titles, and shorten English and Spanish guide quote links.",
+    "Put the Riverside to LAX quote first and clarify departure pickup planning on the English Riverside route."
   ],
-  "revision": 23,
+  "revision": 24,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",

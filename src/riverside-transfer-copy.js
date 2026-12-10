@@ -4,7 +4,7 @@ export const riversideCopy = {
   en: {
     city: 'Riverside',
     title: 'Riverside to LAX Private Transfers',
-    intro: 'Ride in a private Toyota Sienna between Riverside and Los Angeles International Airport (LAX). Plan your pickup for a downtown hotel, a campus visit or a home address.',
+    intro: 'Take a private Toyota Sienna from your Riverside home or hotel to Los Angeles International Airport (LAX). Send your pickup address and flight time so we can suggest when to leave. Airport pickups from LAX to Riverside are also available.',
     arrivalTitle: 'Riverside hotel and campus arrivals',
     arrival: 'For a downtown hotel, send the property name and street address. If you’re heading to UC Riverside, share the building name and a passenger drop-off point you can confirm with your host. The campus name alone can leave several possible entrances.',
     departureTitle: 'Choosing a Riverside pickup time for LAX',

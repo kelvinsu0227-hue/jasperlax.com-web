@@ -10,11 +10,13 @@ import {ranchoCucamongaPath} from './rancho-cucamonga-copy.js';
 import {inlandCountyPath, inlandStartingFare, inlandSharedCopy, inlandTransferCopy} from './inland-transfer-copy.js';
 import {riversidePath} from './riverside-transfer-copy.js';
 
-export function CityAirportTransfer({copy, areaPath, areaName, startingFare, guides, tripGuide, children}) {
+export function CityAirportTransfer({copy, areaPath, areaName, startingFare, departureFirst = false, guides, tripGuide, children}) {
   const lang = useContext(LanguageContext);
   const c = copy[lang];
   const shared = inlandSharedCopy[lang];
-  const directions = [`LAX → ${c.city}`, `${c.city} → LAX`];
+  const arrival = `LAX → ${c.city}`;
+  const departure = `${c.city} → LAX`;
+  const directions = departureFirst ? [departure, arrival] : [arrival, departure];
 
   return <main className="inner-page city-route-page" data-title-city={c.city}>
     <div className="breadcrumb">
@@ -58,6 +60,7 @@ export default function InlandTransfer({path, children}) {
     areaPath={path === riversidePath ? undefined : inlandCountyPath}
     areaName="San Bernardino"
     startingFare={inlandStartingFare}
+    departureFirst={lang === 'en' && path === riversidePath}
     tripGuide={tripGuide}
     guides={lang === 'en' && <InlandGuideLinks route={tripGuide ? undefined : path}/>}>
     {children}
