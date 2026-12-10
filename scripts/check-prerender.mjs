@@ -31,6 +31,12 @@ for (const route of paths) {
   assert.ok(html.includes(`rel="canonical" href="https://jasperlax.com${route}"`),`${route}: self canonical, never the other brand`);
   assert.ok(html.includes(`href="${localePath('/book/',parseLocale(route).lang)}"`),`${route}: booking discoverable without JavaScript`);
   const {path,lang}=parseLocale(route);
+  const nav=html.match(/<nav[^>]*class="top-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+  const rewardLabel={en:'Rewards',zh:'会员奖励',es:'Recompensas',ja:'会員特典',ko:'회원 혜택'}[lang];
+  const rewardLink=`<a href="https://members.jasperlimo.com/rewards">${rewardLabel}</a>`;
+  assert.equal(nav.split(rewardLink).length,2,`${route}: one localized Rewards link in the shared navigation`);
+  assert.ok(nav.includes(`href="${localePath('/my-booking/',lang)}"`),`${route}: existing My Booking navigation retained`);
+  assert.ok(nav.includes(`href="${localePath('/book/',lang)}"`),`${route}: existing booking navigation retained`);
   if (path === '/') {
     const findRoute = target => html.split('class="route-row" href="'+localePath(target,lang)+'"')[1]?.split('</a>')[0] ?? '';
     const laxDisney = findRoute('/routes/anaheim-lax/');
