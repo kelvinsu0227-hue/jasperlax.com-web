@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.36",
-  "version": "1.4.36",
+  "name": "JasperLAX.com Web 1.4.37",
+  "version": "1.4.37",
   "release_date": "2026-12-10",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -61,7 +61,8 @@
     "Keep the narrow-screen wordmark and city names together on the Rancho Cucamonga, Downtown San Diego and Long Beach route pages.",
     "Use a sitewide single-line mobile wordmark, keep place names together in route and guide titles, and shorten English and Spanish guide quote links.",
     "Put the Riverside to LAX quote first and clarify departure pickup planning on the English Riverside route.",
-    "Clarify the English homepage starting fare as USD99 per vehicle, one way."
+    "Clarify the English homepage starting fare as USD99 per vehicle, one way.",
+    "Link to the shared membership center from the desktop and mobile navigation in all five languages."
   ],
   "revision": 25,
   "integration_notes": [
