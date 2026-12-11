@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.39",
-  "version": "1.4.39",
+  "name": "JasperLAX.com Web 1.4.40",
+  "version": "1.4.40",
   "release_date": "2026-12-10",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -64,9 +64,10 @@
     "Clarify the English homepage starting fare as USD99 per vehicle, one way.",
     "Link to the shared membership center from the desktop and mobile navigation in all five languages.",
     "Consent-gated Google Ads WhatsApp, phone and new-booking entry conversions; excludes account lookup and invented revenue.",
-    "Use the specified AW Google tag loader and precise WhatsApp, new-Moovs and local booking link matching; preserve repeated click events."
+    "Use the specified AW Google tag loader and precise WhatsApp, new-Moovs and local booking link matching; preserve repeated click events.",
+    "Add a localized Rewards gift-icon entry to the four-column mobile toolbar, retaining the shared membership menu link."
   ],
-  "revision": 27,
+  "revision": 28,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",

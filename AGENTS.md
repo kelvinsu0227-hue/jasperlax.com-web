@@ -190,3 +190,7 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-10 owner authorizes implementing and publishing Google Ads AW-17289660089: WhatsApp /9n4oCLXt4ckdELmNrbRA, phone /hxwyCLjt4ckdELmNrbRA, new booking /VisJCK_t6MkdELmNrbRA, then syncing original Sites. Keep GA4, require explicit advertising-measurement consent, no personalized ads, no invented monetary value, no completed-order claims. Exclude My Booking/orders, SMS and LINE from Ads conversions. Local and Sites copies stay isolated from production tracking. Release Web1.4.38 preserves Rewards added in1.4.37.
 
 2026-12-10 Ads follow-up: use the single gtag/js?id=AW-17289660089 loader, keep separate GA4 and Ads consent, match wa.me / whatsapp.com and subdomains by hostname, restrict external booking to customer.moovs.app/jasper-limousine-service/new/ and include local /book/ entries. No client click deduplication, value or currency. Scope JasperLAX.com only; publish and sync Sites under existing authorization.
+
+2026-12-10 owner requests a mobile Rewards bottom-toolbar destination and hamburger-menu entry. Retain the existing menu Rewards link to https://members.jasperlimo.com/rewards; add matching gift-icon toolbar link between My Booking and Book in all five locales, with four equal-width touch targets. Local preview pending publication instruction.
+
+2026-12-10 owner authorizes saving and publishing the mobile Rewards toolbar update as Web1.4.40 to original JasperLAX.com and syncing the original Sites project.
