@@ -56,7 +56,7 @@ export default function MobileBooking({children,id}) {
   };
  },[open]);
  return <div id={id} className="mobile-booking">
-  <button ref={launch} type="button" className="mobile-booking-launch" onClick={()=>setOpen(true)}>{labels[0]}</button>
+  <button ref={launch} type="button" className="mobile-booking-launch" data-new-booking="true" onClick={()=>setOpen(true)}>{labels[0]}</button>
   <div ref={panel} className={`mobile-booking-panel${open?' is-open':''}`} role={open?'dialog':undefined} aria-modal={open?true:undefined} aria-label={open?labels[2]:undefined}>
    <div className="mobile-booking-bar"><button ref={close} type="button" className="mobile-booking-close" onClick={()=>setOpen(false)}>← {labels[1]}</button></div>
    {children}

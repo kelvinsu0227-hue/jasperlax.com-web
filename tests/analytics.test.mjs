@@ -19,3 +19,36 @@ test('contact entry clicks stay separate and cannot report submitted inquiries o
  assert.equal(events.at(-1)[2].entry_location,undefined);
  assert.doesNotMatch(JSON.stringify(events),/private route|private number|private@example.com|inquiry_submitted|purchase/);
 });
+
+test('Ads requires separate opt-in and sends only the three supplied entry conversions',async()=>{
+ const {ADS_ID,ADS_CONVERSIONS}=await import('../src/analytics.mjs');
+ const x=environment(),a=createAnalytics(x.win,x.doc);
+ a.setConsent('granted');x.fire({event:'whatsapp_click'});
+ const commands=()=>x.win.dataLayer.map(c=>Array.from(c));
+ assert.ok(!commands().some(c=>c[1]===ADS_ID||c[1]==='conversion'));
+ a.setConsent('all');a.setConsent('all');
+ assert.equal(x.scripts.length,1);
+ assert.equal(commands().filter(c=>c[0]==='config'&&c[1]===ADS_ID).length,1);
+ for(const event of ['whatsapp_click','phone_click','booking_click','sms_click','line_click','email_click','booking_start'])x.fire({event,phone:'private number',message:'private route'});
+ const conversions=commands().filter(c=>c[1]==='conversion');
+ assert.deepEqual(conversions.map(c=>c[2].send_to),Object.values(ADS_CONVERSIONS));
+ for(const c of conversions){assert.equal(c[2].value,undefined);assert.equal(c[2].currency,undefined);assert.equal(c[2].page_location,'https://www.jasperlax.com/');}
+ assert.doesNotMatch(JSON.stringify(conversions),/private number|private route/);
+ a.setConsent('granted');x.fire({event:'booking_click'});
+ a.setConsent('denied');x.fire({event:'phone_click'});
+ assert.equal(commands().filter(c=>c[1]==='conversion').length,3);
+ const lastConsent=commands().filter(c=>c[0]==='consent').at(-1)[2];
+ assert.deepEqual(lastConsent,{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+});
+test('previous analytics consent cannot silently opt into Ads and non-production stays isolated',()=>{
+ const old=environment();old.saved.set('jasperlax:analytics-consent:v1',JSON.stringify({value:'granted',expires:Date.now()+10000}));
+ const a=createAnalytics(old.win,old.doc);assert.equal(a.readConsent(),null);assert.equal(old.scripts.length,0);
+ for(const hostname of ['localhost','127.0.0.1','jasperlax-web-1-0.michelle-0008.chatgpt.site']){
+  const x=environment();x.win.location.hostname=hostname;const a=createAnalytics(x.win,x.doc);a.setConsent('all');x.fire({event:'booking_click'});assert.equal(x.scripts.length,0);assert.equal(x.win.dataLayer,undefined);
+ }
+});
+test('new-booking links exclude account management and unrelated services',async()=>{
+ const {contactEntry}=await import('../src/contact-events.mjs');
+ for(const href of ['/my-booking/','/zh/my-booking/','https://customer.moovs.app/jasper-limousine-service/user/orders','https://customer.moovs.app/jasper-limousine-service','https://customer.moovs.app/another-company/new/info'])assert.equal(contactEntry(href),null);
+ for(const href of ['/book/','/zh/book/','#transfer-booking-form','https://customer.moovs.app/jasper-limousine-service/new/info'])assert.equal(contactEntry(href).event,'booking_click');
+});

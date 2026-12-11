@@ -21,8 +21,8 @@ document.body.appendChild(consentRoot);
 createRoot(consentRoot).render(<AnalyticsConsent analytics={analytics} language={parseLocale(location.pathname).lang}/>);
 import {contactEntry} from './contact-events.mjs';
 document.addEventListener('click',event=>{
-  const target=event.target.closest?.('a');
+  const target=event.target.closest?.('a,button[data-new-booking]');
   if(!target)return;
-  const detail=contactEntry(target.getAttribute('href')||'',target.getAttribute('data-entry-location'));
+  const detail=contactEntry(target.hasAttribute('data-new-booking')?'#transfer-booking-form':target.getAttribute('href')||'',target.getAttribute('data-entry-location'));
   if(detail)window.dispatchEvent(new CustomEvent('jasperlax:interaction',{detail}));
 });
