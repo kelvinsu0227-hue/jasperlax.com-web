@@ -18,7 +18,7 @@ export function createAnalytics(win,doc){
   command('js',new Date());
   command('config',MEASUREMENT_ID,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:15552000,...page()});
   configureAds();
-  const script=doc.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+MEASUREMENT_ID;script.id='jasper-ga4';script.onload=()=>script.setAttribute('data-load-state','loaded');script.onerror=()=>script.setAttribute('data-load-state','failed');doc.head.appendChild(script);
+  const script=doc.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+ADS_ID;script.id='jasper-ga4';script.onload=()=>script.setAttribute('data-load-state','loaded');script.onerror=()=>script.setAttribute('data-load-state','failed');doc.head.appendChild(script);
   command('event','page_view',{...page(),debug_mode:win.location.hostname==='127.0.0.1'||win.location.hostname==='localhost'});
  }
  function setConsent(value){if(!['granted','all','denied'].includes(value))return;enabled=value==='granted'||value==='all';adsEnabled=value==='all';try{win.localStorage.setItem(CONSENT_KEY,JSON.stringify({value,expires:Date.now()+15552000000}))}catch{}

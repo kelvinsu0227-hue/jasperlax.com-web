@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {createAnalytics,CONSENT_KEY,MEASUREMENT_ID,safePageUrl} from '../src/analytics.mjs';
+import {createAnalytics,CONSENT_KEY,MEASUREMENT_ID,ADS_ID,safePageUrl} from '../src/analytics.mjs';
 function environment(){const listeners={};const saved=new Map();const scripts=[];const win={location:{href:'https://www.jasperlax.com/?email=private@example.com#private',pathname:'/',hostname:'www.jasperlax.com'},localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},addEventListener:(n,f)=>listeners[n]=f,dispatchEvent:e=>listeners[e.type]?.(e),CustomEvent:class{constructor(type,{detail}){this.type=type;this.detail=detail}}};const doc={cookie:'',title:'JasperLAX',referrer:'https://example.com/from?secret=hidden',createElement:()=>({}),head:{appendChild:s=>scripts.push(s)}};return {win,doc,scripts,saved,fire:detail=>listeners['jasperlax:interaction']({detail})}}
 test('no Google script or event queue before consent or after decline',()=>{const x=environment(),a=createAnalytics(x.win,x.doc);x.fire({event:'phone_click'});assert.equal(x.scripts.length,0);assert.equal(x.win.dataLayer,undefined);a.setConsent('denied');x.fire({event:'booking_start'});assert.equal(x.scripts.length,0);assert.equal(x.win.dataLayer,undefined)});
-test('accept loads once, strips private URL values, allows only known actions and revokes',()=>{const x=environment(),a=createAnalytics(x.win,x.doc);a.setConsent('granted');a.setConsent('granted');assert.equal(x.scripts.length,1);assert.ok(x.scripts[0].src.endsWith(MEASUREMENT_ID));x.fire({event:'phone_click',email:'private@example.com'});x.fire({event:'purchase'});let events=x.win.dataLayer.map(c=>Array.from(c)).filter(c=>c[0]==='event');assert.deepEqual(events.map(c=>c[1]),['page_view','phone_click']);assert.equal(events[0][2].page_location,'https://www.jasperlax.com/');assert.equal(events[0][2].page_referrer,'https://example.com/from');assert.ok(!JSON.stringify(events).includes('private@example.com'));a.setConsent('denied');x.fire({event:'email_click'});events=x.win.dataLayer.map(c=>Array.from(c)).filter(c=>c[0]==='event');assert.equal(events.length,2);assert.equal(x.win['ga-disable-'+MEASUREMENT_ID],true)});
+test('accept loads once, strips private URL values, allows only known actions and revokes',()=>{const x=environment(),a=createAnalytics(x.win,x.doc);a.setConsent('granted');a.setConsent('granted');assert.equal(x.scripts.length,1);assert.ok(x.scripts[0].src==='https://www.googletagmanager.com/gtag/js?id='+ADS_ID);x.fire({event:'phone_click',email:'private@example.com'});x.fire({event:'purchase'});let events=x.win.dataLayer.map(c=>Array.from(c)).filter(c=>c[0]==='event');assert.deepEqual(events.map(c=>c[1]),['page_view','phone_click']);assert.equal(events[0][2].page_location,'https://www.jasperlax.com/');assert.equal(events[0][2].page_referrer,'https://example.com/from');assert.ok(!JSON.stringify(events).includes('private@example.com'));a.setConsent('denied');x.fire({event:'email_click'});events=x.win.dataLayer.map(c=>Array.from(c)).filter(c=>c[0]==='event');assert.equal(events.length,2);assert.equal(x.win['ga-disable-'+MEASUREMENT_ID],true)});
 test('expired, malformed or inaccessible storage cannot silently enable analytics',()=>{for(const value of ['broken',JSON.stringify({value:'granted',expires:0})]){const x=environment();x.saved.set(CONSENT_KEY,value);createAnalytics(x.win,x.doc);assert.equal(x.scripts.length,0)}const x=environment();x.win.localStorage.getItem=()=>{throw Error()};const a=createAnalytics(x.win,x.doc);assert.equal(a.readConsent(),null);assert.equal(x.scripts.length,0)});
 test('page URL sanitization removes queries and fragments',()=>{assert.equal(safePageUrl('https://www.jasperlax.com/?phone=123#secret'),'https://www.jasperlax.com/');assert.equal(safePageUrl(''),'')});
 
@@ -51,4 +51,19 @@ test('new-booking links exclude account management and unrelated services',async
  const {contactEntry}=await import('../src/contact-events.mjs');
  for(const href of ['/my-booking/','/zh/my-booking/','https://customer.moovs.app/jasper-limousine-service/user/orders','https://customer.moovs.app/jasper-limousine-service','https://customer.moovs.app/another-company/new/info'])assert.equal(contactEntry(href),null);
  for(const href of ['/book/','/zh/book/','#transfer-booking-form','https://customer.moovs.app/jasper-limousine-service/new/info'])assert.equal(contactEntry(href).event,'booking_click');
+});
+
+test('specified WhatsApp domains and Moovs new paths match without account or lookalike links',async()=>{
+ const {contactEntry}=await import('../src/contact-events.mjs');
+ for(const href of ['https://wa.me/16267042786','https://whatsapp.com/send?phone=123','https://www.whatsapp.com/send','https://api.whatsapp.com/send','https://web.whatsapp.com/send'])assert.equal(contactEntry(href)?.event,'whatsapp_click',href);
+ for(const href of ['https://customer.moovs.app/jasper-limousine-service/new/','https://customer.moovs.app/jasper-limousine-service/new/info?source=website','/zh/book/?source=nav','https://jasperlax.com/book/#form'])assert.equal(contactEntry(href)?.event,'booking_click',href);
+ for(const href of ['https://notwhatsapp.com/send','https://wa.me.evil.test/','https://customer.moovs.app.evil.test/jasper-limousine-service/new/','https://customer.moovs.app/jasper-limousine-service/newspaper/','https://example.com/book/','/zh/my-booking/'])assert.equal(contactEntry(href),null,href);
+});
+test('repeat clicks each emit one conversion with no client deduplication or monetary value',()=>{
+ const x=environment(),a=createAnalytics(x.win,x.doc);a.setConsent('all');
+ for(let i=0;i<3;i++)x.fire({event:'booking_click'});
+ const conversions=x.win.dataLayer.map(c=>Array.from(c)).filter(c=>c[1]==='conversion');
+ assert.equal(conversions.length,3);
+ assert.ok(conversions.every(c=>c[2].send_to==='AW-17289660089/VisJCK_t6MkdELmNrbRA'&&!('value'in c[2])&&!('currency'in c[2])));
+ assert.equal(x.scripts.length,1);
 });
