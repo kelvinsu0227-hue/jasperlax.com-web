@@ -66,3 +66,15 @@ test("emits the files required by Sites packaging", async () => {
   await access(new URL("../dist/server/index.js", import.meta.url));
   await access(new URL("../dist/.openai/hosting.json", import.meta.url));
 });
+
+
+test("resolves Sites canonical redirects before serving the branded 404 body", async () => {
+ const response=await worker.fetch(new Request("https://example.test/missing/",{headers:{accept:"text/html"}}),{ASSETS:{fetch:async request=>{
+  const path=new URL(request.url).pathname;
+  if(path==="/404.html")return new Response(null,{status:308,headers:{location:"/404"}});
+  return new Response(path==="/404"?"branded error":"missing",{status:path==="/404"?200:404});
+ }}});
+ assert.equal(response.status,404);
+ assert.equal(await response.text(),"branded error");
+ assert.equal(response.headers.get('location'),null);
+});
