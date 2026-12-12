@@ -1,3 +1,4 @@
+import {RanchoDetails} from './SeoRound1.jsx';
 import {RouteHero} from './ConversionUI.jsx';
 import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
@@ -45,6 +46,7 @@ export function CityAirportTransfer({copy, areaPath, areaName, startingFare, dep
       <p>{shared.familyText}</p>
       <FamilyGuideLink/>
     </section>
+    {copy.en.city==='Rancho Cucamonga' && <RanchoDetails lang={lang}/>}
     {guides}
     {children}
   </main>;

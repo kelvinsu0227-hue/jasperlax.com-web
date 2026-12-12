@@ -36,7 +36,7 @@ add('View all routes','查看所有路线','Ver todas las rutas','すべての�
 add('ONE VEHICLE. YOUR AIRPORT RIDE.','专注 Sienna，轻松接送。','UN VEHÍCULO. TU TRASLADO AL AEROPUERTO.','Sienna で、空港送迎。','Sienna로 편안한 공항 이동.');
 add('Meet your Sienna.','认识你的 Sienna。','Conoce tu Sienna.','Sienna をご紹介。','Sienna를 만나보세요.');
 add('One vehicle. A simpler airport ride.','一种车型，更简单的机场接送。','Un vehículo. Un traslado más sencillo.','一つの車種で、シンプルな空港送迎。','한 가지 차량으로 더 간편한 공항 이동.');
-add('The Sienna accommodates up to 6 passengers and at least 4 pieces of luggage. Its spacious, flexible interior suits most travel needs.','Sienna 可承载最多 6 名乘客和至少 4 件行李，宽敞灵活的车内空间可满足大多数的出行需求。','La Sienna puede llevar hasta 6 pasajeros y al menos 4 piezas de equipaje. Su interior amplio y flexible se adapta a la mayoría de los viajes.','Sienna は最大6名のお客様と、少なくとも4個のお荷物をお載せできます。広く柔軟な車内空間で、さまざまな移動ニーズに対応します。','Sienna는 승객 최대 6명과 수하물 최소 4개를 실을 수 있습니다. 넓고 유연한 실내 공간으로 대부분의 이동 수요를 충족합니다.');
+add('Up to 6 passengers. Luggage: 2–3 passengers fit 6–8 bags; 4–6 passengers fit 4–6 bags. Traveling heavy? Text us a photo of your bags. Its spacious, flexible interior suits most travel needs.','最多 6 位乘客。行李：2–3 人可放 6–8 件，4–6 人可放 4–6 件。行李特别多？拍照发给我们确认。','Hasta 6 pasajeros. Equipaje: 2–3 pasajeros, 6–8 maletas; 4–6 pasajeros, 4–6 maletas. ¿Mucho equipaje? Envíanos una foto para confirmarlo. Su interior amplio y flexible se adapta a la mayoría de los viajes.','定員は最大6名です。荷物は2–3名で6–8個、4–6名で4–6個が目安です。荷物が多い場合は写真を送ってご確認ください。広く柔軟な車内空間で、さまざまな移動ニーズに対応します。','최대 6명 탑승. 수하물은 2–3명일 때 6–8개, 4–6명일 때 4–6개입니다. 짐이 많다면 사진을 보내 확인해 주세요. 넓고 유연한 실내 공간으로 대부분의 이동 수요를 충족합니다.');
 add('Professional chauffeurs. Professional service.','职业司机，专业服务。','Chóferes profesionales. Servicio profesional.','プロのドライバーによる、確かなサービス。','전문 운전기사, 전문적인 서비스.');
 add('Private Toyota Sienna airport transfers.','Toyota Sienna 私人机场接送。','Traslados privados al aeropuerto en Toyota Sienna.','Toyota Sienna のプライベート空港送迎。','Toyota Sienna 전용 공항 이동.');
 add('Exterior','外观','Exterior','外観','외관');
@@ -229,7 +229,7 @@ add('For airport transfers, select One Way and Airport Pick Up or Airport Drop O
 
 // Shared approved conversion copy overrides legacy strings without touching URLs.
 const conversionOverrides={
- 'The Sienna accommodates up to 6 passengers and at least 4 pieces of luggage. Its spacious, flexible interior suits most travel needs.':'luggage',
+ 'Up to 6 passengers. Luggage: 2–3 passengers fit 6–8 bags; 4–6 passengers fit 4–6 bags. Traveling heavy? Text us a photo of your bags. Its spacious, flexible interior suits most travel needs.':'luggage',
  'Starting rates. Final quote depends on your trip.':'exact',
  'Get a Quote':'whatsapp','Ask about your trip':'whatsapp','Ask about this route':'whatsapp','Discuss your itinerary':'whatsapp','Ask About My Transfer':'whatsapp'
 };

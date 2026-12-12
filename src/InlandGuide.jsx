@@ -1,3 +1,4 @@
+import {RanchoComparison} from './SeoRound1.jsx';
 import HeadingPlaces from './HeadingPlaces.jsx';
 import {ArrowRight} from '@phosphor-icons/react';
 import {inlandGuides} from './inland-guide-copy.js';
@@ -21,7 +22,7 @@ export function inlandGuideMetadata(path) {
   if (!guide) return;
   const intro = guide.content[0][1];
   return {title: `${guide.title} | JasperLAX.com`,
-    description: intro.map(part => typeof part === 'string' ? part : part.strong ?? part.text).join(''),
+    description: path==='/guides/rancho-cucamonga-to-lax/'?'Compare Metrolink + FlyAway, rideshare and a private car from Rancho Cucamonga to LAX: transfers, luggage and a Sienna from $129 per vehicle.':intro.map(part => typeof part === 'string' ? part : part.strong ?? part.text).join(''),
     articleTitle: guide.title};
 }
 
@@ -40,7 +41,7 @@ export default function InlandGuide({path}) {
     <div className="breadcrumb"><a href="/">Home</a> / <a href="/routes/">Routes</a></div>
     <article aria-labelledby="inland-guide-title">
       <h1 id="inland-guide-title"><HeadingPlaces text={guide.title}/></h1>
-      <p className="lead">{inline(intro)}</p>
+      <p className="lead">{inline(intro)}</p>{path==='/guides/rancho-cucamonga-to-lax/'&&<RanchoComparison/>}
       {guide.content.slice(1).map(([type, content], index) => {
         if (type === 'h3') return <h2 key={index}>{inline(content)}</h2>;
         if (type === 'ul') return <ul className="travel-checklist" key={index}>
@@ -50,7 +51,7 @@ export default function InlandGuide({path}) {
       })}
       <section className="guide-section">
         <a className="primary" href={guide.route}>
-          {guide.route === '/routes/' ? 'Find your airport route' : 'See the route and request a quote'}
+          {path==='/guides/rancho-cucamonga-to-lax/'?'See Rancho Cucamonga car service – From $129':guide.route === '/routes/' ? 'Find your airport route' : 'See the route and request a quote'}
           <ArrowRight size={18} aria-hidden="true"/>
         </a>
         <nav className="guide-jumps" aria-label="Related airport planning guides">

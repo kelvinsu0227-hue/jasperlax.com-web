@@ -1,3 +1,4 @@
+import {airportSeo,charterSeo,ranchoSeo} from '../src/seo-round1-copy.js';
 import {readFileSync} from 'node:fs';
 import {inlandCityPaths,inlandSharedCopy,inlandTransferCopy} from '../src/inland-transfer-copy.js';
 import assert from 'node:assert/strict';
@@ -101,12 +102,13 @@ for (const route of paths) {
   }
   const faq=graph['@graph'].find(item=>item['@type']==='FAQPage');
   if(faq){
-    assert.equal(faq.mainEntity.length, /\/lax-pickup-guide\/$/.test(route)?guideQuestions.length:questions.length, `${route}: visible FAQ count`);
+    assert.equal(faq.mainEntity.length, path==='/lax-pickup-guide/'?guideQuestions.length+airportSeo[lang].faqs.length:path==='/tour-charter/'?charterSeo[lang].faqs.length:path==='/routes/rancho-cucamonga-lax/'?ranchoSeo[lang].faqs.length:questions.length, `${route}: visible FAQ count`);
     for(const item of faq.mainEntity){
       const escape=text=>text.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;');
-      assert.ok(html.includes(escape(item.name))&&html.includes(escape(item.acceptedAnswer.text)), `${route}: schema matches visible translated Q&A`);
+      const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,'');
+      assert.ok(visible.includes(escape(item.name))&&visible.includes(escape(item.acceptedAnswer.text)), `${route}: schema matches visible translated Q&A`);
     }
-    assert.ok(faq.mainEntity.some(item=>item.acceptedAnswer.text.includes('$15')),`${route}: JasperLAX waiting fee`);
+    if(!['/tour-charter/','/routes/rancho-cucamonga-lax/'].includes(path)) assert.ok(faq.mainEntity.some(item=>item.acceptedAnswer.text.includes('$15')),`${route}: JasperLAX waiting fee`);
     assert.ok(!faq.mainEntity.some(item=>item.acceptedAnswer.text.includes('$25')),`${route}: no inherited Jasperlimo fee`);
   }
   assert.ok(!html.includes('This preview does not collect reservations') && !html.includes('before the booking service launches'), `${route}: no obsolete preview privacy notice`);
@@ -210,8 +212,8 @@ for (const [lang] of languages) {
 }
 const pickupGuide = readFileSync('dist/client/lax-pickup-guide/index.html','utf8');
 assert.match(pickupGuide, /<h1>LAX Airport Pickup &amp; Drop-Off Guide<\/h1>/);
-assert.match(pickupGuide, /<title>LAX Passenger Pickup &amp; Drop-Off: Where to Meet \| JasperLAX\.com<\/title>/);
-assert.match(pickupGuide, /<meta name="description" content="Find the pickup curb at your LAX terminal, see which white column number to text your private driver,/);
+assert.match(pickupGuide, /<title>LAX Pickup Guide: Where to Pick Up Passengers at LAX<\/title>/);
+assert.match(pickupGuide, /<meta name="description" content="Picking someone up at LAX\? Wait at a free Cell Phone Lot,/);
 assert.match(pickupGuide, /<a class="primary" href="\/routes\/anaheim-lax\/">Get a Disneyland transfer quote/);
 const home=readFileSync('dist/client/index.html','utf8');
 assert.ok(home.indexOf('sienna-exterior-3.jpg')<home.indexOf('sienna-business-v3.webp')&&home.indexOf('sienna-business-v3.webp')<home.indexOf('sienna-family-v2.webp'),'Exterior road / business / family order');

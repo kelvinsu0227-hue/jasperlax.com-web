@@ -24,6 +24,7 @@ document.addEventListener('click',event=>{
   const target=event.target.closest?.('a,button[data-new-booking]');
   if(!target)return;
   const detail=contactEntry(target.hasAttribute('data-new-booking')?'#transfer-booking-form':target.getAttribute('href')||'',target.getAttribute('data-entry-location'));
+  if(detail){detail.cta_location=target.closest('header,.bottom-toolbar')?'nav':target.closest('.hero,.tour-intro,.route-hero,.conversion-route-hero')?'hero':target.closest('.route-row,.routes-section,.city-links')?'route_card':target.closest('footer,.guide-help,.closing-actions,.conversion-closing')?'closing':'guide_inline';}
   if(detail)window.dispatchEvent(new CustomEvent('jasperlax:interaction',{detail}));
 });
 

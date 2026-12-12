@@ -16,7 +16,7 @@ export const familyGuideCopy = {
     price: 'US$30 per child seat',
     fee: 'The child seat is an add-on to the vehicle fare. If you need a seat both from LAX and on the way back, ask us to include it on both rides in your quote. Check that the seat is listed in your booking confirmation.',
     luggageTitle: 'Will the stroller and bags fit in the Sienna?',
-    luggage: 'Our Sienna seats up to 6 passengers, including children, and can carry at least 4 pieces of luggage. What fits on your trip depends on the seat layout and bag sizes. A folded umbrella stroller takes up less room than a double stroller. With all six passenger seats in use, there’s less flexibility for bulky items.',
+    luggage: 'Up to 6 passengers. Luggage: 2–3 passengers fit 6–8 bags; 4–6 passengers fit 4–6 bags. Traveling heavy? Text us a photo of your bags. What fits on your trip depends on the seat layout and bag sizes. A folded umbrella stroller takes up less room than a double stroller. With all six passenger seats in use, there’s less flexibility for bulky items.',
     examples: [
       ['Two adults and one child', 'If you have two checked bags and a compact stroller, send us the folded stroller size and tell us whether you need a seat. Include any carry-ons, too.'],
       ['Six passengers with a big stroller', 'Send the size of every suitcase and the stroller folded, including its wheels. We’ll check the seating and cargo together. If the Sienna is too tight, we can help you look at a larger vehicle before you book.'],
@@ -51,7 +51,7 @@ export const familyGuideCopy = {
     price: '儿童座椅每个 30 美元',
     fee: '座椅费在车费之外另计。如果接机和返程送机都需要，请让我们把两程的座椅都列进报价。收到确认后，也请看一下座椅有没有列在预订详情里。',
     luggageTitle: '婴儿车和行李放得进 Sienna 吗？',
-    luggage: 'Sienna 最多可载 6 位乘客，孩子也算在内，通常可放至少 4 件行李。实际能装多少，要看座位安排和行李尺寸。折叠后的轻便婴儿车比双人婴儿车省空间。如果 6 个乘客座位都用上，大件行李的摆放空间就没那么灵活。',
+    luggage: '最多 6 位乘客。行李：2–3 人可放 6–8 件，4–6 人可放 4–6 件。行李特别多？拍照发给我们确认。实际能装多少，要看座位安排和行李尺寸。折叠后的轻便婴儿车比双人婴儿车省空间。如果 6 个乘客座位都用上，大件行李的摆放空间就没那么灵活。',
     examples: [
       ['两位大人带一个孩子', '如果带两件托运行李和一辆轻便婴儿车，请告诉我们婴儿车折叠后的尺寸、是否需要儿童座椅，也别漏掉随身行李。'],
       ['六个人加一辆大婴儿车', '请发每件行李的尺寸，以及婴儿车折叠后包含车轮的尺寸。我们会一起核对座位和行李空间。如果 Sienna 装不下，可以在订车前帮您看看更大的车型。'],
@@ -86,7 +86,7 @@ export const familyGuideCopy = {
     price: 'US$30 por silla infantil',
     fee: 'La silla se cobra aparte de la tarifa del vehículo. Si la necesitas tanto a la llegada como al regresar al aeropuerto, pide que aparezca en la cotización de ambos trayectos. Comprueba que figure en la confirmación.',
     luggageTitle: '¿Caben el cochecito y las maletas en la Sienna?',
-    luggage: 'La Sienna admite hasta 6 pasajeros, incluidos los niños, y al menos 4 piezas de equipaje. El espacio real depende de la configuración de los asientos y del tamaño de las maletas. Un cochecito compacto plegado ocupa menos que uno doble. Con las seis plazas ocupadas, resulta más difícil acomodar bultos grandes.',
+    luggage: 'Hasta 6 pasajeros. Equipaje: 2–3 pasajeros, 6–8 maletas; 4–6 pasajeros, 4–6 maletas. ¿Mucho equipaje? Envíanos una foto para confirmarlo. El espacio real depende de la configuración de los asientos y del tamaño de las maletas. Un cochecito compacto plegado ocupa menos que uno doble. Con las seis plazas ocupadas, resulta más difícil acomodar bultos grandes.',
     examples: [
       ['Dos adultos y un niño', 'Si llevas dos maletas facturadas y un cochecito compacto, envía las medidas plegadas del cochecito e indica si necesitas una silla. Incluye también el equipaje de mano.'],
       ['Seis pasajeros con un cochecito grande', 'Envía las medidas de cada maleta y las del cochecito plegado, incluidas las ruedas. Revisaremos los asientos y el espacio para el equipaje juntos. Si la Sienna queda justa, podemos ayudarte a buscar un vehículo más grande antes de reservar.'],
@@ -121,7 +121,7 @@ export const familyGuideCopy = {
     price: 'チャイルドシート1台30米ドル',
     fee: '車両料金とは別にかかります。空港からのお迎えと帰りのお送りの両方で必要な場合は、それぞれの見積もりに入れてもらってください。予約確認書にも記載があるかご確認ください。',
     luggageTitle: 'Siennaにベビーカーと荷物は載りますか？',
-    luggage: 'Siennaの乗車定員はお子様を含めて最大6名で、荷物は少なくとも4個積めます。実際に載る量は座席の使い方と荷物の大きさによります。折りたたみ式の小型ベビーカーと二人乗りでは必要なスペースが違い、6席すべてを使う場合は大きな荷物の置き方が限られます。',
+    luggage: '定員は最大6名です。荷物は2–3名で6–8個、4–6名で4–6個が目安です。荷物が多い場合は写真を送ってご確認ください。実際に載る量は座席の使い方と荷物の大きさによります。折りたたみ式の小型ベビーカーと二人乗りでは必要なスペースが違い、6席すべてを使う場合は大きな荷物の置き方が限られます。',
     examples: [
       ['大人2名とお子様1名', '預け入れ荷物2個と小型ベビーカーの場合も、折りたたんだベビーカーの寸法とシートの要否をお知らせください。機内持ち込み荷物も含めてご連絡ください。'],
       ['6名で大きなベビーカーを持参する場合', 'スーツケースごとの寸法と、車輪を含むベビーカーの折りたたみ寸法をお送りください。座席と荷室をあわせて確認します。Siennaで手狭な場合は、ご予約前に大きめの車両をご相談いただけます。'],
@@ -156,7 +156,7 @@ export const familyGuideCopy = {
     price: '카시트 개당 미화 30달러',
     fee: '카시트 요금은 차량 요금과 별도입니다. 공항에서 출발할 때와 돌아갈 때 모두 필요하다면 두 구간의 견적에 각각 넣어 달라고 하세요. 예약 확인서에 카시트가 적혀 있는지도 확인하세요.',
     luggageTitle: 'Sienna에 유모차와 가방을 실을 수 있나요?',
-    luggage: 'Sienna는 아이를 포함해 승객 최대 6명과 수하물 최소 4개를 태우거나 실을 수 있습니다. 실제 적재 공간은 좌석 배치와 가방 크기에 따라 달라집니다. 접이식 소형 유모차와 쌍둥이 유모차가 차지하는 공간은 다릅니다. 6자리를 모두 쓰면 큰 짐을 넣을 자리가 줄어듭니다.',
+    luggage: '최대 6명 탑승. 수하물은 2–3명일 때 6–8개, 4–6명일 때 4–6개입니다. 짐이 많다면 사진을 보내 확인해 주세요. 실제 적재 공간은 좌석 배치와 가방 크기에 따라 달라집니다. 접이식 소형 유모차와 쌍둥이 유모차가 차지하는 공간은 다릅니다. 6자리를 모두 쓰면 큰 짐을 넣을 자리가 줄어듭니다.',
     examples: [
       ['어른 두 명과 아이 한 명', '위탁 가방 두 개와 소형 유모차를 가져오신다면 접은 유모차 크기와 카시트 필요 여부를 알려 주세요. 기내 반입 가방도 포함해 주세요.'],
       ['승객 여섯 명과 큰 유모차', '가방마다 크기를 적고, 바퀴를 포함한 접은 유모차 크기도 알려 주세요. 좌석과 짐 공간을 함께 확인하고, Sienna가 좁다면 예약 전에 더 큰 차량을 알아볼 수 있습니다.'],

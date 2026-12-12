@@ -22,7 +22,7 @@ export const faqGroups = [
     ['How much does a ride cost?', 'Los Angeles rides start at $99, Orange County at $119, and San Bernardino and Riverside at $129. Contact us with your trip details for a final quote.'],
     ['How do I book?', 'Select Book Now to open our Moovs booking form, or book directly on your route page. Enter your trip details and review the quote before completing your reservation. Contact JasperLAX on WhatsApp if you need help.'],
     ['Can I book a different vehicle?', 'For Cadillac Escalade and group transportation options, visit JasperLAXelite.com. JasperLAX focuses on Toyota Sienna airport transfers.'],
-    ['How many passengers and bags can the Sienna carry?', 'The Sienna accommodates up to 6 passengers and at least 4 pieces of luggage. Its spacious, flexible interior suits most travel needs.'],
+    ['How many passengers and bags can the Sienna carry?', 'Up to 6 passengers. Luggage: 2–3 passengers fit 6–8 bags; 4–6 passengers fit 4–6 bags. Traveling heavy? Text us a photo of your bags. Its spacious, flexible interior suits most travel needs.'],
     ['What details should I provide for my airport transfer?', 'Share your travel date, pickup and drop-off addresses, passenger count and luggage details. For airport pickups, include your flight number and any requested buffer time.'],
     ['How do I know my reservation is confirmed?', 'A quote request alone does not confirm a reservation. Make sure you have received a booking confirmation and reviewed your pickup details before traveling. Contact JasperLAX if you need help confirming your trip.']
   ]}

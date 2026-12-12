@@ -4,6 +4,10 @@ export const ADS_ID='AW-17289660089';
 export const ADS_CONVERSIONS=Object.freeze({whatsapp_click:ADS_ID+'/9n4oCLXt4ckdELmNrbRA',phone_click:ADS_ID+'/hxwyCLjt4ckdELmNrbRA',booking_click:ADS_ID+'/VisJCK_t6MkdELmNrbRA'});
 const allowedEvents=new Set(['whatsapp_click','line_click','phone_click','sms_click','email_click','booking_start','booking_click','airport_booking_guide']);
 export function safePageUrl(value,origin){try{const u=new URL(value,origin);return u.origin+u.pathname}catch{return ''}}
+export function eventContext(path,placement){
+ const page_path=(path||'/').split(/[?#]/)[0];
+ return {page_path,site_language:/^\/(zh|es|ja|ko)(?:\/|$)/.exec(page_path)?.[1]||'en',cta_location:['hero','route_card','guide_inline','closing','nav'].includes(placement)?placement:'guide_inline'};
+}
 export function createAnalytics(win,doc){
  const productionHost=["www.jasperlax.com","jasperlax.com"].includes(win.location.hostname);
  let enabled=false,adsEnabled=false,started=false,adsConfigured=false;
@@ -27,7 +31,7 @@ export function createAnalytics(win,doc){
   if(started&&!adsEnabled){for(const c of doc.cookie.split(';')){const name=c.split('=')[0].trim();if(name.startsWith('_gcl_'))for(const domain of ['',win.location.hostname,'.jasperlax.com'])doc.cookie=name+'=; Max-Age=0; path=/'+(domain?'; domain='+domain:'');}}
  win.dispatchEvent(new win.CustomEvent('jasperlax:consent-changed',{detail:value}));
  }
- win.addEventListener('jasperlax:interaction',e=>{if(!productionHost||!enabled||!allowedEvents.has(e.detail?.event))return;command('event',e.detail.event,{...page(),page_path:win.location.pathname,transport_type:'beacon',...(['whatsapp_click','sms_click','phone_click','booking_click'].includes(e.detail.event)?{interaction_kind:'entry_click'}:{}),...(['home_hero','book_quote','city_quote'].includes(e.detail.entry_location)?{entry_location:e.detail.entry_location}:{})});const sendTo=ADS_CONVERSIONS[e.detail.event];if(adsEnabled&&sendTo)command('event','conversion',{send_to:sendTo,...page(),transport_type:'beacon'});});
+ win.addEventListener('jasperlax:interaction',e=>{if(!productionHost||!enabled||!allowedEvents.has(e.detail?.event))return;command('event',e.detail.event,{...page(),...eventContext(win.location.pathname,e.detail.cta_location),transport_type:'beacon',...(['whatsapp_click','sms_click','phone_click','booking_click'].includes(e.detail.event)?{interaction_kind:'entry_click'}:{}),...(['home_hero','book_quote','city_quote'].includes(e.detail.entry_location)?{entry_location:e.detail.entry_location}:{})});const sendTo=ADS_CONVERSIONS[e.detail.event];if(adsEnabled&&sendTo)command('event','conversion',{send_to:sendTo,...page(),...eventContext(win.location.pathname,e.detail.cta_location),transport_type:'beacon'});});
  const saved=readConsent();if(['granted','all'].includes(saved)&&productionHost){enabled=true;adsEnabled=saved==='all';start()}
  return {readConsent,setConsent};
 }

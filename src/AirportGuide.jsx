@@ -1,3 +1,5 @@
+import {AirportQuickAnswers,AirportDetails,SeoFaq} from './SeoRound1.jsx';
+import {airportSeo} from './seo-round1-copy.js';
 import {useContext} from 'react';
 import {LanguageContext,localePath,translateTree} from './i18n.jsx';
 import {ArrowRight,WhatsappLogo,ChatText} from '@phosphor-icons/react';
@@ -5,14 +7,12 @@ import {disneylandGuidePath} from './DisneylandGuide.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
 import {ranchoGuidePath} from './inland-guide-copy.js';
 import {ranchoCucamongaPath} from './rancho-cucamonga-copy.js';
-import {GuestPickup} from './AirportTransferScenarios.jsx';
 
 import {airportGuideCopy} from './airport-guide-copy.js';
 import {cruiseTransfer, guestPickup} from './airport-transfer-scenarios.js';
 
 export function airportGuideMetadata(lang) {
-  const {title, searchTitle = title, description} = airportGuideCopy[lang];
-  return {title: `${searchTitle} | JasperLAX.com`, description};
+  return {title:airportSeo[lang].title,description:airportSeo[lang].description};
 }
 
 function MeetingDiagram({curb=false}) {
@@ -61,26 +61,8 @@ export default function AirportGuide({onBook,Book,faq}) {
   return translateTree(<main className="inner-page airport-guide">
     <div className="breadcrumb"><a href="/">Home</a><span> / </span><span>LAX pickup &amp; drop-off guide</span></div>
     <h1>{copy.title}</h1>
-    <p className="lead">{copy.lead}</p>
-    {lang !== 'en' && <nav className="guide-jumps" aria-label="Guide sections"><a href="#guide-arrivals">LAX arrivals<ArrowRight size={17}/></a><a href="#guest-pickup">{guestPickup[lang].action}<ArrowRight size={17} aria-hidden="true"/></a><a href="#guide-waiting">Waiting & buffer time<ArrowRight size={17}/></a><a href="#guide-departures">LAX departures<ArrowRight size={17}/></a></nav>}
-    <section className="guide-section" aria-labelledby="lax-terminal-pickup">
-      <h2 id="lax-terminal-pickup">{copy.where}</h2>
-      <div className="city-planning-grid">
-        <article id={lang === 'en' ? 'friends-family-pickup' : undefined}><h3>{copy.friends}</h3>
-          {lang === 'en' ? <ol className="travel-checklist">{copy.friendsSteps.map(step => <li key={step}>{step}</li>)}</ol> : <p>{copy.friendsText}</p>}
-          <a className="text-link" href={lang === 'en' ? 'https://www.flylax.com/lax-traffic-and-ground-transportation' : 'https://www.flylax.com/parking-at-lax'}>{copy.parking}<ArrowRight size={17}/></a>
-        </article>
-        <article id={lang === 'en' ? 'private-car-pickup' : undefined}><h3>{copy.curb}</h3><p>{copy.authorized}</p>
-          {lang === 'en' ? <>
-            <ol className="travel-checklist"><li>{copy.bags}</li><li><strong>{copy.whiteColumn}</strong></li><li>{copy.wait}</li></ol>
-            <p>Booked Meet &amp; Greet? Follow your confirmation to meet your driver with a name sign inside the arrivals hall.</p>
-          </> : <p>{copy.bags}{' '}<strong>{copy.whiteColumn}</strong>{' '}{copy.wait}</p>}
-        </article>
-      </div>
-      <a className="text-link" href="https://www.flylax.com/lax-traffic-and-ground-transportation">{copy.updates}<ArrowRight size={17}/></a>
-    </section>
-    {lang === 'en' && <nav className="guide-jumps" aria-label="Guide sections"><a href="#guide-arrivals">LAX arrivals<ArrowRight size={17}/></a><a href="#guest-pickup">{guestPickup[lang].action}<ArrowRight size={17} aria-hidden="true"/></a><a href="#guide-waiting">Waiting & buffer time<ArrowRight size={17}/></a><a href="#guide-departures">LAX departures<ArrowRight size={17}/></a></nav>}
-    <GuestPickup/>
+    <AirportQuickAnswers lang={lang}/><nav className="guide-jumps" aria-label="Guide sections"><a href="#guide-arrivals">LAX arrivals</a><a href="#guest-pickup">{guestPickup[lang].action}</a><a href="#guide-waiting">Waiting &amp; buffer time</a><a href="#guide-departures">LAX departures</a></nav><AirportDetails lang={lang} Book={Book} onBook={onBook}/>
+
     <section className="guide-section" id="guide-arrivals"><span className="eyebrow">01 / ARRIVALS</span><h2>{copy.meeting}</h2><p className="guide-intro">Your chauffeur contacts you by text and WhatsApp before your flight lands. Follow the meeting option arranged for your reservation.</p>
       <div className="meeting-options"><article><MeetingDiagram/><div className="meeting-copy"><h3>Meet & Greet</h3><p>Your chauffeur welcomes you with a name sign in the arrivals hall.</p><span className="guide-label">Inside the terminal</span></div></article><article><MeetingDiagram curb/><div className="meeting-copy"><h3>Curbside Pickup</h3><p>{lang === 'en' ? 'Bags in hand? Text your terminal and white column number. Stay by the column so your driver can pull up and find you.' : 'Collect your bags, then send the number on your white pickup column to your chauffeur.'}</p><span className="guide-label">B8 · 4A · 7F — example column numbers</span></div></article></div>
       <p className="fine-print">Illustrations show the meeting process, not an airport map. Confirm your terminal, level and designated white pickup column with your chauffeur and follow current airport signs.</p>
@@ -90,7 +72,7 @@ export default function AirportGuide({onBook,Book,faq}) {
       <div className="buffer-example"><h3>Need extra time? Add buffer time.</h3><p>Domestic arrival example</p><div className="buffer-equation"><div><strong>30 min</strong><span>Buffer time</span></div><b>+</b><div><strong>30 min</strong><span>Free waiting</span></div><b>=</b><div className="buffer-total"><strong>60 min</strong><span>Total after landing</span></div></div></div><p className="buffer-note">Please note: Buffer time delays your chauffeur’s airport arrival. Your chauffeur will not be on standby at the airport before the buffer period ends. For example, with a 30-minute buffer, your chauffeur arrives 30 minutes after actual landing, and your complimentary waiting period then begins.</p><p className="guide-fee">After your complimentary waiting period and any agreed buffer time, additional waiting costs $15 per 15 minutes.</p>
     </section>
     <section className="guide-section" id="guide-departures"><span className="eyebrow">03 / DEPARTURES</span><h2>{copy.dropOff}</h2><p className="guide-intro">{copy.dropOffText}</p><ol className="departure-flow"><li><span>01</span><h3>Ready 15 minutes early</h3><p>Your chauffeur arrives 15 minutes before your reservation time and waits on standby.</p></li><li><span>02</span><h3>15 minutes to get ready</h3><p>Free waiting starts at your scheduled pickup time. Extra waiting is $15 per 15 minutes.</p></li><li><span>03</span><h3>Your airline’s terminal</h3><p>Your chauffeur drops you at your airline’s designated terminal. Extra stops are priced by added distance and time.</p></li></ol></section>
-    <section className="guide-section"><h2>Your pickup questions.</h2>{faq}<FamilyGuideLink/></section>
+    <section className="guide-section"><h2>Your pickup questions.</h2><SeoFaq items={airportSeo[lang].faqs}/>{faq}<FamilyGuideLink/></section>
     <section className="guide-section">
       <h2>{lang === 'en' ? 'Heading to Disneyland or Anaheim?' : copy.anaheim}</h2>
       {lang === 'en' && <>

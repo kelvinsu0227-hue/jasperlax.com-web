@@ -67,3 +67,13 @@ test('repeat clicks each emit one conversion with no client deduplication or mon
  assert.ok(conversions.every(c=>c[2].send_to==='AW-17289660089/VisJCK_t6MkdELmNrbRA'&&!('value'in c[2])&&!('currency'in c[2])));
  assert.equal(x.scripts.length,1);
 });
+
+test('all supported interactions carry safe language, path and placement with consent',()=>{
+ for(const lang of ['en','zh','es','ja','ko'])for(const page of ['/','/routes/rancho-cucamonga-lax/','/lax-pickup-guide/','/tour-charter/']){
+  const x=environment(),a=createAnalytics(x.win,x.doc);x.win.location.pathname=(lang==='en'?'':'/'+lang)+page+'?message=secret#phone';a.setConsent('all');
+  for(const event of ['whatsapp_click','phone_click','sms_click','line_click','booking_click','booking_start','email_click','airport_booking_guide'])x.fire({event,cta_location:'hero',message:'secret'});
+  const events=x.win.dataLayer.map(c=>Array.from(c)).filter(c=>c[0]==='event'&&c[1]!=='page_view');
+  for(const [,name,params] of events){assert.equal(params.site_language,lang);assert.equal(params.cta_location,'hero');assert.equal(params.page_path,(lang==='en'?'':'/'+lang)+page);assert.ok(!JSON.stringify(params).includes('secret'));}
+  x.fire({event:'phone_click',cta_location:'private@example.com'});assert.equal(Array.from(x.win.dataLayer.at(-1))[2].cta_location,'guide_inline');
+ }
+});

@@ -137,7 +137,7 @@ test('each Rancho Cucamonga route offers distinct quotes in both directions',()=
   assert.equal(drafts.length,2,`${path}: exactly two quote actions`);
   assert.ok(drafts[0].includes(`LAX → ${city}`),`${path}: arrival draft direction`);
   assert.ok(drafts[1].includes(`${city} → LAX`),`${path}: departure draft direction`);
-  assert.deepEqual([...new Set(main.match(/\$\d+/g))],['$129','$30'],`${path}: confirmed starting fare and child-seat fee`);
+  assert.deepEqual([...new Set(main.match(/\$\d+/g))],['$129','$30','$99'],`${path}: confirmed starting fare and child-seat fee`);
   assert.ok(metadata(path).description.includes('$129'),`${path}: starting fare in route metadata`);
  }
 });
