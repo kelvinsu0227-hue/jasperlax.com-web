@@ -1,5 +1,6 @@
+import {bookLabel,pageFare} from './conversion-copy.js';
 import React, {useContext, useEffect, useRef, useState} from 'react';
-import {LanguageContext} from './i18n.jsx';
+import {LanguageContext,PagePathContext} from './i18n.jsx';
 
 const copy={
  en:['Open booking form','Back to website','Book your ride'],
@@ -11,7 +12,7 @@ const copy={
 
 // Keep the iframe in the same DOM position when opening/closing so trip input survives.
 export default function MobileBooking({children,id}) {
- const lang=useContext(LanguageContext);
+ const lang=useContext(LanguageContext);const path=useContext(PagePathContext);
  const [open,setOpen]=useState(false);
  const panel=useRef(null), launch=useRef(null), close=useRef(null);
  const labels=copy[lang]||copy.en;
@@ -56,7 +57,7 @@ export default function MobileBooking({children,id}) {
   };
  },[open]);
  return <div id={id} className="mobile-booking">
-  <button ref={launch} type="button" className="mobile-booking-launch" data-new-booking="true" onClick={()=>setOpen(true)}>{labels[0]}</button>
+  <button ref={launch} type="button" className="mobile-booking-launch" data-new-booking="true" data-cta="book" onClick={()=>setOpen(true)}>{bookLabel(lang,pageFare(path))}</button>
   <div ref={panel} className={`mobile-booking-panel${open?' is-open':''}`} role={open?'dialog':undefined} aria-modal={open?true:undefined} aria-label={open?labels[2]:undefined}>
    <div className="mobile-booking-bar"><button ref={close} type="button" className="mobile-booking-close" onClick={()=>setOpen(false)}>← {labels[1]}</button></div>
    {children}

@@ -1,3 +1,5 @@
+import {RouteHero} from './ConversionUI.jsx';
+import {cv,bookLabel} from './conversion-copy.js';
 import React,{useContext} from 'react';
 import {CalendarBlank, WhatsappLogo} from '@phosphor-icons/react';
 import {LanguageContext,translate} from './i18n.jsx';
@@ -25,19 +27,15 @@ export function DisneylandTransferHero(){
   const lang = useContext(LanguageContext);
   const c = disneyTransfer[lang];
   const [laxSeatOffer,,seatRequest] = disneylandRouteSeatOffer[lang];
-  return <section className="disney-transfer-hero">
-    <h1>{c.title}</h1>
-    <p className="lead">{c.intro}</p>
-    <p className="disney-transfer-price">{c.price}</p>
-    <p className="muted">{c.terms}</p>
+  return <RouteHero bookingHref={bookingPortalUrl} bookingProps={{"data-booking-portal":"true"}}>
     <p className="fee-summary"><strong>{laxSeatOffer}</strong> {seatRequest}</p>
     <p className="disney-quote-label" id="disney-quote-label">{translate('Request a quote',lang)}</p>
     <div className="disney-direction-actions" role="group" aria-labelledby="disney-quote-label">
-      {disneyQuoteLabels[lang].map((label,i)=><a key={label} className="primary" href={disneyQuoteUrl(lang,i)} target="_blank" rel="noopener noreferrer">
+      {disneyQuoteLabels[lang].map((label,i)=><a key={label} className="quote-secondary" data-cta="whatsapp" href={disneyQuoteUrl(lang,i)} target="_blank" rel="noopener noreferrer">
         <WhatsappLogo size={22} aria-hidden="true"/><span>{label}</span>
       </a>)}
     </div>
-    <a className="quote-secondary action-button" href={bookingPortalUrl} data-booking-portal="true"><CalendarBlank size={20} aria-hidden="true"/>{c.book}</a>
-  </section>;
+
+  </RouteHero>;
 }
 export function DisneylandTransferPlanning(){const lang=useContext(LanguageContext),c=disneyTransfer[lang];return <section className="inner-section city-planning"><h2>{c.plan}</h2><div className="city-planning-grid">{[c.arrival,c.departure].map((text,i)=><article key={text}><h3>{c.directions[i]}</h3><p>{text}</p></article>)}</div><article className="fee-summary"><h3>{c.family}</h3><p>{c.familyText}</p>{lang==='en' && <FamilyGuideLink/>}</article></section>;}

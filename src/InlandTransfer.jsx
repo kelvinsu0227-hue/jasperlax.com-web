@@ -1,3 +1,4 @@
+import {RouteHero} from './ConversionUI.jsx';
 import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
@@ -23,13 +24,10 @@ export function CityAirportTransfer({copy, areaPath, areaName, startingFare, dep
       <a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath('/routes/',lang)}>{translate('Routes',lang)}</a>
       {areaPath && <> / <a href={localePath(areaPath,lang)}>{translate(areaName,lang)}</a></>} / {c.city}
     </div>
-    <section className="disney-transfer-hero">
-      <h1><HeadingPlaces text={c.title}/></h1>
-      <p className="lead">{c.intro}</p>
-      <p className="disney-transfer-price">{shared.rate(startingFare)}</p>
-      <p className="muted">{shared.terms}</p>
+    <RouteHero>
+      {c.intro.includes("ONT")&&<p className="fine-print">{c.intro}</p>}
       <DirectionalTransferQuotes lang={lang} directions={directions} request={shared.request} details={shared.details}/>
-    </section>
+    </RouteHero>
     <article className="inland-transfer-planning" aria-labelledby="inland-transfer-planning-title">
       <h2 id="inland-transfer-planning-title">{shared.planning}</h2>
       <div className="city-planning-grid">

@@ -1,3 +1,4 @@
+import {RouteHero} from './ConversionUI.jsx';
 import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
@@ -102,13 +103,9 @@ export default function SanDiegoTransfer() {
     <div className="breadcrumb">
       <a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath('/routes/',lang)}>{translate('Routes',lang)}</a> / {c.downtown}
     </div>
-    <section className="disney-transfer-hero">
-      <h1><HeadingPlaces text={c.title}/></h1>
-      <p className="lead">{c.intro}</p>
-      <p className="disney-transfer-price">{c.rate}</p>
-      <p className="muted">{c.terms}</p>
+    <RouteHero>
       <DirectionalTransferQuotes lang={lang} directions={directions} labels={buttonLabels} request={c.request} details={c.details}/>
-    </section>
+    </RouteHero>
     <div className="city-planning city-planning-grid">
       {[c.arrival,c.departure].map((text,index) => <section key={directions[index]}><h2>{directions[index]}</h2><p>{text}</p></section>)}
     </div>

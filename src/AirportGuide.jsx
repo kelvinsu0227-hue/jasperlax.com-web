@@ -104,7 +104,7 @@ export default function AirportGuide({onBook,Book,faq}) {
       <p>For a door-to-door ride, see our <a href={ranchoCucamongaPath}>LAX to Rancho Cucamonga transfer</a>. Compare the train, FlyAway and private car in our <a href={ranchoGuidePath}>Rancho Cucamonga airport guide</a>.</p>
     </section>}
     <CruiseGuideLink/>
-    <section className="guide-help"><div><h2>Need a hand?</h2><p>Text / WhatsApp: +1 (626) 704-2786</p></div><div><a className="quote-secondary action-button" href="sms:+16267042786"><ChatText size={20} aria-hidden="true"/>Text our team</a><a className="primary" href="https://wa.me/16267042786" target="_blank" rel="noopener noreferrer"><WhatsappLogo size={22}/>Chat on WhatsApp</a><Book onBook={onBook}/></div></section>
+    <section className="guide-help"><div><h2>Need a hand?</h2><p>Text / WhatsApp: +1 (626) 704-2786</p></div><div><a className="quote-secondary action-button" href="sms:+16267042786"><ChatText size={20} aria-hidden="true"/>Text our team</a><a data-cta="whatsapp" className="primary" href="https://wa.me/16267042786" target="_blank" rel="noopener noreferrer"><WhatsappLogo size={22}/>Chat on WhatsApp</a><Book onBook={onBook}/></div></section>
   </main>,lang);
 }
 

@@ -1,3 +1,4 @@
+import {RouteHero} from './ConversionUI.jsx';
 import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
 import {ArrowRight, WhatsappLogo} from '@phosphor-icons/react';
@@ -53,14 +54,13 @@ export default function DisneylandTrip({path}) {
   return <main className="inner-page airport-guide travel-article">
     <div className="breadcrumb"><a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath(anaheimRoute,lang)}>Disneyland</a></div>
     <article aria-labelledby="disneyland-trip-title">
-      <h1 id="disneyland-trip-title"><HeadingPlaces text={title}/></h1>
-      <p className="lead">{intro}</p>
+      <>{product?<RouteHero id="disneyland-trip-title" path={path}/>:<><h1 id="disneyland-trip-title"><HeadingPlaces text={title}/></h1><p className="lead">{intro}</p></>}</>
       {product && <p className="fee-summary"><strong>{snaSeatOffer}</strong> {seatRequest}</p>}
       {product && <>
         <p className="disney-quote-label" id="sna-quote-label">{translate('Request a quote',lang)}</p>
         <nav className="disney-direction-actions sna-quote-actions" aria-labelledby="sna-quote-label">
-          <a className="primary" href={quote(arrival)}><WhatsappLogo size={22} aria-hidden="true"/>{inbound}</a>
-          <a className="primary" href={quote(departure)}><WhatsappLogo size={22} aria-hidden="true"/>{outbound}</a>
+          <a className="quote-secondary" data-cta="whatsapp" href={quote(arrival)}><WhatsappLogo size={22} aria-hidden="true"/>{inbound}</a>
+          <a className="quote-secondary" data-cta="whatsapp" href={quote(departure)}><WhatsappLogo size={22} aria-hidden="true"/>{outbound}</a>
         </nav>
       </>}
       {sections.map(([heading,body],index) => <section className="guide-section" aria-labelledby={`disneyland-trip-${index}`} key={heading}>
@@ -82,7 +82,7 @@ export default function DisneylandTrip({path}) {
             <a className="primary" href={anaheimRoute}>LAX ↔ Disneyland from $119<ArrowRight size={18} aria-hidden="true"/></a>
           </div>
         </> : lang==='en' && key==='return' ? <>
-          <a className="primary" href={disneyQuoteUrl(lang,1)} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={22} aria-hidden="true"/>Get a quote from Disneyland to LAX</a>
+          <a data-cta="whatsapp" className="primary" href={disneyQuoteUrl(lang,1)} target="_blank" rel="noopener noreferrer"><WhatsappLogo size={22} aria-hidden="true"/>Get a quote from Disneyland to LAX</a>
           <div><a className="text-link" href={anaheimRoute}>Disneyland to LAX route details<ArrowRight size={18} aria-hidden="true"/></a></div>
         </> : <a className={product?"text-link":"primary"} href={localePath(anaheimRoute,lang)}>{key==='return'?disneyTransfer[lang].directions[1]:disneyTransfer[lang].nav+' ↔ LAX'}<ArrowRight size={18}/></a>}
         {!product && <p><a className="text-link" href={localePath(laxGuide,lang)}>LAX → Disneyland<ArrowRight size={17}/></a></p>}

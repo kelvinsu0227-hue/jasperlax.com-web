@@ -1,3 +1,4 @@
+import {faqConversion,fareAnswer,cv} from './conversion-copy.js';
 import {feeCopy} from './fee-copy.js';
 export const faqGroups = [
   {title:'LAX arrivals', id:'arrivals', items:[
@@ -16,17 +17,20 @@ export const faqGroups = [
   ]},
   {title:'Booking & your vehicle', id:'booking-vehicle', items:[
     ['Which areas do you serve?', 'JasperLAX offers Toyota Sienna transfers to and from LAX in Los Angeles, Orange County, San Bernardino, Riverside and Ventura counties. For other destinations, contact our team to confirm availability.'],
-    ['What vehicle will I ride in?', 'JasperLAX offers Toyota Sienna airport transfers. For a Cadillac Escalade or group transportation, explore the options at Jasperlimo.com.'],
+    ['What vehicle will I ride in?', 'JasperLAX offers Toyota Sienna airport transfers. For a Cadillac Escalade or group transportation, explore the options at JasperLAXelite.com.'],
     ['Do you offer rides both to and from LAX?', 'Yes. JasperLAX serves trips to LAX and pickups from LAX within our service areas.'],
     ['How much does a ride cost?', 'Los Angeles rides start at $99, Orange County at $119, and San Bernardino and Riverside at $129. Contact us with your trip details for a final quote.'],
-    ['How do I book?', 'Select Book your ride to open our Moovs booking form, or book directly on your route page. Enter your trip details and review the quote before completing your reservation. Contact JasperLAX on WhatsApp if you need help.'],
-    ['Can I book a different vehicle?', 'For Cadillac Escalade and group transportation options, visit Jasperlimo.com. JasperLAX focuses on Toyota Sienna airport transfers.'],
+    ['How do I book?', 'Select Book Now to open our Moovs booking form, or book directly on your route page. Enter your trip details and review the quote before completing your reservation. Contact JasperLAX on WhatsApp if you need help.'],
+    ['Can I book a different vehicle?', 'For Cadillac Escalade and group transportation options, visit JasperLAXelite.com. JasperLAX focuses on Toyota Sienna airport transfers.'],
     ['How many passengers and bags can the Sienna carry?', 'The Sienna accommodates up to 6 passengers and at least 4 pieces of luggage. Its spacious, flexible interior suits most travel needs.'],
     ['What details should I provide for my airport transfer?', 'Share your travel date, pickup and drop-off addresses, passenger count and luggage details. For airport pickups, include your flight number and any requested buffer time.'],
     ['How do I know my reservation is confirmed?', 'A quote request alone does not confirm a reservation. Make sure you have received a booking confirmation and reviewed your pickup details before traveling. Contact JasperLAX if you need help confirming your trip.']
   ]}
 ];
 faqGroups[2].items.push([feeCopy.en.qFees,feeCopy.en.label+" "+feeCopy.en.fees],[feeCopy.en.qCancel,feeCopy.en.cancel]);
+faqGroups[2].items.find(([q])=>q==='How much does a ride cost?')[1]=fareAnswer[0];
+faqGroups[2].items.find(([q])=>q==='How many passengers and bags can the Sienna carry?')[1]=cv('luggage');
+faqGroups[2].items.unshift(...faqConversion.map(([q,a])=>[q[0],a[0]]));
 export const questions=faqGroups.flatMap(group=>group.items);
 export const guideQuestions=faqGroups.slice(0,2).flatMap(group=>group.items);
 

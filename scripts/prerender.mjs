@@ -20,6 +20,7 @@ for(const url of paths){
  organization.name='Jasper Limousine Service';
  organization.url='https://jasperlimo.com/';
  organization.brand=[{'@type':'Brand','@id':siteOrigin+'/#brand',name:'JasperLAX',url:siteOrigin+'/',description:brandCopy[locale.lang].economy},{'@type':'Brand','@id':'https://jasperlimo.com/#brand',name:'Jasper Limousine Service',url:'https://jasperlimo.com/',description:brandCopy[locale.lang].luxury}];
+ schema['@graph'].push({'@type':'LocalBusiness','@id':siteOrigin+'/#local-business',name:'JasperLAX — Jasper Limousine Service',url:siteOrigin+'/',telephone:'+1-626-704-2786',address:organization.address,areaServed:['Los Angeles County','Orange County','San Bernardino County','Riverside County','Ventura County'],priceRange:'$99–$339',parentOrganization:{'@id':organization['@id']},identifier:'CPUC TCP 47731'});
  organization.contactPoint={'@type':'ContactPoint',telephone:'+1-626-704-2786',contactType:'Reservations and customer support',url:siteOrigin+localePath('/contact/',locale.lang)};
  const service=schema['@graph'].find(item=>item['@type']==='Service');
  service.brand={'@id':siteOrigin+'/#brand'};
@@ -43,3 +44,6 @@ writeFileSync(path.join(root,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8
 writeFileSync(path.join(root,'robots.txt'),robotsFile());
 writeFileSync(path.resolve('dist/seo-build.json'),JSON.stringify({profile,indexablePages:paths.length},null,2));
 console.log(`Prerendered ${paths.length} pages. SEO build profile: ${profile}.`);
+
+const errorHtml=base.replace(/<title>[\s\S]*?<\/title>/,'<title>Page not found | JasperLAX</title>').replace(/<meta name="robots"[^>]+>/,'<meta name="robots" content="noindex,follow"/>').replace('<div id="root"></div>',`<div id="root">${render('/404/')}</div>`);
+writeFileSync(path.join(root,'404.html'),errorHtml);

@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {cv,routeHeading} from '../src/conversion-copy.js';
 import assert from 'node:assert/strict';
 import {render,metadata,paths} from '../dist/ssr/entry-server.js';
 import {transferQuoteMessage,transferQuoteUrl,quoteCopy,cityQuoteCopy} from '../src/transfer-quote.mjs';
@@ -16,10 +17,10 @@ test('airport quote drafts contain blank trip fields and optional flight number'
 test('both homepages put quote and direct booking links inside the hero',()=>{
  for(const [lang,prefix] of [['en',''],['zh','/zh']]){
   const html=render(prefix+'/');const hero=html.split('class="hero hero-quote"')[1].split('</section>')[0];
-  assert.ok(hero.includes(quoteCopy[lang].price));
+  assert.ok(hero.includes(cv('included',lang).replaceAll('&','&amp;')));
   assert.doesNotMatch(hero, /quote-rate-note/);
-  assert.equal(hero.match(/\$99/g)?.length, 1);
-  assert.ok(hero.includes(quoteCopy[lang].helper));
+  assert.equal(hero.match(/\$99/g)?.length, 2);
+  assert.ok(hero.includes(cv('helper',lang).replaceAll("'",'&#x27;')));
   assert.ok(hero.includes('href="https://customer.moovs.app/jasper-limousine-service/new/info" data-entry-location="home_hero"'));
   assert.match(hero,/href="sms:\+16267042786"/);assert.match(hero,/href="tel:\+16267042786"/);
   assert.ok(hero.includes(transferQuoteUrl(lang).replaceAll('&','&amp;')));
@@ -27,10 +28,10 @@ test('both homepages put quote and direct booking links inside the hero',()=>{
   assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/new/info"'));
  }
 });
-test('booking consultation precedes fees and links directly to the unchanged form',()=>{
+test('booking entry precedes instructions and consultation, preserving the form',()=>{
  for(const [lang,prefix] of [['en',''],['zh','/zh']]){
   const html=render(prefix+'/book/');
-  assert.ok(html.indexOf('before-booking-quote')<html.indexOf('fee-summary'));
+  assert.ok(html.indexOf('id="transfer-booking-form"')<html.indexOf('fee-summary') && html.indexOf('fee-summary')<html.indexOf('before-booking-quote'));
   assert.ok(html.includes(quoteCopy[lang].beforeTitle));
   assert.match(html,/href="#transfer-booking-form"/);
   assert.match(html,/id="transfer-booking-form" class="mobile-booking"/);
@@ -38,11 +39,11 @@ test('booking consultation precedes fees and links directly to the unchanged for
   assert.ok(html.includes(`${prefix}/policies/`));
  }
 });
-test('Irvine keeps the city quote heading and blank address fields',()=>{
+test('Irvine uses the v3 heading and keeps blank address fields',()=>{
  const city='Irvine';
  for(const [lang,prefix] of [['en',''],['zh','/zh']]){
   const html=render(`${prefix}/routes/irvine-lax/`),copy=cityQuoteCopy(city,lang);
-  assert.ok(html.includes(copy.title));assert.ok(html.includes(copy.description));assert.ok(html.includes(copy.button));
+  assert.ok(html.includes(routeHeading('/routes/irvine-lax/',lang)));assert.ok(html.includes(copy.description));assert.ok(html.includes(cv('whatsapp',lang)));
   const intro=html.split('city-quote-entry')[1].split('class="route-booking"')[0];
   assert.doesNotMatch(intro,/\$99|99美元/);
   const draft=transferQuoteMessage(lang,city);
@@ -105,7 +106,7 @@ test('Disneyland landing pages preserve price, directional drafts and prominent 
  for(const lang of ['en','zh','es','ja','ko']){
   const prefix=lang==='en'?'':'/'+lang;
   const html=render(prefix+'/routes/anaheim-lax/');
-  const hero=html.split('class="disney-transfer-hero"')[1].split('</section>')[0];
+  const hero=html.split('class="conversion-route-hero"')[1].split('</section>')[0];
   assert.match(hero,/<h1>[^<]*Disneyland/);
   assert.match(hero,/119/);assert.doesNotMatch(hero,/\$99/);
   const drafts=[...hero.matchAll(/href="(https:\/\/wa\.me\/[^" ]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')).searchParams.get('text'));
@@ -136,7 +137,7 @@ test('each Rancho Cucamonga route offers distinct quotes in both directions',()=
   assert.equal(drafts.length,2,`${path}: exactly two quote actions`);
   assert.ok(drafts[0].includes(`LAX → ${city}`),`${path}: arrival draft direction`);
   assert.ok(drafts[1].includes(`${city} → LAX`),`${path}: departure draft direction`);
-  assert.deepEqual(main.match(/\$\d+/g),['$129','$30'],`${path}: confirmed starting fare and child-seat fee`);
+  assert.deepEqual([...new Set(main.match(/\$\d+/g))],['$129','$30'],`${path}: confirmed starting fare and child-seat fee`);
   assert.ok(metadata(path).description.includes('$129'),`${path}: starting fare in route metadata`);
  }
 });
@@ -159,9 +160,9 @@ test('Inland Empire routes expose their own localized trip planning and the conf
    const path=`${prefix}/routes/${slug}/`;
    assert.ok(paths.includes(path),`${path}: in the prerender inventory`);
    const main=render(path).split('</main>')[0];
-   const hero=main.split('class="disney-transfer-hero"')[1]?.split('</section>')[0] ?? '';
+   const hero=main.split('class="conversion-route-hero"')[1]?.split('</section>')[0] ?? '';
    const planning=main.split('class="inland-transfer-planning"')[1]?.split('</article>')[0] ?? '';
-   assert.match(hero,/class="disney-transfer-price">[^<]*\$129/,path);
+   assert.ok(hero.replaceAll('<!-- -->','').includes('<strong>$129</strong>'),path);
    assert.ok(metadata(path).description.includes('$129'),path);
    assert.equal((hero.match(/https:\/\/wa\.me\/16267042786\?text=/g) ?? []).length,2,path);
    assert.equal((planning.match(/<h3>/g) ?? []).length,3,path);

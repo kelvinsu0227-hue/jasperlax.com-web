@@ -13,7 +13,7 @@ export function GuestPickup() {
     <h2>{copy.title}</h2>
     <p>{copy.body}</p>
     <p>{copy.tracking}</p>
-    <a className="primary" href={`https://wa.me/${contactNumber}?text=${encodeURIComponent(copy.message)}`}
+    <a data-cta="whatsapp" className="primary" href={`https://wa.me/${contactNumber}?text=${encodeURIComponent(copy.message)}`}
       target="_blank" rel="noopener noreferrer">
       <WhatsappLogo size={19} aria-hidden="true"/>{copy.action}
     </a>

@@ -52,7 +52,7 @@ export default function CityPlanning({city}){
    <div className="information-links">
      {irvine ? <LaxCurbsideLink>{c[3]} →</LaxCurbsideLink> :
        <a className="text-link" href={localePath('/lax-pickup-guide/',lang)}>{c[3]} →</a>}
-     <a className="quote-secondary action-button" href={quoteLanguages.has(lang)?transferQuoteUrl(lang,city[1]):"https://wa.me/16267042786"} target="_blank" rel="noopener noreferrer">{c[4]} ↗</a>
+     <a data-cta="whatsapp" className="quote-secondary action-button" href={quoteLanguages.has(lang)?transferQuoteUrl(lang,city[1]):"https://wa.me/16267042786"} target="_blank" rel="noopener noreferrer">{c[4]} ↗</a>
    </div>
  </section>;
 }

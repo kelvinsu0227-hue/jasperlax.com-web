@@ -3,7 +3,7 @@ import {inlandCityPaths,inlandSharedCopy,inlandTransferCopy} from '../src/inland
 import assert from 'node:assert/strict';
 import {inlandGuides} from '../src/inland-guide-copy.js';
 import {laCityPaths,laTransferCopy,losAngelesRoutePath,pasadenaRoutePath} from '../src/la-city-routes.js';
-import {paths,parseLocale,localePath,languages} from '../dist/ssr/entry-server.js';
+import {paths,parseLocale,localePath,languages,questions,guideQuestions} from '../dist/ssr/entry-server.js';
 import {robotsMeta,robotsFile} from './seo-policy.mjs';
 const {profile}=JSON.parse(readFileSync('dist/seo-build.json','utf8'));
 assert.equal(profile,'production','All builds are production');
@@ -95,13 +95,13 @@ for (const route of paths) {
   if (inlandRoute) {
     const service=graph['@graph'].find(item=>item['@type']==='Service');
     const rate=inlandSharedCopy[lang].rate(129);
-    assert.ok(html.includes(`class="disney-transfer-price">${rate}</p>`),`${route}: localized one-way starting fare`);
-    assert.ok(service.description.startsWith(rate),`${route}: starting fare in the service description`);
+    assert.ok(html.replaceAll("<!-- -->", "").includes(`<strong>$${inlandRoute?129:99}</strong>`),`${route}: localized one-way starting fare`);
+    assert.ok(service.description.includes('$129'),`${route}: starting fare in the service description`);
     assert.deepEqual(service.areaServed,['Los Angeles International Airport',inlandRoute.city],`${route}: service endpoints`);
   }
   const faq=graph['@graph'].find(item=>item['@type']==='FAQPage');
   if(faq){
-    assert.equal(faq.mainEntity.length, /\/lax-pickup-guide\/$/.test(route)?10:21, `${route}: visible FAQ count`);
+    assert.equal(faq.mainEntity.length, /\/lax-pickup-guide\/$/.test(route)?guideQuestions.length:questions.length, `${route}: visible FAQ count`);
     for(const item of faq.mainEntity){
       const escape=text=>text.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;');
       assert.ok(html.includes(escape(item.name))&&html.includes(escape(item.acceptedAnswer.text)), `${route}: schema matches visible translated Q&A`);
@@ -115,7 +115,7 @@ for (const route of paths) {
     assert.ok(html.includes('class="faq-category"'), `${route}: compact city FAQ`);
     assert.ok(!html.includes('$undefined') && !html.includes('$null'), `${route}: no invented city price`);
   }
-  if (/\/policies\/$/.test(route) || (faq && faq.mainEntity.length===21)) {
+  if (/\/policies\/$/.test(route) || (faq && faq.mainEntity.length===questions.length)) {
     const feeMentions = html.match(/\$30\b|(?<!\d)30ドル/g) ?? [];
     assert.ok(feeMentions.length >= 2 && html.includes('50%'), `${route}: confirmed fees and cancellation policy`);
   }
@@ -125,21 +125,21 @@ for (const route of paths) {
   assert.ok(!html.includes('sketchfab.com'), '360 viewer removed');
   if (path === '/contact/') {
     const actions = html.split('class="contact-actions"')[1]?.split('</div>')[0] ?? '';
-    assert.match(actions,/class="primary" href="https:\/\/wa\.me\/16267042786"/,route + ': prominent WhatsApp contact');
+    assert.match(actions,/class="quote-secondary action-button" data-cta="whatsapp" href="https:\/\/wa\.me\/16267042786"/,route + ': prominent WhatsApp contact');
     assert.match(actions,/class="quote-secondary action-button" href="sms:\+16267042786"/,route + ': prominent SMS contact');
     assert.match(actions,/class="quote-secondary action-button" href="https:\/\/line\.me\//,route + ': prominent LINE contact');
   }
   if (path === '/routes/anaheim-lax/') {
     const actions = html.split('class="disney-direction-actions"')[1]?.split('</div>')[0] ?? '';
-    const quotes = [...actions.matchAll(/class="primary" href="(https:\/\/wa\.me\/16267042786\?text=[^"]+)"/g)];
+    const quotes = [...actions.matchAll(/class="quote-secondary" data-cta="whatsapp" href="(https:\/\/wa\.me\/16267042786\?text=[^"]+)"/g)];
     assert.equal(new Set(quotes.map(match=>match[1])).size,2,route + ': two prominent directional quotes');
-    assert.match(html,/class="quote-secondary action-button" href="https:\/\/customer\.moovs\.app\/jasper-limousine-service\/new\/info" data-booking-portal="true"/,route + ': separate booking button');
+    assert.match(html,/class="primary" href="https:\/\/customer\.moovs\.app\/jasper-limousine-service\/new\/info" data-cta="book" data-booking-portal="true"/,route + ': separate booking button');
   }
   if (path === '/routes/sna-disneyland/') {
     const directionNav = html.split('class="disney-direction-actions sna-quote-actions"')[1]?.split('</nav>')[0] ?? '';
     const quoteLinks = [...directionNav.matchAll(/https:\/\/wa\.me\/16267042786\?text=[^"]+/g)].map(match=>match[0]);
     assert.equal(new Set(quoteLinks).size,2,route + ': two distinct SNA quotes');
-    assert.equal((directionNav.match(/class="primary"/g) ?? []).length,2,route + ': both quotes use prominent buttons');
+    assert.equal((directionNav.match(/class="quote-secondary"/g) ?? []).length,2,route + ': both quotes use prominent buttons');
     for(const link of quoteLinks) assert.match(decodeURIComponent(link),/SNA/);
     assert.ok(html.includes('$99') || html.includes('99米ドル'),route + ': owner-approved SNA rate');
     assert.ok(!html.includes('class="moovs-booking-frame"'),route + ': SNA body uses directed quotes');
@@ -158,8 +158,8 @@ for (const route of paths) {
     assert.ok(drafts.every(draft => draft.endsWith(inlandSharedCopy[lang].details)), `${route}: quote fields remain blank`);
     const rate = inlandSharedCopy[lang].rate(99);
     const service = graph['@graph'].find(item => item['@type'] === 'Service');
-    assert.ok(html.includes(`class="disney-transfer-price">${rate}</p>`), `${route}: USD99 localized one-way starting fare`);
-    assert.ok(service?.description.startsWith(rate), `${route}: starting fare in the service description`);
+    assert.ok(html.replaceAll("<!-- -->", "").includes(`<strong>$${inlandRoute?129:99}</strong>`), `${route}: USD99 localized one-way starting fare`);
+    assert.ok(service?.description.includes('$99'), `${route}: starting fare in the service description`);
     assert.ok(service?.areaServed.includes(laTransferCopy[path].city), `${route}: service identifies its city`);
     if (path === pasadenaRoutePath) {
       assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/iframe"'), `${route}: previously available booking form preserved`);
@@ -187,7 +187,7 @@ for (const [lang] of languages) {
   assert.equal(new Set(drafts).size, 2, `${route}: distinct quote drafts`);
   assert.match(drafts[0], /LAX → .+/);
   assert.match(drafts[1], /.+ → LAX/);
-  assert.match(routeHtml, /class="disney-transfer-price">[^<]*339[^<]*</, `${route}: visible starting rate`);
+  assert.ok(routeHtml.replaceAll("<!-- -->", "").includes('<strong>$339</strong>'), `${route}: visible starting rate`);
   for (const source of ['/', '/routes/']) {
     const listing = readFileSync(`dist/client${localePath(source,lang)}index.html`, 'utf8');
     const entry = listing.split('class="route-row" href="'+route+'"')[1]?.split('</a>')[0] ?? '';
@@ -218,7 +218,7 @@ assert.ok(home.indexOf('sienna-exterior-3.jpg')<home.indexOf('sienna-business-v3
 assert.ok(home.includes('Which areas do you serve?') && home.includes('Riverside'), 'FAQ is prerendered');
 assert.ok(home.includes('Cadillac Escalade') && home.includes('https://jasperlimo.com'), 'Upgrade referral');
 assert.ok(home.includes('$99')&&home.includes('$119')&&home.includes('$129'),'Approved regional starting rates');
-for (const [lang,title] of [['zh','轻松往返'],['es','sin complicaciones'],['ja','スムーズに'],['ko','편안한 공항 이동']]) {
+for (const [lang,title] of [['zh','整车独享，不拼车'],['es','sin compartir'],['ja','相乗りなし'],['ko','합승 없음']]) {
  const html=readFileSync(`dist/client/${lang}/index.html`,'utf8');
  assert.ok(html.includes(title),`${lang}: translated server-rendered homepage`);
  assert.ok(html.includes(`href="/${lang}/routes/"`),`${lang}: links preserve language`);

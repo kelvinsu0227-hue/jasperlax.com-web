@@ -194,3 +194,7 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-10 owner requests a mobile Rewards bottom-toolbar destination and hamburger-menu entry. Retain the existing menu Rewards link to https://members.jasperlimo.com/rewards; add matching gift-icon toolbar link between My Booking and Book in all five locales, with four equal-width touch targets. Local preview pending publication instruction.
 
 2026-12-10 owner authorizes saving and publishing the mobile Rewards toolbar update as Web1.4.40 to original JasperLAX.com and syncing the original Sites project.
+
+2026-12-11 owner confirms conversion brief v3 for local preview only. Preserve the four-button mobile toolbar, booking destinations and event flows, and existing cancellation policy exactly. Earlier v1 changes to toolbar/booking routing are superseded. No publication or Sites sync authorized for this revision. Use docs/conversion-brief-v3.md.
+
+2026-12-11 owner approves the reviewed conversion v3 changes for publication to original JasperLAX.com and synchronization to the existing Sites project as Web1.4.41. Preserve existing audience, toolbar, booking flow and cancellation policy.

@@ -1,7 +1,7 @@
 {
-  "name": "JasperLAX.com Web 1.4.40",
-  "version": "1.4.40",
-  "release_date": "2026-12-10",
+  "name": "JasperLAX.com Web 1.4.41",
+  "version": "1.4.41",
+  "release_date": "2026-12-11",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
     "Confirmed vehicle pricing, optional services and cancellation/refund terms",
@@ -65,9 +65,10 @@
     "Link to the shared membership center from the desktop and mobile navigation in all five languages.",
     "Consent-gated Google Ads WhatsApp, phone and new-booking entry conversions; excludes account lookup and invented revenue.",
     "Use the specified AW Google tag loader and precise WhatsApp, new-Moovs and local booking link matching; preserve repeated click events.",
-    "Add a localized Rewards gift-icon entry to the four-column mobile toolbar, retaining the shared membership menu link."
+    "Add a localized Rewards gift-icon entry to the four-column mobile toolbar, retaining the shared membership menu link.",
+    "Conversion brief v3: clearer private-ride pricing and booking CTAs, localized route and FAQ content, written Google reviews, waiting table and branded 404; original mobile toolbar, booking flow and cancellation policy preserved."
   ],
-  "revision": 28,
+  "revision": 29,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",

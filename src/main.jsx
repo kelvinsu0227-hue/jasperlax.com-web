@@ -26,3 +26,5 @@ document.addEventListener('click',event=>{
   const detail=contactEntry(target.hasAttribute('data-new-booking')?'#transfer-booking-form':target.getAttribute('href')||'',target.getAttribute('data-entry-location'));
   if(detail)window.dispatchEvent(new CustomEvent('jasperlax:interaction',{detail}));
 });
+
+import "./conversion.css";

@@ -10,7 +10,7 @@ export default function DirectionalTransferQuotes({lang, directions, labels = di
     <nav className="directional-quote-links" aria-labelledby={labelId}>
       {directions.map((direction,index) => {
         const draft = encodeURIComponent(`${request} ${direction}\n${details}`);
-        return <a className="quote-secondary" key={direction} href={`https://wa.me/${contactNumber}?text=${draft}`} target="_blank" rel="noopener noreferrer">
+        return <a className="quote-secondary" data-cta="whatsapp" key={direction} href={`https://wa.me/${contactNumber}?text=${draft}`} target="_blank" rel="noopener noreferrer">
           <WhatsappLogo size={16} aria-hidden="true"/><span>{labels[index]}</span>
         </a>;
       })}
