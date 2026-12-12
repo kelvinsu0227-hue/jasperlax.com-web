@@ -43,7 +43,7 @@ export default function DisneylandGuide() {
         </div>
         <h3>{copy.groupTitle}</h3>
         <p>{copy.group}</p>
-        <a className="text-link" href="https://www.jasperlimo.com/destinations/los-angeles/">{copy.fleet}<ArrowRight size={17}/></a>
+        <a className="text-link" href="https://jasperlaxelite.com/">{copy.fleet}<ArrowRight size={17}/></a>
       </section>
       <section className="guide-section" aria-labelledby="compare-transport">
         <h2 id="compare-transport">{copy.compareTitle}</h2>
