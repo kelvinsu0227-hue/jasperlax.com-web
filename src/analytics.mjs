@@ -15,7 +15,7 @@ export function createAnalytics(win,doc){
  const page=()=>({page_location:safePageUrl(win.location.href),page_referrer:safePageUrl(doc.referrer),page_title:doc.title});
  const readConsent=()=>{try{const v=JSON.parse(win.localStorage.getItem(CONSENT_KEY));return v&&v.expires>Date.now()&&['granted','all','denied'].includes(v.value)?v.value:null}catch{return null}};
  const consentState=()=>({analytics_storage:enabled?'granted':'denied',ad_storage:adsEnabled?'granted':'denied',ad_user_data:adsEnabled?'granted':'denied',ad_personalization:'denied'});
- function configureAds(){if(adsEnabled&&!adsConfigured){adsConfigured=true;command('config',ADS_ID,{send_page_view:false,allow_ad_personalization_signals:false,...page()});}}
+ function configureAds(){if(!adsConfigured){adsConfigured=true;command('config',ADS_ID,{send_page_view:false,allow_ad_personalization_signals:false,...page()});}}
  function start(){if(started)return;started=true;win.dataLayer=win.dataLayer||[];win.gtag=command;
   command('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
   command('consent','update',consentState());
@@ -26,12 +26,14 @@ export function createAnalytics(win,doc){
   command('event','page_view',{...page(),debug_mode:win.location.hostname==='127.0.0.1'||win.location.hostname==='localhost'});
  }
  function setConsent(value){if(!['granted','all','denied'].includes(value))return;enabled=value==='granted'||value==='all';adsEnabled=value==='all';try{win.localStorage.setItem(CONSENT_KEY,JSON.stringify({value,expires:Date.now()+15552000000}))}catch{}
-  if(enabled&&productionHost){win['ga-disable-'+MEASUREMENT_ID]=false;start();if(started){command('consent','update',consentState());configureAds();}}
-  else {win['ga-disable-'+MEASUREMENT_ID]=true;if(started)command('consent','update',consentState());for(const c of doc.cookie.split(';')){const name=c.split('=')[0].trim();if(name==='_ga'||name.startsWith('_ga_')||name.startsWith('_gcl_'))for(const domain of ['',win.location.hostname,'.jasperlax.com'])doc.cookie=name+'=; Max-Age=0; path=/'+(domain?'; domain='+domain:'');}}
-  if(started&&!adsEnabled){for(const c of doc.cookie.split(';')){const name=c.split('=')[0].trim();if(name.startsWith('_gcl_'))for(const domain of ['',win.location.hostname,'.jasperlax.com'])doc.cookie=name+'=; Max-Age=0; path=/'+(domain?'; domain='+domain:'');}}
+  // Consent mode, not ga-disable, controls cookieless measurement after refusal.
+  if(started)command('consent','update',consentState());
+  if(productionHost){for(const c of doc.cookie.split(';')){const name=c.split('=')[0].trim();if((!enabled&&(name==='_ga'||name.startsWith('_ga_')))||(!adsEnabled&&name.startsWith('_gcl_')))for(const domain of ['',win.location.hostname,'.jasperlax.com'])doc.cookie=name+'=; Max-Age=0; path=/'+(domain?'; domain='+domain:'');}}
  win.dispatchEvent(new win.CustomEvent('jasperlax:consent-changed',{detail:value}));
  }
- win.addEventListener('jasperlax:interaction',e=>{if(!productionHost||!enabled||!allowedEvents.has(e.detail?.event))return;command('event',e.detail.event,{...page(),...eventContext(win.location.pathname,e.detail.cta_location),transport_type:'beacon',...(['whatsapp_click','sms_click','phone_click','booking_click'].includes(e.detail.event)?{interaction_kind:'entry_click'}:{}),...(['home_hero','book_quote','city_quote'].includes(e.detail.entry_location)?{entry_location:e.detail.entry_location}:{})});const sendTo=ADS_CONVERSIONS[e.detail.event];if(adsEnabled&&sendTo)command('event','conversion',{send_to:sendTo,...page(),...eventContext(win.location.pathname,e.detail.cta_location),transport_type:'beacon'});});
- const saved=readConsent();if(['granted','all'].includes(saved)&&productionHost){enabled=true;adsEnabled=saved==='all';start()}
+ win.addEventListener('jasperlax:interaction',e=>{if(!productionHost||!allowedEvents.has(e.detail?.event))return;if(enabled)command('event',e.detail.event,{...page(),...eventContext(win.location.pathname,e.detail.cta_location),transport_type:'beacon',...(['whatsapp_click','sms_click','phone_click','booking_click'].includes(e.detail.event)?{interaction_kind:'entry_click'}:{}),...(['home_hero','book_quote','city_quote'].includes(e.detail.entry_location)?{entry_location:e.detail.entry_location}:{})});const sendTo=ADS_CONVERSIONS[e.detail.event];if(sendTo)command('event','conversion',{send_to:sendTo,...page(),...eventContext(win.location.pathname,e.detail.cta_location),transport_type:'beacon'});});
+ // Initialize once on production even when no choice is stored. Default denied
+ // is queued before both configs; stored preferences update it before any hit.
+ const saved=readConsent();enabled=['granted','all'].includes(saved);adsEnabled=saved==='all';if(productionHost)start();
  return {readConsent,setConsent};
 }

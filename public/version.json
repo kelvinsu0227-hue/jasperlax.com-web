@@ -1,7 +1,7 @@
 {
-  "name": "JasperLAX.com Web 1.4.43",
-  "version": "1.4.43",
-  "release_date": "2026-12-11",
+  "name": "JasperLAX.com Web 1.4.44",
+  "version": "1.4.44",
+  "release_date": "2026-12-13",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
     "Confirmed vehicle pricing, optional services and cancellation/refund terms",
@@ -68,9 +68,10 @@
     "Add a localized Rewards gift-icon entry to the four-column mobile toolbar, retaining the shared membership menu link.",
     "Conversion brief v3: clearer private-ride pricing and booking CTAs, localized route and FAQ content, written Google reviews, waiting table and branded 404; original mobile toolbar, booking flow and cancellation policy preserved.",
     "Correct upgrade-vehicle links on four regional routes and the Disneyland guide in all five languages to JasperLAXelite.com.",
-    "SEO round 1: five-language home metadata, LAX pickup guide, residential Rancho planning, charter boundaries and earlier-of-scheduled-or-boarding timing, consistent luggage and consent-gated event context."
+    "SEO round 1: five-language home metadata, LAX pickup guide, residential Rancho planning, charter boundaries and earlier-of-scheduled-or-boarding timing, consistent luggage and consent-gated event context.",
+    "Advanced consent mode initializes GA4 and Ads with denied defaults and sends the three supplied entry-click conversions in every consent state; existing banner, links and page content preserved."
   ],
-  "revision": 31,
+  "revision": 32,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",
