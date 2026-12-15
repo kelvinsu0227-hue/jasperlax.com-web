@@ -6,7 +6,23 @@ export const conversionRows = {
  included:['Parking & tolls included. Flight tracking included. Gratuity optional.','含停车费、过路费、航班追踪。小费随意。','Aparcamiento, peajes y seguimiento del vuelo incluidos. Propina opcional.','駐車料金・通行料・フライト追跡込み。チップは任意です。','주차비·통행료·항공편 확인 포함. 팁은 선택입니다.'],
  helper:["Not sure about bags or price? Text us your route and we'll help you plan.",'不确定行李或价格？把行程发给我们，帮你安排。','¿Dudas sobre equipaje o precio? Envíanos tu ruta y te ayudamos.','荷物や料金が気になる方は、行程をメッセージでご相談ください。','짐이나 요금이 궁금하세요? 경로를 보내주시면 도와드릴게요.'],
  whatsapp:['Get a Quote on WhatsApp','WhatsApp 询价','Cotizar por WhatsApp','WhatsApp で見積もり','WhatsApp 견적 문의'],
- licensed:['Licensed · CPUC TCP 47731','持牌合规 · CPUC TCP 47731','Licencia · CPUC TCP 47731','営業許可 · CPUC TCP 47731','운송 허가 · CPUC TCP 47731'],
+ licensed:['Licensed & commercially insured · CPUC TCP 47731','持牌并有商业保险 · CPUC TCP 47731','Con licencia y seguro comercial · CPUC TCP 47731','営業許可取得・事業用自動車保険加入済み · CPUC TCP 47731','운송 허가 및 영업용 자동차보험 가입 · CPUC TCP 47731'],
+ sanDiegoHeading:['San Diego to LAX Private Car Service','圣地亚哥至 LAX 私人专车接送','Servicio privado de San Diego a LAX','サンディエゴ発 LAX 行き貸切送迎','샌디에이고에서 LAX까지 전용 차량 서비스'],
+ anaheimHeading:['LAX to Anaheim & Disneyland Private Car Service','LAX 至 Anaheim 和 Disneyland 私人专车接送','Traslado privado de LAX a Anaheim y Disneyland','LAX から Anaheim と Disneyland への貸切送迎','LAX에서 Anaheim과 Disneyland까지 전용 차량 서비스'],
+ sanDiegoLead:[
+  'Book a private Sienna from San Diego to LAX or LAX to San Diego. Downtown service for up to 6 passengers, with parking and tolls included.',
+  '圣地亚哥市中心到 LAX 送机、LAX 到圣地亚哥市中心接机均可预订。Sienna 专车最多可坐 6 人，含停车费和过路费。',
+  'Viaja del centro de San Diego a LAX o de LAX al centro de San Diego en una Sienna privada para hasta 6 pasajeros. Aparcamiento y peajes incluidos.',
+  'サンディエゴ中心部から LAX へも、LAX からサンディエゴ中心部へも、貸切 Sienna で送迎します。最大6名、駐車料金・通行料込み。',
+  '샌디에이고 도심에서 LAX까지, LAX에서 샌디에이고 도심까지 전용 Sienna로 모십니다. 최대 6명까지 탑승 가능하며 주차비와 통행료가 포함됩니다.'
+ ],
+ anaheimLead:[
+  'Travel from LAX to Anaheim and Disneyland or back to LAX in a private Sienna for up to 6 passengers. Parking and tolls included.',
+  '从 LAX 到阿纳海姆（Anaheim）和迪士尼乐园，或从酒店返回 LAX，均可预订 Sienna 专车。最多可坐 6 人，含停车费和过路费。',
+  'Viaja de LAX a Anaheim y Disneyland o de regreso a LAX en una Sienna privada para hasta 6 pasajeros. Aparcamiento y peajes incluidos.',
+  'LAX からアナハイムやディズニーランドへ、帰りは LAX まで貸切 Sienna で送迎します。最大6名、駐車料金・通行料込み。',
+  'LAX에서 애너하임과 디즈니랜드로 가는 길과 LAX로 돌아오는 길 모두 전용 Sienna를 이용하세요. 최대 6명까지 탑승 가능하며 주차비와 통행료가 포함됩니다.'
+ ],
  flight:['Real-time flight tracking','实时航班追踪','Seguimiento del vuelo en tiempo real','リアルタイムのフライト追跡','실시간 항공편 확인'],
  waiting:['Free waiting: 30 min domestic / 60 min international','免费等待：国内 30 分钟／国际 60 分钟','Espera gratis: 30 min nacional / 60 min internacional','無料待機：国内線30分／国際線60分','무료 대기: 국내선 30분 / 국제선 60분'],
  support:['Text, WhatsApp or LINE support','短信、WhatsApp、LINE 均可联系','Atención por SMS, WhatsApp o LINE','SMS・WhatsApp・LINE でお問い合わせ','문자·WhatsApp·LINE 문의'],
@@ -51,8 +67,10 @@ export const routeCatalog={
 };
 export function routeInfo(path){return routeCatalog[path.split('/').filter(Boolean).at(-1)]}
 export function pageFare(path){return areaRoutes[path]?.fare||routeInfo(path)?.[1]||(path==='/tour-charter/'?480:99)}
-export function routeHeading(path,lang='en') {const [city]=routeInfo(path)||[];if(!city)return '';const sna=path.includes('sna-disneyland');const from=sna?'John Wayne Airport (SNA)':path.includes('anaheim')||path.includes('san-diego')?'LAX':city;const to=sna||from==='LAX'?city:'LAX';return {en:`${from} to ${to} Private Car${sna?'':' Service'}`,zh:`${from} 往返 ${to} 私人专车接送`,es:`Servicio privado de ${from} a ${to}`,ja:`${from} ⇄ ${to} 貸切送迎`,ko:`${from} ↔ ${to} 전용 차량 이동`}[lang]}
-export function routeMeta(path,lang='en'){const info=routeInfo(path);if(!info)return;const [city,price]=info;let title=routeHeading(path,lang);let full=title+` from $${price} | JasperLAX`;if(lang!=='en')full=title+` · $${price} | JasperLAX`;if(full.length>60)full=full.replace(' | JasperLAX','');const airport=path.includes('sna-disneyland')?'SNA':'LAX';const descriptions={en:`Private ${city}–${airport} car service from $${price} per vehicle. Toyota Sienna for up to 6 — no shared rides. Parking & tolls included. Book online.`,zh:`${city} 往返 ${airport} 私人专车，每车 $${price} 起。Toyota Sienna 最多6人，整车独享不拼车。含停车费和过路费，在线预订。`,es:`${city}–${airport} desde $${price} por vehículo. Sienna privada hasta 6 pasajeros, sin compartir. Aparcamiento y peajes incluidos. Reserva online.`,ja:`${city} ⇄ ${airport} 貸切送迎、1台 $${price}〜。Sienna 最大6名、相乗りなし。駐車料金・通行料込み。オンライン予約。`,ko:`${city} ↔ ${airport} 차량당 $${price}부터. 최대 6명 Sienna 전용 이동, 합승 없음. 주차비·통행료 포함. 온라인 예약.`};return {title:full,description:descriptions[lang]};}
+export function routeHeading(path,lang='en') {if(path==='/routes/san-diego-lax/')return cv('sanDiegoHeading',lang);
+ if(path==='/routes/anaheim-lax/')return cv('anaheimHeading',lang);
+ const [city]=routeInfo(path)||[];if(!city)return '';const sna=path.includes('sna-disneyland');const from=sna?'John Wayne Airport (SNA)':city;const to=sna?city:'LAX';return {en:`${from} to ${to} Private Car${sna?'':' Service'}`,zh:`${from} 往返 ${to} 私人专车接送`,es:`Servicio privado de ${from} a ${to}`,ja:`${from} ⇄ ${to} 貸切送迎`,ko:`${from} ↔ ${to} 전용 차량 이동`}[lang]}
+export function routeMeta(path,lang='en'){const info=routeInfo(path);if(!info)return;const [city,price]=info;const title=lang==='en' && path==='/routes/anaheim-lax/'?'LAX to Anaheim & Disneyland Car Service':routeHeading(path,lang);let full=title+` from $${price} | JasperLAX`;if(lang!=='en')full=title+` · $${price} | JasperLAX`;if(full.length>60 && !['/routes/anaheim-lax/','/routes/san-diego-lax/'].includes(path))full=full.replace(' | JasperLAX','');const airport=path.includes('sna-disneyland')?'SNA':'LAX';const descriptions={en:`Private ${city}–${airport} car service from $${price} per vehicle. Toyota Sienna for up to 6 — no shared rides. Parking & tolls included. Book online.`,zh:`${city} 往返 ${airport} 私人专车，每车 $${price} 起。Toyota Sienna 最多6人，整车独享不拼车。含停车费和过路费，在线预订。`,es:`${city}–${airport} desde $${price} por vehículo. Sienna privada hasta 6 pasajeros, sin compartir. Aparcamiento y peajes incluidos. Reserva online.`,ja:`${city} ⇄ ${airport} 貸切送迎、1台 $${price}〜。Sienna 最大6名、相乗りなし。駐車料金・通行料込み。オンライン予約。`,ko:`${city} ↔ ${airport} 차량당 $${price}부터. 최대 6명 Sienna 전용 이동, 합승 없음. 주차비·통행료 포함. 온라인 예약.`};return {title:full,description:descriptions[lang]};}
 export const faqConversion=[
  [['Is this a shared shuttle?','这是拼车吗？','¿Es un transporte compartido?','相乗り送迎ですか？','합승 셔틀인가요?'],['No. You get the whole vehicle — only your group rides, with no extra stops.','不是。整车由你的同行人员独享，不拼车、不绕路。','No. Todo el vehículo es para tu grupo, sin paradas ajenas.','いいえ。車両はお客様のグループ専用で、ほかのお客様のための立ち寄りはありません。','아니요. 차량 전체를 일행만 이용하며 다른 승객을 위한 경유는 없습니다.']],
  [['Is the price per person?','价格按人头计算吗？','¿El precio es por persona?','料金は1人あたりですか？','1인당 요금인가요?'],['No, it’s per vehicle. Up to 6 passengers pay the same vehicle fare.','不是，按整车收费。最多6人共享同一整车车费。','No, es por vehículo. Hasta 6 pasajeros comparten la misma tarifa.','いいえ、車両1台の料金です。最大6名まで同じ車両料金でご利用いただけます。','아니요, 차량당 요금입니다. 최대 6명이 같은 차량 요금으로 이용합니다.']],
