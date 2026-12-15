@@ -1,3 +1,4 @@
+import {anaheimPlanning} from './anaheim-planning.js';
 import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
 import {ArrowRight} from '@phosphor-icons/react';
@@ -5,7 +6,7 @@ import {LanguageContext, localePath, translate} from './i18n.jsx';
 import {DisneylandTripLinks} from './DisneylandTrips.jsx';
 import {FamilyGuideLink} from './FamilyGuide.jsx';
 import {disneylandGuideCopy} from './disneyland-guide-copy.js';
-import {disneylandRouteSeatOffer} from './disneyland-trip-copy.js';
+import {disneylandRoundTripSeatOffer} from './disneyland-trip-copy.js';
 
 export const disneylandGuidePath = '/guides/lax-to-disneyland/';
 
@@ -16,8 +17,8 @@ export function disneylandGuideMetadata(lang) {
 
 export default function DisneylandGuide() {
   const lang = useContext(LanguageContext);
+  const comparison=anaheimPlanning[lang];
   const copy = disneylandGuideCopy[lang];
-  const [laxSeatOffer,,seatRequest] = disneylandRouteSeatOffer[lang];
   const anaheim = localePath('/routes/anaheim-lax/', lang);
   const pickup = localePath('/lax-pickup-guide/', lang);
   const orangeCounty = localePath('/routes/orange-county-lax/', lang);
@@ -37,7 +38,7 @@ export default function DisneylandGuide() {
         <div className="travel-quote">
           <p><strong>{copy.price}</strong></p>
           <p>{copy.priceDetails}</p>
-          <p><strong>{laxSeatOffer}</strong> {seatRequest}</p>
+          <p>{disneylandRoundTripSeatOffer[lang]}</p>
           <p><a className="text-link" href={orangeCounty}>{copy.regionalFare}<ArrowRight size={17}/></a></p>
           <a className="primary" href={anaheim}>{copy.quote}<ArrowRight size={18}/></a>
         </div>
@@ -47,10 +48,18 @@ export default function DisneylandGuide() {
       </section>
       <section className="guide-section" aria-labelledby="compare-transport">
         <h2 id="compare-transport">{copy.compareTitle}</h2>
-        <div className="city-planning-grid">
-          {copy.options.map(([title, body]) => <section key={title}><h3>{title}</h3><p>{body}</p></section>)}
-        </div>
+        <p>{comparison.example}</p>
+        <table className="ride-comparison" aria-labelledby="compare-transport">
+          <thead><tr>{comparison.headings.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
+          <tbody>{comparison.rows.map(([name,cost,check])=><tr key={name}>
+            <th scope="row">{name}</th>
+            <td>{cost}</td><td>{check}</td>
+          </tr>)}</tbody>
+        </table>
+        <p className="fine-print"><time dateTime="2026-12-15">{comparison.date}</time></p>
         <ul className="travel-checklist">
+          <li><a className="text-link" href="https://www.uber.com/us/en/ride/how-it-works/upfront-pricing/">Uber</a> · <a className="text-link" href="https://www.metro.net/fares/">LA Metro</a> · <a className="text-link" href="https://www.flylax.com/flyaway-bus/fares-tickets">FlyAway</a> · <a className="text-link" href="https://www.flylax.com/flyaway-bus/union-station">Union Station</a></li>
+          <li><a className="text-link" href="https://disneyland.disney.go.com/guest-services/getting-here/by-plane/">{comparison.source}</a></li>
           <li><a className="text-link" href="https://www.flylax.com/lax-traffic-and-ground-transportation">{copy.laxSource}</a></li>
           <li><a className="text-link" href="https://www.metro.net/riding/schedules/">{copy.metroSource}</a></li>
         </ul>

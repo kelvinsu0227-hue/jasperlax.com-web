@@ -1,3 +1,4 @@
+import {DropOffLink} from './DropOffGuide.jsx';
 import {RouteHero} from './ConversionUI.jsx';
 import HeadingPlaces from './HeadingPlaces.jsx';
 import {useContext} from 'react';
@@ -66,6 +67,7 @@ export default function DisneylandTrip({path}) {
       {sections.map(([heading,body],index) => <section className="guide-section" aria-labelledby={`disneyland-trip-${index}`} key={heading}>
         <h2 id={`disneyland-trip-${index}`}>{heading}</h2>
         <p>{body}</p>
+        {key==='return' && index===2 && <DropOffLink/>}
       </section>)}
       {key==='airports' && <section className="guide-section" aria-labelledby="disneyland-family-fare">
         <h2 id="disneyland-family-fare">{disneylandFamilyFare[lang][0]}</h2>

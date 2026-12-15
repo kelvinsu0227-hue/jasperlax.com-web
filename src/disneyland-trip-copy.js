@@ -52,7 +52,7 @@ export const tripCopy = {
       [
         ['For an early flight, go straight from the hotel', 'Pack the night before and confirm which hotel entrance your driver will use. If you’re leaving before the front desk is fully staffed, ask the hotel when you can retrieve any bags it’s holding. Send us the hotel’s full name, street address, entrance and flight number.'],
         ['For a later flight, leave time to go back for the bags', 'Ask Bell Services or the front desk if they hold luggage after checkout and when you can collect it. Keep passports and medication with you. For a short outing, lunch in Downtown Disney gives you a clear stopping point. If you go into a park, set the time you’ll leave before you join one last queue.'],
-        ['What time should I leave my Disneyland hotel for LAX?', 'Allow about 90 minutes for the drive during Monday–Friday rush hour and about 60 minutes on Saturdays and Sundays. Start with the time your airline wants you at the terminal, then work backward and add time to load the car and a buffer for traffic. For example, if you need to be at LAX by 9:00 a.m. and allow 15 minutes to load and 30 minutes for delays, that means a 6:45 a.m. weekday rush-hour pickup or 7:15 a.m. on a weekend. Check traffic for your travel date and confirm the pickup time with your driver.'],
+        ['What time should I leave my Disneyland hotel for LAX?', 'Work backward from the arrival time your airline recommends. Allow time to return to your hotel, collect your bags, load the car and reach your terminal. Check traffic for your travel date and confirm the pickup time with your driver.'],
         ['Taxi, rideshare, train or a prebooked ride?', 'Compare the vehicle size as well as the fare. With a light bag and a flexible schedule, you can get to Anaheim ARTIC, take a train to Los Angeles Union Station and board FlyAway to LAX. Check both schedules. If you need child seats or have a stroller and several suitcases, ask about the actual vehicle before travel day.'],
         ['Private Sienna to LAX from $119', 'The starting rate is per vehicle, one way. A Sienna seats up to six. Child seats are $30 each, subject to fit and availability. For two seats and a stroller, send each child’s age, height and weight, the folded stroller size and the number of bags so we can confirm what fits and quote the trip.']
       ]],
@@ -87,7 +87,7 @@ export const tripCopy = {
       [
         ['早班机从酒店直接出发', '前一晚先收好大部分行李，预约时给我们航班号、酒店全名、街道地址和上车入口。有些酒店的大堂入口和网约车上车点不同，提前约清楚。'],
         ['晚一点的航班，可以留个短行程', '住迪士尼度假区酒店可以问礼宾部能否退房后寄存行李。其他 Anaheim 酒店先问前台寄存和取件时间。护照和药物随身带。只想吃午饭或买纪念品，可以去 Downtown Disney；要进园的话，先定好离园时间。'],
-        ['从航空公司建议的到场时间倒推', '比如下午 5 点起飞、航空公司建议下午 3 点到，预留 75 分钟车程、15 分钟上车、30 分钟缓冲，可以把接车时间定在下午 1 点。走回酒店和取行李还要排在接车之前。具体以当天路况和航空公司指引为准。'],
+        ['从航空公司建议的到场时间倒推', '先确认航空公司建议几点到机场，再扣除当天预计车程和装行李的时间。请在上车前留足时间从乐园返回酒店、取回寄存行李，并和司机确认会合地点。'],
         ['去 LAX 的几种选择', '打车或网约车先确认车型。行李少、时间宽裕，也可从 Anaheim ARTIC 坐火车到洛杉矶 Union Station，再换 FlyAway 巴士。提前查两个班次，并留出酒店到车站及换乘的时间。'],
         ['私人 Sienna 每车单程 $119 起', '最多六人。儿童座椅 $30 每个，须确认适用性和供应。需要两个座椅、婴儿车和多个箱子时，请把孩子年龄、身高和体重、折叠后婴儿车尺寸及行李数量一并发来。']
       ]],

@@ -1,3 +1,4 @@
+import DropOffGuide,{dropOffPath,dropOffMetadata} from './DropOffGuide.jsx';
 import {homeSeo} from './seo-round1-copy.js';
 import {cv,bookLabel,pageFare,routeInfo,routeMeta} from './conversion-copy.js';
 import {TrustStrip,PrivateComparison,ClosingActions,RouteHero,BookingSteps,BookingAction,WaitingSummary} from './ConversionUI.jsx';
@@ -56,7 +57,7 @@ export const config = {
 };
 export const routes = [['los-angeles-lax', 'Los Angeles', 99], ['orange-county-lax', 'Orange County', 119], ['san-bernardino-lax', 'San Bernardino', 129], ['riverside-lax', 'Riverside', inlandStartingFare]];
 export const basePaths = ['/', '/routes/', ...routes.map(([s]) => `/routes/${s}/`), ...cityRoutes.map(([s]) => `/routes/${s}/`), '/book/', '/my-booking/', '/toyota-sienna/', '/faq/', '/lax-pickup-guide/', '/about/', '/contact/', '/policies/', '/privacy/'];
-basePaths.push('/tour-charter/', disneylandGuidePath, familyGuidePath, ...Object.values(tripPaths), sanDiegoPath, ...Object.values(sanDiegoGuidePaths), ...inlandCityPaths);
+basePaths.push('/tour-charter/', disneylandGuidePath, familyGuidePath, dropOffPath, ...Object.values(tripPaths), sanDiegoPath, ...Object.values(sanDiegoGuidePaths), ...inlandCityPaths);
 basePaths.push(...laCityPaths.filter(path => !basePaths.includes(path)));
 export const paths = [...languages.flatMap(([lang]) => basePaths.map(path => localePath(path, lang))), ...Object.keys(inlandGuides)];
 export function metadata(fullPath) {
@@ -80,6 +81,7 @@ export function metadata(fullPath) {
   if(sanDiegoGuide) return sanDiegoGuide;
   if(path === '/routes/anaheim-lax/') return {title:`${disneyTransfer[lang].title} | JasperLAX.com`,description:`${disneyTransfer[lang].price}. ${disneyTransfer[lang].intro} ${disneyTransfer[lang].terms}`};
   if(path === disneylandGuidePath) return disneylandGuideMetadata(lang);
+  if(path === dropOffPath) return dropOffMetadata(lang);
   if(path === familyGuidePath) return familyGuideMetadata(lang);
   const tripMetadata = disneylandTripMetadata(path,lang);
   if(tripMetadata) return tripMetadata;
@@ -252,6 +254,7 @@ function Page({
   const city=cityRoutes.find(([slug])=>path===`/routes/${slug}/`);
   if (lang === 'en' && inlandGuides[path]) return <InlandGuide path={path}/>;
   if(path === disneylandGuidePath) return <DisneylandGuide/>;
+  if(path === dropOffPath) return <DropOffGuide/>;
   if(path === familyGuidePath) return <FamilyGuide/>;
   if(path === sanDiegoPath) return <SanDiegoTransfer/>;
   if (laTransferCopy[path]) return <CityAirportTransfer copy={laTransferCopy[path].copy}

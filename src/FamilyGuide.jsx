@@ -8,7 +8,7 @@ export const familyGuidePath = '/guides/lax-airport-transfers-with-kids/';
 
 export function familyGuideMetadata(lang) {
   const {title, description} = familyGuideCopy[lang];
-  return {title: `${title} | JasperLAX.com`, description, articleTitle: title};
+  return {title: `${title} | ${familyGuideCopy[lang].topic}`, description, articleTitle: title};
 }
 
 export function FamilyGuideLink() {
@@ -32,7 +32,7 @@ export default function FamilyGuide() {
         <p>{copy.seat}</p>
         <div className="travel-quote">
           <p><strong>{copy.price}</strong></p>
-          <p>{copy.fee}</p>
+          <p>{disneylandRoundTripSeatOffer[lang]}</p>
           <p>{copy.feeExample}</p>
           <a className="text-link" href={localePath('/policies/', lang)}>{copy.policy}<ArrowRight size={17}/></a>
         </div>
@@ -56,7 +56,6 @@ export default function FamilyGuide() {
       </section>
       <section className="guide-section" aria-labelledby="family-disneyland-title">
         <h2 id="family-disneyland-title">{disneylandLinksTitle}</h2>
-        <p>{disneylandRoundTripSeatOffer[lang]}</p>
         <ul className="travel-checklist">
           <li><a className="text-link" href={localePath('/routes/anaheim-lax/',lang)}>{laxDisneyland}<ArrowRight size={17} aria-hidden="true"/></a></li>
           <li><a className="text-link" href={localePath(tripPaths.sna,lang)}>{snaDisneyland}<ArrowRight size={17} aria-hidden="true"/></a></li>
