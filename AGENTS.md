@@ -206,3 +206,5 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-13 owner explicitly authorizes publishing the prepared advanced-consent analytics fix as Web1.4.44 to original JasperLAX.com. Do not enter Google Ads; Claude owns backend checks.
 
 2026-12-15 Owner authorizes publishing SEO round 2 as Web 1.4.45 to JasperLAX.com. Round 3 is local preview only, with address-based quotes pending owner confirmation of rates.
+
+2026-12-15 SEO round 3, Web 1.4.46. One-way starting fares per vehicle: San Fernando Valley $109, Ventura County $129, South Orange County $139, High Desert $249 (Victorville, Hesperia, Apple Valley only, excluding Palmdale). Display exact fares during booking based on address and pickup time. Do not advertise starting rates as maximum fares.

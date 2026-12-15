@@ -1,3 +1,4 @@
+import {areaRoutes,areaRate,fareNote} from '../src/area-routes.js';
 import {airportSeo,charterSeo,ranchoSeo} from '../src/seo-round1-copy.js';
 import {readFileSync} from 'node:fs';
 import {inlandCityPaths,inlandSharedCopy,inlandTransferCopy} from '../src/inland-transfer-copy.js';
@@ -177,7 +178,20 @@ for (const route of paths) {
     assert.ok(!html.includes('class="booking-pending"'),`${route}: configured booking replaces pending state`);
     assert.ok(html.includes('class="moovs-booking-frame"'),`${route}: booking iframe present`);
     assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/iframe"'),`${route}: exact user-provided Moovs account`);
-    assert.match(html, /<strong>\$.*?(99|119|129).*?<\/strong>/s,`${route}: starting price with dollar symbol`);
+    if(areaRoutes[path]){
+      const fare=areaRoutes[path].fare;
+      assert.ok(html.includes('class="disney-transfer-price">'+areaRate(path,lang)+'</strong>'),route+' visible fare');
+      assert.ok(html.includes(fareNote[lang]),route+' address-specific fare explanation');
+      assert.deepEqual([...new Set(html.match(/\$\d+/g))],['$'+fare],route+' consistent pricing');
+      for(const parent of ['/','/routes/']){
+        const listing=readFileSync('dist/client'+localePath(parent,lang)+'index.html','utf8');
+        const row=listing.split('class="route-row" href="'+route+'"')[1]?.split('</a>')[0];
+        assert.ok(row?.includes('$'+fare),route+' listed fare on '+parent);
+      }
+      for(const direction of [areaRoutes[path].copy[lang].name+' → LAX','LAX → '+areaRoutes[path].copy[lang].name]){
+        assert.ok(html.includes('wa.me/16267042786?text='+encodeURIComponent(direction)),route+' '+direction);
+      }
+    }else assert.match(html, /<strong>\$.*?(99|119|129).*?<\/strong>/s,`${route}: starting price with dollar symbol`);
   }
 }
 for (const [lang] of languages) {

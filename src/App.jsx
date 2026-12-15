@@ -1,3 +1,5 @@
+import AreaTransfer from './AreaTransfer.jsx';
+import {areaRoutes,areaLabels,areaMeta} from './area-routes.js';
 import DropOffGuide,{dropOffPath,dropOffMetadata} from './DropOffGuide.jsx';
 import {homeSeo} from './seo-round1-copy.js';
 import {cv,bookLabel,pageFare,routeInfo,routeMeta} from './conversion-copy.js';
@@ -59,6 +61,7 @@ export const routes = [['los-angeles-lax', 'Los Angeles', 99], ['orange-county-l
 export const basePaths = ['/', '/routes/', ...routes.map(([s]) => `/routes/${s}/`), ...cityRoutes.map(([s]) => `/routes/${s}/`), '/book/', '/my-booking/', '/toyota-sienna/', '/faq/', '/lax-pickup-guide/', '/about/', '/contact/', '/policies/', '/privacy/'];
 basePaths.push('/tour-charter/', disneylandGuidePath, familyGuidePath, dropOffPath, ...Object.values(tripPaths), sanDiegoPath, ...Object.values(sanDiegoGuidePaths), ...inlandCityPaths);
 basePaths.push(...laCityPaths.filter(path => !basePaths.includes(path)));
+basePaths.push(...Object.keys(areaRoutes));
 export const paths = [...languages.flatMap(([lang]) => basePaths.map(path => localePath(path, lang))), ...Object.keys(inlandGuides)];
 export function metadata(fullPath) {
   const {
@@ -66,6 +69,7 @@ export function metadata(fullPath) {
     lang
   } = parseLocale(fullPath);
   if(path==='/') return {title:homeSeo[lang][0],description:homeSeo[lang][1]};
+  if(areaRoutes[path]) return areaMeta(path,lang);
   const conversionMeta=routeMeta(path,lang);if(conversionMeta)return conversionMeta;
   if (lang === 'en' && inlandGuides[path]) return inlandGuideMetadata(path);
   if(path === sanDiegoPath) return sanDiegoMetadata(lang);
@@ -163,7 +167,10 @@ function RouteList({home=false}) {
       <span><span className="route-overline">{'TO / FROM '+airport}</span><span className="city">{name}<span className="desktop-route">{' ↔ '+airport}</span></span></span>
       <strong><small>From </small>{'$'+price}</strong><ArrowRight size={21} />
     </a>)}
-    <a data-cta="whatsapp" className="route-row" href={wa("Hi JasperLAX, I would like a quote for a Ventura County transfer to or from LAX.")} {...ext}><span className="city">Ventura County ↔ LAX</span><span className="route-quote-label">Request a quote</span><ArrowUpRight size={21}/></a>
+    {Object.entries(areaRoutes).map(([href,area])=><a className="route-row" href={href} key={href}>
+      <span><span className="route-overline">TO / FROM LAX</span><span className="city">{area.copy[lang].name}<span className="desktop-route"> ↔ LAX</span></span></span>
+      <strong><small>From </small>{'$'+area.fare}</strong><ArrowRight size={21}/>
+    </a>)}
   </div>, lang);
 }
 function CityLinks({region,includeInland=false}) {
@@ -254,6 +261,9 @@ function Page({
   const city=cityRoutes.find(([slug])=>path===`/routes/${slug}/`);
   if (lang === 'en' && inlandGuides[path]) return <InlandGuide path={path}/>;
   if(path === disneylandGuidePath) return <DisneylandGuide/>;
+  if(areaRoutes[path]) return <AreaTransfer path={path}>
+    <MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} title="JasperLAX online booking" allow="payment"/></MobileBooking>
+  </AreaTransfer>;
   if(path === dropOffPath) return <DropOffGuide/>;
   if(path === familyGuidePath) return <FamilyGuide/>;
   if(path === sanDiegoPath) return <SanDiegoTransfer/>;
@@ -397,7 +407,7 @@ function Footer({path}) {
   const lang = useContext(LanguageContext);
   const city=cityRoutes.find(([slug])=>path===`/routes/${slug}/`);
   const contact=quoteLanguages.has(lang)&&(city||path==='/'||path==='/book/')?transferQuoteUrl(lang,city?.[1]):wa();
-  return translateTree(<footer className="footer section"><div><a className="wordmark" href="/" aria-label="JasperLAX.com">Jasper<span className="wordmark-lax">LAX</span>.com</a><p>Private Toyota Sienna airport transfers<br />to and from LAX in Los Angeles, Orange County,<br />San Bernardino, Riverside and Ventura.</p><address className="footer-address">San Marino, CA</address><div className="footer-contact"><div className="footer-channels"><a href="sms:+16267042786">Text</a><span>/</span><a data-cta="whatsapp" href={contact} {...ext}>WhatsApp</a><span>/</span>{config.lineUrl ? <a href={config.lineUrl} {...ext}>LINE</a> : <span title={translate("LINE link coming soon",lang)}>LINE</span>}</div><a className="footer-whatsapp" href="sms:+16267042786">+1 (626) 704-2786</a></div></div><div className="footer-group"><h3>Explore</h3><a data-cta="book" href="/book/">Book your ride</a><a href="/routes/">Routes</a><a href="/tour-charter/">{tourCopy[lang].nav}</a><a href="/toyota-sienna/">Our Sienna</a><a href="/lax-pickup-guide/">LAX pickup guide</a></div><div className="footer-group"><h3>Support</h3><a href="/faq/">Q&A</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/policies/">Policies</a><a href="/privacy/">Privacy</a></div><div className="footer-affiliations"><CompanyWebsites /><TourismMembership /></div><LanguageLinks path={path} fallbackPath={inlandGuides[path]?.route}/></footer>, lang);
+  return translateTree(<footer className="footer section"><div><a className="wordmark" href="/" aria-label="JasperLAX.com">Jasper<span className="wordmark-lax">LAX</span>.com</a><p>Private Toyota Sienna airport transfers<br />to and from LAX in Los Angeles, Orange County,<br />San Bernardino, Riverside and Ventura.</p><address className="footer-address">San Marino, CA</address><div className="footer-contact"><div className="footer-channels"><a href="sms:+16267042786">Text</a><span>/</span><a data-cta="whatsapp" href={contact} {...ext}>WhatsApp</a><span>/</span>{config.lineUrl ? <a href={config.lineUrl} {...ext}>LINE</a> : <span title={translate("LINE link coming soon",lang)}>LINE</span>}</div><a className="footer-whatsapp" href="sms:+16267042786">+1 (626) 704-2786</a></div></div><div className="footer-group"><h3>Explore</h3><a data-cta="book" href="/book/">{areaRoutes[path]?areaLabels[lang].book:'Book your ride'}</a><a href="/routes/">Routes</a><a href="/tour-charter/">{tourCopy[lang].nav}</a><a href="/toyota-sienna/">Our Sienna</a><a href="/lax-pickup-guide/">LAX pickup guide</a></div><div className="footer-group"><h3>Support</h3><a href="/faq/">Q&A</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/policies/">Policies</a><a href="/privacy/">Privacy</a></div><div className="footer-affiliations"><CompanyWebsites /><TourismMembership /></div><LanguageLinks path={path} fallbackPath={inlandGuides[path]?.route}/></footer>, lang);
 }
 export function App({
   initialPath

@@ -1,3 +1,4 @@
+import {areaRoutes} from '../src/area-routes.js';
 import {airportSeo,charterSeo,ranchoSeo} from '../src/seo-round1-copy.js';
 import {brandCopy} from '../src/brand-copy.js';
 import {inlandCityPaths,inlandTransferCopy} from '../src/inland-transfer-copy.js';
@@ -21,18 +22,18 @@ for(const url of paths){
  organization.name='Jasper Limousine Service';
  organization.url='https://jasperlimo.com/';
  organization.brand=[{'@type':'Brand','@id':siteOrigin+'/#brand',name:'JasperLAX',url:siteOrigin+'/',description:brandCopy[locale.lang].economy},{'@type':'Brand','@id':'https://jasperlimo.com/#brand',name:'Jasper Limousine Service',url:'https://jasperlimo.com/',description:brandCopy[locale.lang].luxury}];
- schema['@graph'].push({'@type':'LocalBusiness','@id':siteOrigin+'/#local-business',name:'JasperLAX — Jasper Limousine Service',url:siteOrigin+'/',telephone:'+1-626-704-2786',address:organization.address,areaServed:['Los Angeles County','Orange County','San Bernardino County','Riverside County','Ventura County'],priceRange:'$99–$339',parentOrganization:{'@id':organization['@id']},identifier:'CPUC TCP 47731'});
+ schema['@graph'].push({'@type':'LocalBusiness','@id':siteOrigin+'/#local-business',name:'JasperLAX — Jasper Limousine Service',url:siteOrigin+'/',telephone:'+1-626-704-2786',address:organization.address,areaServed:['Los Angeles County','Orange County','San Bernardino County','Riverside County','Ventura County'],priceRange:areaRoutes[locale.path]?undefined:'$99–$339',parentOrganization:{'@id':organization['@id']},identifier:'CPUC TCP 47731'});
  organization.contactPoint={'@type':'ContactPoint',telephone:'+1-626-704-2786',contactType:'Reservations and customer support',url:siteOrigin+localePath('/contact/',locale.lang)};
  const service=schema['@graph'].find(item=>item['@type']==='Service');
  service.brand={'@id':siteOrigin+'/#brand'};
  if(locale.path==='/tour-charter/') Object.assign(service,{name:meta.title.split(' | ')[0],description:meta.description,serviceType:'Private chauffeured sightseeing charter',areaServed:['Los Angeles']});
  if(locale.path==='/routes/sna-disneyland/') Object.assign(service,{name:meta.title.split(' | ')[0],description:meta.description,areaServed:['Orange County']});
  if(locale.path==='/routes/san-diego-lax/') Object.assign(service,{name:meta.title.split(' | ')[0],description:meta.description,areaServed:['Los Angeles International Airport','Downtown San Diego']});
- const cityRoute = inlandTransferCopy[locale.path] ?? laTransferCopy[locale.path];
+ const cityRoute = inlandTransferCopy[locale.path] ?? laTransferCopy[locale.path] ?? areaRoutes[locale.path];
  if(cityRoute) Object.assign(service,{name:meta.title.split(' | ')[0],description:meta.description,areaServed:['Los Angeles International Airport',cityRoute.city]});
  service['@id']=siteOrigin+url+'#service';
  schema['@graph'].push({'@type':'WebPage','@id':siteOrigin+url+'#webpage',url:siteOrigin+url,name:meta.title,description:meta.description,inLanguage:locale.lang,isPartOf:{'@id':siteOrigin+'/#website'},about:{'@id':service['@id']},publisher:{'@id':siteOrigin+'/#organization'}});
- const hasRouteFaq = locale.path.startsWith('/routes/')
+ const hasRouteFaq = locale.path.startsWith('/routes/') && !areaRoutes[locale.path]
   && !['/routes/sna-disneyland/','/routes/san-diego-lax/',...inlandCityPaths].includes(locale.path)
   && (!laTransferCopy[locale.path] || locale.path === pasadenaRoutePath);
  if(locale.path==='/'||locale.path==='/faq/'||locale.path==='/lax-pickup-guide/'||hasRouteFaq) schema['@graph'].push({'@type':'FAQPage',mainEntity:(locale.path==='/lax-pickup-guide/'?guideQuestions:questions).map(([q,a])=>({'@type':'Question',name:translate(q,locale.lang),acceptedAnswer:{'@type':'Answer',text:translate(a,locale.lang)}}))});
