@@ -1,3 +1,4 @@
+import {bookLabel} from '../src/conversion-copy.js';
 import {areaRoutes,areaRate,fareNote} from '../src/area-routes.js';
 import {airportSeo,charterSeo,ranchoSeo} from '../src/seo-round1-copy.js';
 import {readFileSync} from 'node:fs';
@@ -28,11 +29,19 @@ for (const route of paths) {
   assert.ok(html.includes('rel="describedby" type="text/plain" href="https://jasperlax.com/llms.txt"'),`${route}: discoverable AI content guide`);
   if(parseLocale(route).path==='/') assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/new/info"'),`${route}: homepage full-portal compatibility candidate uses the shared Jasperlimo account`);
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
-  assert.ok(graph['@graph'].every(item => !('offers' in item)), 'Unconfirmed prices cannot enter schema');
+  const {path,lang}=parseLocale(route);
+  const approvedFare={'/routes/ventura-county-lax/':129,'/routes/san-fernando-valley-lax/':109,
+    '/routes/south-orange-county-lax/':139,'/routes/high-desert-lax/':249}[path];
+  for(const item of graph['@graph']){
+    if(!('offers' in item)) continue;
+    assert.ok(approvedFare && item['@type']==='Service',route+' unconfirmed offer');
+    assert.deepEqual(item.offers,{'@type':'Offer',url:'https://jasperlax.com'+route,
+      priceSpecification:{'@type':'PriceSpecification',minPrice:approvedFare,priceCurrency:'USD'}});
+  }
   assert.equal((html.match(/rel="canonical"/g)||[]).length,1,`${route}: exactly one canonical`);
   assert.ok(html.includes(`rel="canonical" href="https://jasperlax.com${route}"`),`${route}: self canonical, never the other brand`);
   assert.ok(html.includes(`href="${localePath('/book/',parseLocale(route).lang)}"`),`${route}: booking discoverable without JavaScript`);
-  const {path,lang}=parseLocale(route);
+
   const nav=html.match(/<nav[^>]*class="top-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
   const rewardLabel={en:'Rewards',zh:'会员奖励',es:'Recompensas',ja:'会員特典',ko:'회원 혜택'}[lang];
   const rewardLink=`<a href="https://members.jasperlimo.com/rewards">${rewardLabel}</a>`;
@@ -180,6 +189,14 @@ for (const route of paths) {
     assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/iframe"'),`${route}: exact user-provided Moovs account`);
     if(areaRoutes[path]){
       const fare=areaRoutes[path].fare;
+      const service=graph['@graph'].find(item=>item['@type']==='Service');
+      const rate=areaRate(path,lang);
+      assert.ok(html.match(/<title>(.*?)<\/title>/)[1].includes(rate),route+' title fare');
+      assert.ok(html.match(/<meta name="description" content="([^"]+)"/)[1].includes(rate),route+' meta fare');
+      assert.ok(service.description.includes(rate),route+' service fare');
+      assert.equal(service.offers.priceSpecification.minPrice,fare,route+' minimum price');
+      assert.equal(service.offers.priceSpecification.priceCurrency,'USD');
+      assert.ok(html.includes('class="primary compact"') && html.includes(bookLabel(lang,fare)),route+' booking label');
       assert.ok(html.includes('class="disney-transfer-price">'+areaRate(path,lang)+'</strong>'),route+' visible fare');
       assert.ok(html.includes(fareNote[lang]),route+' address-specific fare explanation');
       assert.deepEqual([...new Set(html.match(/\$\d+/g))],['$'+fare],route+' consistent pricing');

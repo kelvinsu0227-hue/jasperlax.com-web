@@ -210,3 +210,5 @@ The guides provide English, Simplified Chinese, Spanish, Japanese and Korean. Fo
 2026-12-15 SEO round 3, Web 1.4.46. One-way starting fares per vehicle: San Fernando Valley $109, Ventura County $129, South Orange County $139, High Desert $249 (Victorville, Hesperia, Apple Valley only, excluding Palmdale). Display exact fares during booking based on address and pickup time. Do not advertise starting rates as maximum fares.
 
 2026-12-15 Web 1.4.47. Owner confirmed commercial insurance and approved the five-language trust strip update, San Diego to LAX and LAX to Anaheim & Disneyland landing copy. Preserve fares, booking and analytics.
+
+2026-12-17 Web 1.4.48. Keep the four regional rates aligned across title, description, minimum price in structured data and booking buttons in all five languages. Show exact pricing by address before payment.

@@ -50,14 +50,14 @@ export function areaRate(path,lang){
 }
 
 export const fareNote={
-  en:'One way, per vehicle. Longer trips may cost more. Enter your addresses and pickup time when booking to see your fare.',
-  zh:'单程每车起价，较远地点费用可能更高。预订时输入上下车地址和用车时间，即可查看实际车费。',
-  es:'Precio por vehículo y trayecto. Los viajes más largos pueden costar más. Introduce las direcciones y la hora de recogida al reservar para ver la tarifa.',
-  ja:'片道1台あたりの料金です。距離によっては高くなります。予約時に乗降場所とお迎え時刻を入力して料金をご確認ください。',
-  ko:'차량 한 대당 편도 기준이며 거리가 멀면 요금이 더 높을 수 있습니다. 예약 시 출발지와 도착지 주소, 탑승 시간을 입력하면 실제 요금이 표시됩니다.'
+  en:'per vehicle, one way · exact price by address shown before you pay',
+  zh:'每车单程起价，按地址在付款前显示准确价格',
+  es:'Por vehículo y trayecto · Verás el precio exacto según la dirección antes de pagar',
+  ja:'1台あたりの片道料金です。ご指定の住所に基づく正確な料金をお支払い前に表示します。',
+  ko:'차량 1대당 편도 요금입니다. 결제 전에 입력한 주소에 따른 정확한 요금이 표시됩니다.'
 };
 
 export function areaMeta(path,lang){
   const {name}=areaRoutes[path].copy[lang];
-  return {title:name+' ↔ LAX '+areaLabels[lang].title+' | JasperLAX.com',description:name+' ↔ LAX · '+areaRate(path,lang)+' · '+fareNote[lang]};
+  return {title:name+' ↔ LAX '+areaLabels[lang].title+' · '+areaRate(path,lang)+' | JasperLAX',description:name+' ↔ LAX · '+areaRate(path,lang)+' · '+fareNote[lang]};
 }

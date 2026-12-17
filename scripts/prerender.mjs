@@ -31,6 +31,10 @@ for(const url of paths){
  if(locale.path==='/routes/san-diego-lax/') Object.assign(service,{name:meta.title.split(' | ')[0],description:meta.description,areaServed:['Los Angeles International Airport','Downtown San Diego']});
  const cityRoute = inlandTransferCopy[locale.path] ?? laTransferCopy[locale.path] ?? areaRoutes[locale.path];
  if(cityRoute) Object.assign(service,{name:meta.title.split(' | ')[0],description:meta.description,areaServed:['Los Angeles International Airport',cityRoute.city]});
+ if(areaRoutes[locale.path]){
+   service.offers={'@type':'Offer',url:siteOrigin+url,
+     priceSpecification:{'@type':'PriceSpecification',minPrice:areaRoutes[locale.path].fare,priceCurrency:'USD'}};
+ }
  service['@id']=siteOrigin+url+'#service';
  schema['@graph'].push({'@type':'WebPage','@id':siteOrigin+url+'#webpage',url:siteOrigin+url,name:meta.title,description:meta.description,inLanguage:locale.lang,isPartOf:{'@id':siteOrigin+'/#website'},about:{'@id':service['@id']},publisher:{'@id':siteOrigin+'/#organization'}});
  const hasRouteFaq = locale.path.startsWith('/routes/') && !areaRoutes[locale.path]

@@ -1,7 +1,7 @@
 {
-  "name": "JasperLAX.com Web 1.4.47",
-  "version": "1.4.47",
-  "release_date": "2026-12-15",
+  "name": "JasperLAX.com Web 1.4.48",
+  "version": "1.4.48",
+  "release_date": "2026-12-17",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
     "Confirmed vehicle pricing, optional services and cancellation/refund terms",
@@ -72,9 +72,10 @@
     "Advanced consent mode initializes GA4 and Ads with denied defaults and sends the three supplied entry-click conversions in every consent state; existing banner, links and page content preserved.",
     "Add the LAX departure guide, clarify child-seat offers, compare Disneyland transportation with dated sources and cover Anaheim residential pickups in five languages.",
     "Four new regional LAX transfer routes in five languages with address-based starting fares and directional inquiries. 223 indexable pages.",
-    "Updated San Diego and Anaheim landing page headings, titles and introductions, plus commercial insurance wording in all five languages."
+    "Updated San Diego and Anaheim landing page headings, titles and introductions, plus commercial insurance wording in all five languages.",
+    "Localized one-way per-vehicle starting rates in four regional titles, descriptions and structured minimum prices, with exact address-based pricing before payment."
   ],
-  "revision": 35,
+  "revision": 36,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",
