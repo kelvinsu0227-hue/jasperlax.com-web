@@ -111,14 +111,16 @@ for (const route of paths) {
     assert.deepEqual(service.areaServed,['Los Angeles International Airport',inlandRoute.city],`${route}: service endpoints`);
   }
   const faq=graph['@graph'].find(item=>item['@type']==='FAQPage');
+  const localFaq=/^\/routes\/(los-angeles|orange-county|san-bernardino|anaheim|long-beach|san-diego|ontario)-lax\/$/.test(path);
+  if(localFaq)assert.ok(faq && faq.mainEntity.length>=3&&faq.mainEntity.length<=5,route+' route questions');
   if(faq){
-    assert.equal(faq.mainEntity.length, path==='/lax-pickup-guide/'?guideQuestions.length+airportSeo[lang].faqs.length:path==='/tour-charter/'?charterSeo[lang].faqs.length:path==='/routes/rancho-cucamonga-lax/'?ranchoSeo[lang].faqs.length:questions.length, `${route}: visible FAQ count`);
+    if(!localFaq)assert.equal(faq.mainEntity.length, path==='/lax-pickup-guide/'?guideQuestions.length+airportSeo[lang].faqs.length:path==='/tour-charter/'?charterSeo[lang].faqs.length:path==='/routes/rancho-cucamonga-lax/'?ranchoSeo[lang].faqs.length:questions.length, `${route}: visible FAQ count`);
     for(const item of faq.mainEntity){
       const escape=text=>text.replaceAll('&','&amp;').replaceAll("'",'&#x27;').replaceAll('"','&quot;');
       const visible=html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').replace(/<[^>]+>/g,'');
       assert.ok(visible.includes(escape(item.name))&&visible.includes(escape(item.acceptedAnswer.text)), `${route}: schema matches visible translated Q&A`);
     }
-    if(!['/tour-charter/','/routes/rancho-cucamonga-lax/'].includes(path)) assert.ok(faq.mainEntity.some(item=>item.acceptedAnswer.text.includes('$15')),`${route}: JasperLAX waiting fee`);
+    if(!localFaq&&!['/tour-charter/','/routes/rancho-cucamonga-lax/'].includes(path)) assert.ok(faq.mainEntity.some(item=>item.acceptedAnswer.text.includes('$15')),`${route}: JasperLAX waiting fee`);
     assert.ok(!faq.mainEntity.some(item=>item.acceptedAnswer.text.includes('$25')),`${route}: no inherited Jasperlimo fee`);
   }
   assert.ok(!html.includes('This preview does not collect reservations') && !html.includes('before the booking service launches'), `${route}: no obsolete preview privacy notice`);
@@ -176,7 +178,7 @@ for (const route of paths) {
     if (path === pasadenaRoutePath) {
       assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/iframe"'), `${route}: previously available booking form preserved`);
     } else {
-      assert.ok(!graph['@graph'].some(item => item['@type'] === 'FAQPage'), `${route}: no FAQ markup without visible FAQ`);
+      if(!localFaq)assert.ok(!graph['@graph'].some(item => item['@type'] === 'FAQPage'), `${route}: no FAQ markup without visible FAQ`);
     }
   }
   if (path === losAngelesRoutePath || path === '/routes/') {

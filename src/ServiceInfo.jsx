@@ -1,3 +1,4 @@
+import {RouteContext} from './route-content.js';
 import {cv} from './conversion-copy.js';
 import {BookingSteps,BufferTable} from './ConversionUI.jsx';
 import React, {useContext} from 'react';
@@ -7,9 +8,17 @@ import {faqGroups} from './faq.js';
 import {feeCopy} from './fee-copy.js';
 
 const contactUrl='https://wa.me/16267042786';
+const extras={
+ en:'Meet & Greet $30 · Child seat $30 unless waived · Optional gratuity',
+ zh:'举牌接机 $30 · 儿童座椅 $30（优惠减免除外）· 小费自愿',
+ es:'Recepción con cartel $30 · Silla infantil $30 salvo exención · Propina opcional',
+ ja:'出迎え $30・チャイルドシート $30（免除対象を除く）・チップ任意',
+ ko:'피켓 마중 $30 · 카시트 $30 (면제 시 제외) · 팁 선택'
+};
 export function FeeSummary(){
+ const notes=useContext(RouteContext);
  const lang=useContext(LanguageContext);const f=feeCopy[lang]||feeCopy.en;
- return <aside className="fee-summary"><h3>{f.title}</h3><p>{cv("fare",lang)}</p><a className="text-link" href={localePath('/policies/',lang)}>{f.qCancel} →</a></aside>;
+ return <aside className="fee-summary"><h3>{f.title}</h3><p>{notes?extras[lang]:cv("fare",lang)}</p><a className="text-link" href={localePath('/policies/',lang)}>{f.qCancel} →</a></aside>;
 }
 export function BookingTip(){
  const lang=useContext(LanguageContext);const c=serviceCopy[lang]||serviceCopy.en;

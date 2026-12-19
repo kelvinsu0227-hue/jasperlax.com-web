@@ -1,3 +1,4 @@
+import {answerForRoute,routeKey} from './route-content.js';
 import AreaTransfer from './AreaTransfer.jsx';
 import {areaRoutes,areaLabels,areaMeta} from './area-routes.js';
 import DropOffGuide,{dropOffPath,dropOffMetadata} from './DropOffGuide.jsx';
@@ -45,7 +46,7 @@ import {faqGroups} from './faq.js';
 export {questions,guideQuestions} from './faq.js';
 import { LanguageContext, PagePathContext, languages, parseLocale, localePath, translate, translateTree } from './i18n.jsx';
 import React, { useContext, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ArrowRight, House, Gift, MapPin, CalendarBlank, WhatsappLogo, List, X, CaretLeft, CaretRight, Plus, Minus, CaretDown } from '@phosphor-icons/react';
+import { ArrowUpRight, ArrowRight, House, Gift, CalendarBlank, WhatsappLogo, List, X, CaretLeft, CaretRight, Plus, Minus, CaretDown } from '@phosphor-icons/react';
 export const config = {
   whatsapp: '16267042786',
   lineUrl: 'https://line.me/ti/p/KE2kEevLtY',
@@ -175,6 +176,7 @@ function RouteList({home=false}) {
 }
 function CityLinks({region,includeInland=false}) {
  const lang=useContext(LanguageContext);
+ const showRates=useContext(PagePathContext)==='/routes/';
  const links=cityRoutes.filter(([slug,,parent])=>region?parent===region:slug!=='anaheim-lax')
   .map(([slug,name])=>[`/routes/${slug}/`,slug==='anaheim-lax'?disneyTransfer[lang].nav:name])
   .filter(([path]) => !laTransferCopy[path]);
@@ -184,13 +186,14 @@ function CityLinks({region,includeInland=false}) {
  if (includeInland || `/routes/${region}/` === inlandCountyPath) {
   links.push(...inlandCityPaths.map(path=>[path,inlandTransferCopy[path].copy[lang].city]));
  }
- return translateTree(<nav className="city-links" aria-label="City airport transfers">{links.map(([href,name])=><a className="text-link" key={href} href={href}>{name} ↔ LAX · {translate("From ",lang)}${pageFare(href)} →</a>)}</nav>,lang);
+ return translateTree(<nav className="city-links" aria-label="City airport transfers">{links.map(([href,name])=><a className="text-link" key={href} href={href}>{name} ↔ LAX{showRates&&<> · {translate('From ',lang)}${pageFare(href)}</>} →</a>)}</nav>,lang);
 }
 function Faq({guide=false,compact=false,collapsed=false}) {
   const lang=useContext(LanguageContext);
   const [activeCategory,setActiveCategory]=useState("booking-vehicle");
+  const page=useContext(PagePathContext);
   const groups=guide?faqGroups.slice(0,2):faqGroups;
-  const list=group=><div className="faq-list">{group.items.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true" className="faq-mark"><Plus size={16} className="faq-plus"/><Minus size={16} className="faq-minus"/></span></summary><p>{a}</p></details>)}</div>;
+  const list=group=><div className="faq-list">{group.items.map(([q,a])=><details key={q}><summary>{q}<span aria-hidden="true" className="faq-mark"><Plus size={16} className="faq-plus"/><Minus size={16} className="faq-minus"/></span></summary><p>{answerForRoute(page,lang,q,a)}</p></details>)}</div>;
   if(collapsed) return translateTree(<div className="faq-groups faq-collapsed">{groups.map(group=><details className="faq-category" name="route-faq-category" key={group.id}><summary><span>{group.title}</span><span className="faq-category-count">{group.items.length}</span><CaretDown size={20}/></summary>{list(group)}</details>)}</div>,lang);
   if(compact){
     const categories=[groups[2],groups[0],groups[1]];
@@ -250,7 +253,7 @@ function Home({
 }
 function RouteBooking({route}) {
   const lang=useContext(LanguageContext);
-  return translateTree(<section className="route-booking" id="book-ride" aria-labelledby="route-booking-title"><div className="route-booking-heading"><h2 id="route-booking-title">Book your ride</h2><p><span>From </span><strong>${route[2]}</strong><span className="booking-price-note">Final quote confirmed before booking.</span></p><BookingTip/><FeeSummary/></div>{config.bookingEmbedUrl ? <MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} title="JasperLAX online booking" allow="payment"/></MobileBooking> : <div className="booking-pending"><CalendarBlank size={32} weight="light" aria-hidden="true"/><h3>Online booking is coming soon.</h3><p>Our booking form will appear here. For now, contact JasperLAX to plan your trip.</p><a data-cta="whatsapp" className="primary" href={wa(`Hi JasperLAX, I'd like to ask about a Toyota Sienna transfer between ${route[1]} and LAX.`)} {...ext}><WhatsappLogo size={22}/>Chat on WhatsApp</a></div>}</section>,lang);
+  return translateTree(<section className="route-booking" id="book-ride" aria-labelledby="route-booking-title"><div className="route-booking-heading"><h2 id="route-booking-title">{bookLabel(lang,route[2])}</h2>{!routeKey(`/routes/${route[0]}/`)&&<BookingTip/>}<FeeSummary/></div>{config.bookingEmbedUrl ? <MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} loading="lazy" title="JasperLAX online booking" allow="payment"/></MobileBooking> : <div className="booking-pending"><CalendarBlank size={32} weight="light" aria-hidden="true"/><h3>Online booking is coming soon.</h3><p>Our booking form will appear here. For now, contact JasperLAX to plan your trip.</p><a data-cta="whatsapp" className="primary" href={wa(`Hi JasperLAX, I'd like to ask about a Toyota Sienna transfer between ${route[1]} and LAX.`)} {...ext}><WhatsappLogo size={22}/>Chat on WhatsApp</a></div>}</section>,lang);
 }
 function Page({
   path,
@@ -262,7 +265,7 @@ function Page({
   if (lang === 'en' && inlandGuides[path]) return <InlandGuide path={path}/>;
   if(path === disneylandGuidePath) return <DisneylandGuide/>;
   if(areaRoutes[path]) return <AreaTransfer path={path}>
-    <MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} title="JasperLAX online booking" allow="payment"/></MobileBooking>
+    <MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} loading="lazy" title="JasperLAX online booking" allow="payment"/></MobileBooking>
   </AreaTransfer>;
   if(path === dropOffPath) return <DropOffGuide/>;
   if(path === familyGuidePath) return <FamilyGuide/>;
@@ -274,7 +277,7 @@ function Page({
     {path === pasadenaRoutePath ? translateTree(<>
       <section className="route-booking" id="book-ride">
         <div className="route-booking-heading"><h2>{cv('bookTitle',lang)}</h2><BookingTip/><FeeSummary/></div>
-        <MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl}
+        <MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} loading="lazy"
           title="JasperLAX online booking" allow="payment"/></MobileBooking>
       </section>
       <section className="inner-section"><h2>Questions before your ride?</h2><Faq collapsed/></section>
@@ -289,7 +292,7 @@ function Page({
     <RoutePlanning route={r} onBook={onBook} Book={Book} contactUrl={wa("Hi JasperLAX, I'd like to ask about a Toyota Sienna transfer between Riverside and LAX.")}/>
     {translateTree(<>
       <section className="inner-section"><h2>Questions before your ride?</h2><Faq collapsed/></section>
-      <section className="inner-section"><h2>Other service areas.</h2><RouteList/></section>
+
     </>,lang)}
   </InlandTransfer>;
   if(Object.values(sanDiegoGuidePaths).includes(path)) return <SanDiegoGuide path={path}/>;
@@ -298,12 +301,12 @@ function Page({
   if(path==='/about/'||path==='/contact/') return <AboutContact contact={path==='/contact/'}/>;
   if(city){
    const [slug,name,parent,notes]=city;const region=routes.find(r=>r[0]===parent);const c=serviceCopy[lang];
-   return translateTree(<main className="inner-page city-route-page" data-irvine-route={slug === 'irvine-lax' ? "" : undefined}><div className="breadcrumb"><a href="/">Home</a> / <a href="/routes/">Routes</a> / {name}</div><span className="eyebrow">PRIVATE TOYOTA SIENNA TRANSFERS</span>{slug==='anaheim-lax'?<><DisneylandTransferHero/><DisneylandTransferPlanning/></>:<><RouteHero path={path}/>{quoteLanguages.has(lang)&&<CityQuote city={name}/>}</>}<section className="route-booking" id="book-ride"><div className="route-booking-heading"><h2>{cv('bookTitle',lang)}</h2><p>{notes[['en','zh','es','ja','ko'].indexOf(lang)]}</p><BookingTip/><FeeSummary/></div><MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} title="JasperLAX online booking" allow="payment"/></MobileBooking></section>{slug!=='anaheim-lax'&&<CityPlanning city={city}/>}{slug==='irvine-lax'&&<FlightTiming/>}<section className="inner-section"><LuggageCheck quoteUrl={quoteLanguages.has(lang)?transferQuoteUrl(lang,name):undefined}/><p>{c.areaText}</p><Link href={`/routes/${parent}/`}>{region[1]} ↔ LAX</Link><Link href="/lax-pickup-guide/">{c.guide}</Link>{slug === 'anaheim-lax' && <><Link href={disneylandGuidePath}>{airportGuideCopy[lang].disneyTitle}</Link><DisneylandTripLinks/></>}</section><section className="inner-section"><h2>Questions before your ride?</h2><Faq collapsed/></section><section className="inner-section"><h2>Other service areas.</h2><RouteList/><CityLinks/></section></main>,lang);
+   return translateTree(<main className="inner-page city-route-page" data-irvine-route={slug === 'irvine-lax' ? "" : undefined}><div className="breadcrumb"><a href="/">Home</a> / <a href="/routes/">Routes</a> / {name}</div><span className="eyebrow">PRIVATE TOYOTA SIENNA TRANSFERS</span>{slug==='anaheim-lax'?<><DisneylandTransferHero/><DisneylandTransferPlanning/></>:<><RouteHero path={path}/>{quoteLanguages.has(lang)&&<CityQuote city={name}/>}</>}<section className="route-booking" id="book-ride"><div className="route-booking-heading"><h2>{cv('bookTitle',lang)}</h2><p>{notes[['en','zh','es','ja','ko'].indexOf(lang)]}</p>{slug!=='anaheim-lax'&&<BookingTip/>}<FeeSummary/></div><MobileBooking><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} loading="lazy" title="JasperLAX online booking" allow="payment"/></MobileBooking></section>{slug!=='anaheim-lax'&&<CityPlanning city={city}/>}{slug==='irvine-lax'&&<FlightTiming/>}<section className="inner-section"><LuggageCheck quoteUrl={quoteLanguages.has(lang)?transferQuoteUrl(lang,name):undefined}/>{slug!=='anaheim-lax'&&<p>{c.areaText}</p>}<Link href={`/routes/${parent}/`}>{region[1]} ↔ LAX</Link><Link href="/lax-pickup-guide/">{c.guide}</Link>{slug === 'anaheim-lax' && <><Link href={disneylandGuidePath}>{airportGuideCopy[lang].disneyTitle}</Link><DisneylandTripLinks/></>}</section>{!routeKey(path)&&<section className="inner-section"><h2>Questions before your ride?</h2><Faq collapsed/></section>}<CityLinks region={parent}/></main>,lang);
   }
   if (path === '/privacy/' || path === '/policies/') return <ServiceInformation privacy={path === '/privacy/'}/>;
   if (path === '/my-booking/') return translateTree(<main className="inner-page my-booking-page"><div className="breadcrumb"><a href="/">Home</a> / My Booking</div><h1>My Booking</h1><p className="lead">Sign in to Moovs to view your reservations.</p><section className="my-booking-card"><h2>Already booked?</h2><ol><li>Open the Moovs customer portal below.</li><li>If you see a booking form, select Login. Use the phone number or email address from your reservation and enter the verification code.</li><li>Once signed in, select Orders from the account menu to view your bookings.</li></ol><a className="primary" href={config.customerPortalUrl} {...ext}>Open Moovs · My bookings<ArrowUpRight size={20}/></a><p className="muted">Moovs redirects guests to its booking form before login. Your reservations are available after you sign in.</p></section><section className="inner-section"><h2>Need help finding your booking?</h2><p>You can also use the reservation link in your confirmation email, or contact our team.</p><a data-cta="whatsapp" className="quote-secondary action-button" href={wa()} {...ext}>Chat with us on WhatsApp</a></section></main>,lang);
   if (path === '/book/') return translateTree(<main className="inner-page booking-page conversion-booking"><div className="booking-page-heading"><h1>{cv('bookTitle',lang)}</h1><Link href="/">Back to home</Link></div><p className="booking-reassurance">{cv('cancel',lang)}</p><MobileBooking id="transfer-booking-form"><iframe className="moovs-booking-frame" src={config.bookingEmbedUrl} title="JasperLAX online booking" allow="payment"/></MobileBooking><BookingSteps/><FeeSummary/>{quoteLanguages.has(lang)&&<BeforeBookingQuote/>}<p>{cv('questions',lang)}</p></main>,lang);
-  if (r || path === '/routes/') return translateTree(<main className="inner-page"><div className="breadcrumb"><a href="/">Home</a> / <a href="/routes/">Routes</a>{r && ` / ${r[1]}`}</div><>{r?<RouteHero path={path} quoteUrl={wa(`Hi JasperLAX, I'd like to ask about a Toyota Sienna transfer between ${r[1]} and LAX.`)}/>:<><h1>Find your route.</h1><p className="lead">Airport rides to and from LAX across five Southern California counties.</p></>}</>{r ? <RouteBooking route={r}/> : <div className="inline-book"><Book onBook={onBook} /><span>Starting rates. Final quote depends on your trip.</span></div>}{r ? <><RoutePlanning route={r} onBook={onBook} Book={Book} contactUrl={wa(`Hi JasperLAX, I'd like to ask about a Toyota Sienna transfer between ${r[1]} and LAX.`)}/><CityLinks region={r[0]}/></> : <><RouteList/><CityLinks includeInland/></>}
+  if (r || path === '/routes/') return translateTree(<main className="inner-page"><div className="breadcrumb"><a href="/">Home</a> / <a href="/routes/">Routes</a>{r && ` / ${r[1]}`}</div><>{r?<RouteHero path={path} quoteUrl={wa(`Hi JasperLAX, I'd like to ask about a Toyota Sienna transfer between ${r[1]} and LAX.`)}/>:<><h1>Find your route.</h1><p className="lead">Airport rides to and from LAX across five Southern California counties.</p></>}</>{r ? <RouteBooking route={r}/> : <div className="inline-book"><Book onBook={onBook} /><span>Starting rates. Final quote depends on your trip.</span></div>}{r ? <>{!routeKey(path)&&<RoutePlanning route={r} onBook={onBook} Book={Book} contactUrl={wa(`Hi JasperLAX, I'd like to ask about a Toyota Sienna transfer between ${r[1]} and LAX.`)}/>}<CityLinks region={r[0]}/></> : <><RouteList/><CityLinks includeInland/></>}
     {lang === 'en' && path === '/routes/orange-county-lax/' && <section className="inner-section">
       <h2>Choose your Orange County pickup or drop-off</h2>
       <div className="city-planning-grid">
@@ -339,7 +342,7 @@ function Page({
       <h2>Getting between Rancho Cucamonga and LAX</h2>
       <p>Check our <a href={ranchoCucamongaPath}>private Rancho Cucamonga–LAX transfer</a> for a door-to-door ride. If you’re comparing options, our <a href={ranchoGuidePath}>Rancho Cucamonga to LAX guide</a> covers Metrolink and FlyAway, rideshare, and when a private car makes sense.</p>
     </section>}
-    <section className="inner-section"><h2>Questions before your ride?</h2><Faq collapsed={!!r}/></section>{r && <section className="inner-section"><h2>Other service areas.</h2><RouteList /></section>}</main>, lang);
+    {!routeKey(path)&&<section className="inner-section"><h2>Questions before your ride?</h2><Faq collapsed={!!r}/></section>}</main>, lang);
   if (path === '/toyota-sienna/') return translateTree(<main className="inner-page"><div className="breadcrumb"><a href="/">Home</a> / Our Sienna</div><h1>Meet your Sienna.</h1><p className="lead">Up to 6 passengers. Luggage: 2–3 passengers fit 6–8 bags; 4–6 passengers fit 4–6 bags. Traveling heavy? Text us a photo of your bags. Its spacious, flexible interior suits most travel needs.</p><p className="muted">Professional chauffeurs. Professional service.</p><Gallery /><LuggageExamples/><LuggageCheck/><section className="inner-section"><h2>Your trip, your details.</h2><p>Passenger and luggage requirements depend on vehicle configuration. Contact JasperLAX to confirm that your group and bags can be accommodated before booking.</p><Book onBook={onBook} /></section><Upgrade /></main>, lang);
   if (path === '/lax-pickup-guide/') return <AirportGuide onBook={onBook} Book={Book} faq={<Faq guide/>}/>;
   if (path === '/faq/') return translateTree(<main className="inner-page"><div className="breadcrumb"><a href="/">Home</a> / Q&A</div><h1>Questions before your ride?</h1><p className="lead">Clear answers about your vehicle, service areas, and booking.</p><Faq full /><section className="inner-section"><h2>Still have a question?</h2><a data-cta="whatsapp" className="quote-secondary action-button" href={wa()} {...ext}>Chat with us on WhatsApp</a></section></main>, lang);
@@ -407,7 +410,7 @@ function Footer({path}) {
   const lang = useContext(LanguageContext);
   const city=cityRoutes.find(([slug])=>path===`/routes/${slug}/`);
   const contact=quoteLanguages.has(lang)&&(city||path==='/'||path==='/book/')?transferQuoteUrl(lang,city?.[1]):wa();
-  return translateTree(<footer className="footer section"><div><a className="wordmark" href="/" aria-label="JasperLAX.com">Jasper<span className="wordmark-lax">LAX</span>.com</a><p>Private Toyota Sienna airport transfers<br />to and from LAX in Los Angeles, Orange County,<br />San Bernardino, Riverside and Ventura.</p><address className="footer-address">San Marino, CA</address><div className="footer-contact"><div className="footer-channels"><a href="sms:+16267042786">Text</a><span>/</span><a data-cta="whatsapp" href={contact} {...ext}>WhatsApp</a><span>/</span>{config.lineUrl ? <a href={config.lineUrl} {...ext}>LINE</a> : <span title={translate("LINE link coming soon",lang)}>LINE</span>}</div><a className="footer-whatsapp" href="sms:+16267042786">+1 (626) 704-2786</a></div></div><div className="footer-group"><h3>Explore</h3><a data-cta="book" href="/book/">{areaRoutes[path]?areaLabels[lang].book:'Book your ride'}</a><a href="/routes/">Routes</a><a href="/tour-charter/">{tourCopy[lang].nav}</a><a href="/toyota-sienna/">Our Sienna</a><a href="/lax-pickup-guide/">LAX pickup guide</a></div><div className="footer-group"><h3>Support</h3><a href="/faq/">Q&A</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/policies/">Policies</a><a href="/privacy/">Privacy</a></div><div className="footer-affiliations"><CompanyWebsites /><TourismMembership /></div><LanguageLinks path={path} fallbackPath={inlandGuides[path]?.route}/></footer>, lang);
+  return translateTree(<footer className="footer section"><div><a className="wordmark" href="/" aria-label="JasperLAX.com">Jasper<span className="wordmark-lax">LAX</span>.com</a><p>Private Toyota Sienna airport transfers<br />to and from LAX in Los Angeles, Orange County,<br />San Bernardino, Riverside and Ventura.</p><address className="footer-address">San Marino, CA</address><div className="footer-contact"><div className="footer-channels"><a href="sms:+16267042786">Text</a><span>/</span><a data-cta="whatsapp" href={contact} {...ext}>WhatsApp</a><span>/</span>{config.lineUrl ? <a href={config.lineUrl} {...ext}>LINE</a> : <span title={translate("LINE link coming soon",lang)}>LINE</span>}</div><a className="footer-whatsapp" href="sms:+16267042786">+1 (626) 704-2786</a></div></div><div className="footer-group"><h3>Explore</h3><a data-cta="book" href="/book/">{routeInfo(path)||areaRoutes[path]?bookLabel(lang,pageFare(path)):'Book your ride'}</a><a href="/routes/">Routes</a><a href="/tour-charter/">{tourCopy[lang].nav}</a><a href="/toyota-sienna/">Our Sienna</a><a href="/lax-pickup-guide/">LAX pickup guide</a></div><div className="footer-group"><h3>Support</h3><a href="/faq/">Q&A</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/policies/">Policies</a><a href="/privacy/">Privacy</a></div><div className="footer-affiliations"><CompanyWebsites /><TourismMembership /></div><LanguageLinks path={path} fallbackPath={inlandGuides[path]?.route}/></footer>, lang);
 }
 export function App({
   initialPath

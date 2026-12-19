@@ -1,14 +1,23 @@
 import React from "react";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App.jsx";
 import "./styles.css";
 import "./apple-design.css";
 
-createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+import {RouteContext,routeKey,unpack} from './route-content.js';
+const pages=import.meta.glob('./route-notes/*.js');
+const current=parseLocale(location.pathname.replace(/\/?$/, '/'));
+const key=routeKey(current.path);
+function mount(notes){
+ const root=document.getElementById('root');
+ const tree=(
+   <React.StrictMode><RouteContext.Provider value={notes}><App /></RouteContext.Provider></React.StrictMode>
+ );
+ if(root.hasChildNodes())hydrateRoot(root,tree);
+ else createRoot(root).render(tree);
+}
+if(key) pages['./route-notes/'+key+'.js']().then(module=>mount(unpack(module.default[current.lang]))).catch(()=>mount(null));
+else mount(null);
 
 // Separate consent UI avoids changing the prerendered application markup.
 import AnalyticsConsent from './AnalyticsConsent.jsx';

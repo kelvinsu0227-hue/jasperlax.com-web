@@ -1,7 +1,7 @@
 {
-  "name": "JasperLAX.com Web 1.4.48",
-  "version": "1.4.48",
-  "release_date": "2026-12-17",
+  "name": "JasperLAX.com Web 1.4.49",
+  "version": "1.4.49",
+  "release_date": "2026-12-19",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
     "Confirmed vehicle pricing, optional services and cancellation/refund terms",
@@ -73,9 +73,10 @@
     "Add the LAX departure guide, clarify child-seat offers, compare Disneyland transportation with dated sources and cover Anaheim residential pickups in five languages.",
     "Four new regional LAX transfer routes in five languages with address-based starting fares and directional inquiries. 223 indexable pages.",
     "Updated San Diego and Anaheim landing page headings, titles and introductions, plus commercial insurance wording in all five languages.",
-    "Localized one-way per-vehicle starting rates in four regional titles, descriptions and structured minimum prices, with exact address-based pricing before payment."
+    "Localized one-way per-vehicle starting rates in four regional titles, descriptions and structured minimum prices, with exact address-based pricing before payment.",
+    "Unify route starting fares and two-way booking information in five languages, expand local travel guidance, add Sienna reference images and use navy route inquiry and LINE buttons."
   ],
-  "revision": 36,
+  "revision": 37,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",

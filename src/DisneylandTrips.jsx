@@ -55,15 +55,14 @@ export default function DisneylandTrip({path}) {
   return <main className="inner-page airport-guide travel-article">
     <div className="breadcrumb"><a href={localePath('/',lang)}>{translate('Home',lang)}</a> / <a href={localePath(anaheimRoute,lang)}>Disneyland</a></div>
     <article aria-labelledby="disneyland-trip-title">
-      <>{product?<RouteHero id="disneyland-trip-title" path={path}/>:<><h1 id="disneyland-trip-title"><HeadingPlaces text={title}/></h1><p className="lead">{intro}</p></>}</>
-      {product && <p className="fee-summary"><strong>{snaSeatOffer}</strong> {seatRequest}</p>}
-      {product && <>
+      <>{product?<RouteHero id="disneyland-trip-title" path={path}>
         <p className="disney-quote-label" id="sna-quote-label">{translate('Request a quote',lang)}</p>
         <nav className="disney-direction-actions sna-quote-actions" aria-labelledby="sna-quote-label">
           <a className="quote-secondary" data-cta="whatsapp" href={quote(arrival)}><WhatsappLogo size={22} aria-hidden="true"/>{inbound}</a>
           <a className="quote-secondary" data-cta="whatsapp" href={quote(departure)}><WhatsappLogo size={22} aria-hidden="true"/>{outbound}</a>
         </nav>
-      </>}
+      </RouteHero>:<><h1 id="disneyland-trip-title"><HeadingPlaces text={title}/></h1><p className="lead">{intro}</p></>}</>
+      {product && <p className="fee-summary"><strong>{snaSeatOffer}</strong> {seatRequest}</p>}
       {sections.map(([heading,body],index) => <section className="guide-section" aria-labelledby={`disneyland-trip-${index}`} key={heading}>
         <h2 id={`disneyland-trip-${index}`}>{heading}</h2>
         <p>{body}</p>

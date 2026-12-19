@@ -6,7 +6,7 @@ import {laTransferCopy,pasadenaRoutePath} from '../src/la-city-routes.js';
 import {robotsMeta,robotsFile,siteOrigin} from './seo-policy.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
-import {render,paths,metadata,languages,parseLocale,localePath,questions,guideQuestions,translate} from '../dist/ssr/entry-server.js';
+import {routeNotes,answerForRoute,render,paths,metadata,languages,parseLocale,localePath,questions,guideQuestions,translate} from '../dist/ssr/entry-server.js';
 const profile='production';
 const root=path.resolve('dist/client');
 const publicPaths=new Set(paths);
@@ -37,10 +37,12 @@ for(const url of paths){
  }
  service['@id']=siteOrigin+url+'#service';
  schema['@graph'].push({'@type':'WebPage','@id':siteOrigin+url+'#webpage',url:siteOrigin+url,name:meta.title,description:meta.description,inLanguage:locale.lang,isPartOf:{'@id':siteOrigin+'/#website'},about:{'@id':service['@id']},publisher:{'@id':siteOrigin+'/#organization'}});
- const hasRouteFaq = locale.path.startsWith('/routes/') && !areaRoutes[locale.path]
+ const notes=routeNotes(url);
+ if(notes)schema['@graph'].push({'@type':'FAQPage',mainEntity:notes.faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))});
+ const hasRouteFaq = !notes && locale.path.startsWith('/routes/') && !areaRoutes[locale.path]
   && !['/routes/sna-disneyland/','/routes/san-diego-lax/',...inlandCityPaths].includes(locale.path)
   && (!laTransferCopy[locale.path] || locale.path === pasadenaRoutePath);
- if(locale.path==='/'||locale.path==='/faq/'||locale.path==='/lax-pickup-guide/'||hasRouteFaq) schema['@graph'].push({'@type':'FAQPage',mainEntity:(locale.path==='/lax-pickup-guide/'?guideQuestions:questions).map(([q,a])=>({'@type':'Question',name:translate(q,locale.lang),acceptedAnswer:{'@type':'Answer',text:translate(a,locale.lang)}}))});
+ if(locale.path==='/'||locale.path==='/faq/'||locale.path==='/lax-pickup-guide/'||hasRouteFaq) schema['@graph'].push({'@type':'FAQPage',mainEntity:(locale.path==='/lax-pickup-guide/'?guideQuestions:questions).map(([q,a])=>({'@type':'Question',name:translate(q,locale.lang),acceptedAnswer:{'@type':'Answer',text:translate(answerForRoute(locale.path,locale.lang,q,a),locale.lang)}}))});
 
  const extraFaq=locale.path==='/lax-pickup-guide/'?airportSeo[locale.lang].faqs:locale.path==='/tour-charter/'?charterSeo[locale.lang].faqs:locale.path==='/routes/rancho-cucamonga-lax/'?ranchoSeo[locale.lang].faqs:null;
  if(extraFaq){let faq=schema['@graph'].find(x=>x['@type']==='FAQPage');if(!faq){faq={'@type':'FAQPage',mainEntity:[]};schema['@graph'].push(faq)}faq.mainEntity.unshift(...extraFaq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}})));}
