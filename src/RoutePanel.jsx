@@ -1,3 +1,4 @@
+import {Overview,RegionalGuide} from './RegionalGuide.jsx';
 import {useContext} from 'react';
 import {RouteContext} from './route-content.js';
 import {LanguageContext,localePath} from './i18n.jsx';
@@ -18,9 +19,11 @@ export function RoutePhoto({name,index=0}){
  return <img className="ride-photo" src={'/assets/route-'+['exterior-3','interior-2','exterior-2','interior-1'][index]+'.webp'}
   alt={name+' · '+labels[lang][1+index]} width={index?580:880} height={index?326:495} loading={index?'lazy':'eager'}/>;
 }
-export function RoutePanel({name}){
+export function RoutePanel({name,quote,booking}){
  const lang=useContext(LanguageContext),t=labels[lang],n=useContext(RouteContext);
+ const regional=n?.guide && {guide:n.guide,lang,quote,booking:booking||localePath('/book/',lang)};
  return <div className="route-panel">
+  {regional&&<Overview {...regional}/>}
   {n&&<section className="route-local">
    <h2>{n.place}</h2>
    <div><p>{n.description}</p><p>{n.clock}</p></div>
@@ -30,6 +33,7 @@ export function RoutePanel({name}){
    <figcaption>{t[5]}</figcaption>
   </figure>
   {n&&<>
+   {regional&&<RegionalGuide {...regional}/>}
    {n.sections.length>0&&<div className="trip-chapters">{n.sections.map(([heading,a,b])=><section key={heading}><h3>{heading}</h3><p>{a}</p><p>{b}</p></section>)}</div>}
    <section className="route-answers"><h2>{t[6]}</h2>
     {n.faq.map(([q,a])=><details key={q} className="faq-category"><summary>{q}</summary><p>{a}</p></details>)}

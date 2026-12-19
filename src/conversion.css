@@ -128,3 +128,21 @@
  .route-panel h2{margin-bottom:18px}
  .route-panel .guide-jumps{flex-wrap:wrap}
 }
+
+/* Local pickup advice and travel time estimates */
+.regional-summary{background:#f3f7fc;color:#142b4a;display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;padding:20px 24px;border-radius:14px;font-size:16px;line-height:1.5}
+.regional-summary>div{display:grid;align-content:start;gap:6px}
+.regional-summary nav,.regional-guide nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+.regional-summary a,.regional-guide a{color:#004fcf;text-decoration:underline;text-underline-offset:4px;font-weight:550;display:inline-flex;align-items:center;min-height:40px}
+.regional-guide section{display:grid;grid-template-columns:1fr 1.65fr;gap:10px 6%;border-bottom:1px solid var(--rule);padding:32px 0;overflow-wrap:anywhere}
+.regional-guide h2{margin:0;text-wrap:balance}
+.regional-guide table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:16px;font-size:16px;text-align:left}
+.regional-guide :is(td,th){padding:10px;border-bottom:1px solid var(--rule)}
+.regional-guide tr>:last-child{text-align:right;width:43%}
+.regional-guide thead{background:#f3f7fc;color:#142b4a}
+.regional-guide tbody th{font-weight:500}
+@media(max-width:760px){
+ .regional-guide section,.regional-summary{grid-template-columns:minmax(0,1fr)}
+ .regional-guide section{padding:22px 0}
+ .regional-summary{padding:16px;gap:5px}
+}

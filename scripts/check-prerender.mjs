@@ -112,7 +112,9 @@ for (const route of paths) {
   }
   const faq=graph['@graph'].find(item=>item['@type']==='FAQPage');
   const localFaq=/^\/routes\/(los-angeles|orange-county|san-bernardino|anaheim|long-beach|san-diego|ontario)-lax\/$/.test(path);
-  if(localFaq)assert.ok(faq && faq.mainEntity.length>=3&&faq.mainEntity.length<=5,route+' route questions');
+  if(/^\/routes\/(los-angeles|orange-county|san-bernardino)-lax\/$/.test(path))
+    assert.equal(faq.mainEntity.length,path.includes('san-bernardino')?8:7,route+' regional questions');
+  else if(localFaq)assert.ok(faq && faq.mainEntity.length>=3&&faq.mainEntity.length<=5,route+' route questions');
   if(faq){
     if(!localFaq)assert.equal(faq.mainEntity.length, path==='/lax-pickup-guide/'?guideQuestions.length+airportSeo[lang].faqs.length:path==='/tour-charter/'?charterSeo[lang].faqs.length:path==='/routes/rancho-cucamonga-lax/'?ranchoSeo[lang].faqs.length:questions.length, `${route}: visible FAQ count`);
     for(const item of faq.mainEntity){

@@ -76,7 +76,22 @@ export function routeHeading(path,lang='en'){
  const pair=(path.includes('anaheim')||airport==='SNA')?airport+' ↔ '+city:city+' ↔ '+airport;
  return {en:pair+' Private Car Service',zh:pair+' 私人专车接送',es:'Traslado privado '+pair,ja:pair+' 貸切送迎',ko:pair+' 전용 차량'}[lang];
 }
-export function routeMeta(path,lang='en'){const info=routeInfo(path);if(!info)return;const [city,price]=info;const title=lang==='en' && path==='/routes/anaheim-lax/'?'LAX to Anaheim & Disneyland Car Service':path==='/routes/san-diego-lax/'?cv('sanDiegoHeading',lang):path==='/routes/anaheim-lax/'?cv('anaheimHeading',lang):routeHeading(path,lang);let full=title+` from $${price} | JasperLAX`;if(lang!=='en')full=title+` · $${price} | JasperLAX`;if(full.length>60 && !['/routes/anaheim-lax/','/routes/san-diego-lax/'].includes(path))full=full.replace(' | JasperLAX','');const airport=path.includes('sna-disneyland')?'SNA':'LAX';const descriptions={en:`Private ${city}–${airport} car service from $${price} per vehicle. Toyota Sienna for up to 6 — no shared rides. Parking & tolls included. Book online.`,zh:`${city} 往返 ${airport} 私人专车，每车 $${price} 起。Toyota Sienna 最多6人，整车独享不拼车。含停车费和过路费，在线预订。`,es:`${city}–${airport} desde $${price} por vehículo. Sienna privada hasta 6 pasajeros, sin compartir. Aparcamiento y peajes incluidos. Reserva online.`,ja:`${city} ⇄ ${airport} 貸切送迎、1台 $${price}〜。Sienna 最大6名、相乗りなし。駐車料金・通行料込み。オンライン予約。`,ko:`${city} ↔ ${airport} 차량당 $${price}부터. 최대 6명 Sienna 전용 이동, 합승 없음. 주차비·통행료 포함. 온라인 예약.`};return {title:full,description:descriptions[lang]};}
+export function routeMeta(path,lang='en'){const info=routeInfo(path);if(!info)return;const [city,price]=info;const title=lang==='en' && path==='/routes/anaheim-lax/'?'LAX to Anaheim & Disneyland Car Service':path==='/routes/san-diego-lax/'?cv('sanDiegoHeading',lang):path==='/routes/anaheim-lax/'?cv('anaheimHeading',lang):routeHeading(path,lang);let full=title+` from $${price} | JasperLAX`;if(lang!=='en')full=title+` · $${price} | JasperLAX`;if(full.length>60 && !['/routes/anaheim-lax/','/routes/san-diego-lax/'].includes(path))full=full.replace(' | JasperLAX','');const airport=path.includes('sna-disneyland')?'SNA':'LAX';const descriptions={en:`Private ${city}–${airport} car service from $${price} per vehicle. Toyota Sienna for up to 6 — no shared rides. Parking & tolls included. Book online.`,zh:`${city} 往返 ${airport} 私人专车，每车 $${price} 起。Toyota Sienna 最多6人，整车独享不拼车。含停车费和过路费，在线预订。`,es:`${city}–${airport} desde $${price} por vehículo. Sienna privada hasta 6 pasajeros, sin compartir. Aparcamiento y peajes incluidos. Reserva online.`,ja:`${city} ⇄ ${airport} 貸切送迎、1台 $${price}〜。Sienna 最大6名、相乗りなし。駐車料金・通行料込み。オンライン予約。`,ko:`${city} ↔ ${airport} 차량당 $${price}부터. 최대 6명 Sienna 전용 이동, 합승 없음. 주차비·통행료 포함. 온라인 예약.`};const regional={
+ 'Los Angeles':'Los Angeles to LAX private car from $99 per vehicle. Plan your hotel or Union Station pickup and book a Toyota Sienna online.',
+ 'San Bernardino':'San Bernardino to LAX from $129 per vehicle. Check pickup times for Redlands and the Inland Empire, then book your private Sienna.',
+ 'Orange County':'Orange County to LAX private car from $119 per vehicle. Check travel times from the coast or Irvine and book online or via WhatsApp.'
+};
+if(regional[city]){
+ const local={
+  en:regional[city],
+  zh:city+' 往返 LAX 私人接送，单程每车 $'+price+' 起。查看各区车程、上车地点和出发建议，在线预订或通过 WhatsApp 询价。',
+  es:'Traslado privado de '+city+' a LAX desde $'+price+' por vehículo. Consulta tiempos y puntos de recogida. Reserva en línea o pide precio por WhatsApp.',
+  ja:city+' と LAX 間の貸切送迎は片道1台 $'+price+'〜。地区別の所要時間や乗車場所を確認し、オンラインで予約できます。',
+  ko:city+' 지역과 LAX 간 전용 차량 편도 $'+price+'부터. 지역별 소요 시간과 탑승 장소를 확인하고 온라인으로 예약하세요.'
+ };
+ return {title:full,description:local[lang]};
+}
+return {title:full,description:descriptions[lang]};}
 export const faqConversion=[
  [['Is this a shared shuttle?','这是拼车吗？','¿Es un transporte compartido?','相乗り送迎ですか？','합승 셔틀인가요?'],['No. You get the whole vehicle — only your group rides, with no extra stops.','不是。整车由你的同行人员独享，不拼车、不绕路。','No. Todo el vehículo es para tu grupo, sin paradas ajenas.','いいえ。車両はお客様のグループ専用で、ほかのお客様のための立ち寄りはありません。','아니요. 차량 전체를 일행만 이용하며 다른 승객을 위한 경유는 없습니다.']],
  [['Is the price per person?','价格按人头计算吗？','¿El precio es por persona?','料金は1人あたりですか？','1인당 요금인가요?'],['No, it’s per vehicle. Up to 6 passengers pay the same vehicle fare.','不是，按整车收费。最多6人共享同一整车车费。','No, es por vehículo. Hasta 6 pasajeros comparten la misma tarifa.','いいえ、車両1台の料金です。最大6名まで同じ車両料金でご利用いただけます。','아니요, 차량당 요금입니다. 최대 6명이 같은 차량 요금으로 이용합니다.']],

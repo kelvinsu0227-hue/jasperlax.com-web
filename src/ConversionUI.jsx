@@ -1,3 +1,4 @@
+import {RouteContext} from './route-content.js';
 import {RoutePanel,RoutePhoto,CallRoute} from './RoutePanel.jsx';
 import React,{useContext} from 'react';
 import {CheckCircle,Airplane,Clock,ChatCircle,ArrowUpRight} from '@phosphor-icons/react';
@@ -14,8 +15,9 @@ function routeLead(path,lang,city){
 }
 export function RouteHero({id,path:explicit,children,quoteUrl,bookingHref,bookingProps={}}){const lang=useContext(LanguageContext),current=useContext(PagePathContext),path=explicit||current;const [city,price]=routeInfo(path);
  const name=routeHeading(path,lang);
+ const guide=useContext(RouteContext)?.guide;
  const directQuote=quoteUrl||(!children?transferQuoteUrl(lang,city):null);
- return <><section className="conversion-route-hero"><div className="ride-split"><div className="ride-copy"><span className="eyebrow">{({en:'PRIVATE CAR SERVICE · NO SHARED RIDES',zh:'私人专车 · 整车独享，不拼车',es:'COCHE PRIVADO · SIN COMPARTIR',ja:'貸切送迎 · 相乗りなし',ko:'전용 차량 · 합승 없음'})[lang]}</span><h1 id={id}>{routeHeading(path,lang)}</h1><p className="lead">{routeLead(path,lang,city)}</p><p className="conversion-fare"><small>{translate('From ',lang)}</small><strong>${price}</strong><span>{cv('priceNote',lang)}</span></p><p className="muted">{cv('exact',lang)}</p><div className="conversion-actions"><BookingAction href={bookingHref} {...bookingProps}/>{directQuote&&<a className="quote-secondary" data-cta="whatsapp" href={directQuote} target="_blank" rel="noopener noreferrer">{cv('whatsapp',lang)}</a>}<CallRoute/></div>{children}</div><RoutePhoto name={name}/></div><TrustStrip/></section><RoutePanel name={name}/></>}
+ return <><section className="conversion-route-hero"><div className="ride-split"><div className="ride-copy"><span className="eyebrow">{({en:'PRIVATE CAR SERVICE · NO SHARED RIDES',zh:'私人专车 · 整车独享，不拼车',es:'COCHE PRIVADO · SIN COMPARTIR',ja:'貸切送迎 · 相乗りなし',ko:'전용 차량 · 합승 없음'})[lang]}</span><h1 id={id}>{routeHeading(path,lang)}</h1><p className="lead">{guide?.lead || routeLead(path,lang,city)}</p><p className="conversion-fare"><small>{translate('From ',lang)}</small><strong>${price}</strong><span>{cv('priceNote',lang)}</span></p><p className="muted">{cv('exact',lang)}</p><div className="conversion-actions"><BookingAction href={bookingHref} {...bookingProps}/>{directQuote&&<a className="quote-secondary" data-cta="whatsapp" href={directQuote} target="_blank" rel="noopener noreferrer">{cv('whatsapp',lang)}</a>}<CallRoute/></div>{children}</div><RoutePhoto name={name}/></div><TrustStrip/></section><RoutePanel name={name} quote={directQuote} booking={bookingHref}/></>}
 export function PrivateComparison(){const lang=useContext(LanguageContext),i=['en','zh','es','ja','ko'].indexOf(lang);const rows=[
  [['Who rides with you','同行乘客','Quién viaja','乗車する人','탑승객'],['Only your group','只有你的同行人员','Solo tu grupo','ご同行の方のみ','우리 일행만'],['Other passengers','其他乘客','Otros pasajeros','ほかのお客様','다른 승객']],
  [['Stops','停靠','Paradas','停車','경유'],['Straight to your door','直达目的地','Directo a tu puerta','目的地へ直行','목적지 직행'],['Multiple drop-offs','多个下客点','Varias paradas','複数の降車場所','여러 하차 지점']],

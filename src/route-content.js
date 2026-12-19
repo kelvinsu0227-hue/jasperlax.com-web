@@ -14,5 +14,5 @@ export function answerForRoute(path,lang,q,a){
 }
 export function unpack(row){
  const [place,description,clock,...rest]=row;
- return {place,description,clock,sections:rest.filter(x=>x.length===3),faq:rest.filter(x=>x.length===2)};
+ return {place,description,clock,guide:rest.find(x=>x.region),sections:rest.filter(x=>x.length===3),faq:rest.filter(x=>x.length===2)};
 }
