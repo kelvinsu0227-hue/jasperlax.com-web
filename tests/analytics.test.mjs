@@ -104,3 +104,24 @@ test('all supported interactions carry safe language, path and placement with co
   x.fire({event:'phone_click',cta_location:'private@example.com'});assert.equal(Array.from(x.win.dataLayer.at(-1))[2].cta_location,'guide_inline');
  }
 });
+
+test('Santa Barbara route links produce the intended conversion commands in all locales',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {contactEntry}=await import('../src/contact-events.mjs');
+ for(const prefix of ['','/zh','/es','/ja','/ko']){
+  const path=prefix+'/routes/santa-barbara-lax/';
+  const html=readFileSync('dist/client'+path+'index.html','utf8');
+  const hero=html.split('class="ride-copy"')[1].split('class="conversion-trust"')[0];
+  const links=Array.from(hero.matchAll(/<a [^>]*href="([^"]+)"/g),m=>m[1]);
+  assert.notEqual(links[2],links[3]);
+  const x=environment();
+  x.win.location.pathname=path;
+  x.win.location.href='https://www.jasperlax.com'+path;
+  createAnalytics(x.win,x.doc);
+  for(const href of links)x.fire(contactEntry(href));
+  assert.deepEqual(commands(x).filter(c=>c[1]==='conversion').map(c=>c[2].send_to),[
+   'AW-17289660089/VisJCK_t6MkdELmNrbRA','AW-17289660089/hxwyCLjt4ckdELmNrbRA',
+   'AW-17289660089/9n4oCLXt4ckdELmNrbRA','AW-17289660089/9n4oCLXt4ckdELmNrbRA'
+  ],path);
+ }
+});

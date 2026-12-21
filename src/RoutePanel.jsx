@@ -24,7 +24,7 @@ export function RoutePanel({name,quote,booking}){
  const regional=n?.guide && {guide:n.guide,lang,quote,booking:booking||localePath('/book/',lang)};
  return <div className="route-panel">
   {regional&&<Overview {...regional}/>}
-  {n&&<section className="route-local">
+  {n?.place&&<section className="route-local">
    <h2>{n.place}</h2>
    <div><p>{n.description}</p><p>{n.clock}</p></div>
   </section>}

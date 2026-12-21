@@ -30,7 +30,7 @@ for (const route of paths) {
   if(parseLocale(route).path==='/') assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/new/info"'),`${route}: homepage full-portal compatibility candidate uses the shared Jasperlimo account`);
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const {path,lang}=parseLocale(route);
-  const approvedFare={'/routes/ventura-county-lax/':129,'/routes/san-fernando-valley-lax/':109,
+  const approvedFare={'/routes/santa-barbara-lax/':279,'/routes/ventura-county-lax/':129,'/routes/san-fernando-valley-lax/':109,
     '/routes/south-orange-county-lax/':139,'/routes/high-desert-lax/':249}[path];
   for(const item of graph['@graph']){
     if(!('offers' in item)) continue;
@@ -111,7 +111,7 @@ for (const route of paths) {
     assert.deepEqual(service.areaServed,['Los Angeles International Airport',inlandRoute.city],`${route}: service endpoints`);
   }
   const faq=graph['@graph'].find(item=>item['@type']==='FAQPage');
-  const localFaq=/^\/routes\/(los-angeles|orange-county|san-bernardino|anaheim|long-beach|san-diego|ontario)-lax\/$/.test(path);
+  const localFaq=/^\/routes\/(santa-barbara|los-angeles|orange-county|san-bernardino|anaheim|long-beach|san-diego|ontario)-lax\/$/.test(path);
   if(/^\/routes\/(los-angeles|orange-county|san-bernardino)-lax\/$/.test(path))
     assert.equal(faq.mainEntity.length,path.includes('san-bernardino')?8:7,route+' regional questions');
   else if(localFaq)assert.ok(faq && faq.mainEntity.length>=3&&faq.mainEntity.length<=5,route+' route questions');
@@ -192,9 +192,10 @@ for (const route of paths) {
     assert.ok(html.includes('class="moovs-booking-frame"'),`${route}: booking iframe present`);
     assert.ok(html.includes('src="https://customer.moovs.app/jasper-limousine-service/iframe"'),`${route}: exact user-provided Moovs account`);
     if(areaRoutes[path]){
+      const santaBarbara=path==='/routes/santa-barbara-lax/';
       const fare=areaRoutes[path].fare;
       const service=graph['@graph'].find(item=>item['@type']==='Service');
-      const rate=areaRate(path,lang);
+      const rate=santaBarbara&&lang==='en'?'from $279':areaRate(path,lang);
       assert.ok(html.match(/<title>(.*?)<\/title>/)[1].includes(rate),route+' title fare');
       assert.ok(html.match(/<meta name="description" content="([^"]+)"/)[1].includes(rate),route+' meta fare');
       assert.ok(service.description.includes(rate),route+' service fare');
@@ -203,7 +204,7 @@ for (const route of paths) {
       assert.ok(html.includes('class="primary compact"') && html.includes(bookLabel(lang,fare)),route+' booking label');
       assert.ok(html.includes('class="disney-transfer-price">'+areaRate(path,lang)+'</strong>'),route+' visible fare');
       assert.ok(html.includes(fareNote[lang]),route+' address-specific fare explanation');
-      assert.deepEqual([...new Set(html.match(/\$\d+/g))],['$'+fare],route+' consistent pricing');
+      assert.deepEqual([...new Set(html.match(/\$\d+/g))],santaBarbara?['$279','$30']:['$'+fare],route+' consistent pricing');
       for(const parent of ['/','/routes/']){
         const listing=readFileSync('dist/client'+localePath(parent,lang)+'index.html','utf8');
         const row=listing.split('class="route-row" href="'+route+'"')[1]?.split('</a>')[0];

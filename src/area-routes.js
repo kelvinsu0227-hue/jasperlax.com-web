@@ -3,7 +3,11 @@ function area(city, fare, stops, translations) {
   return {city, fare, stops, copy:Object.fromEntries(translations.map(([name, tip],i)=>[languages[i],{name,tip}]))};
 }
 
+export const santaBarbaraPath='/routes/santa-barbara-lax/';
 export const areaRoutes = {
+  [santaBarbaraPath]:area('Santa Barbara',279,'Downtown · Montecito · Goleta / UCSB · Carpinteria',[
+    ['Santa Barbara'],['圣巴巴拉'],['Santa Bárbara'],['サンタバーバラ'],['샌타바버라']
+  ]),
   '/routes/ventura-county-lax/':area('Ventura County',129,'Thousand Oaks · Ventura · Oxnard · Ojai',[
     ['Ventura County','Ventura is both a city and a county. For an Ojai resort, send the property name and the lobby or cottage entrance. For an Oxnard beach rental, include the street number and the closest vehicle entrance.'],
     ['文图拉县','Ventura 既是县名也是市名。住在 Ojai 度假村，请注明酒店名称，以及在大堂还是独栋客房入口上车。住在 Oxnard 海边民宿，请提供门牌号和车辆能到达的入口。'],
@@ -59,5 +63,17 @@ export const fareNote={
 
 export function areaMeta(path,lang){
   const {name}=areaRoutes[path].copy[lang];
+  if(path===santaBarbaraPath){
+    const rate=areaRate(path,lang);
+    const fare=areaRoutes[path].fare;
+    const description={
+      en:'Santa Barbara to LAX private car from $'+fare+' per vehicle. Your own Toyota Sienna for up to 6, parking & tolls included. Book online or WhatsApp.',
+      zh:'圣巴巴拉往返洛杉矶机场 LAX，单程每车 '+rate+'。Toyota Sienna 专车最多 6 人，含停车费和过路费。在线预订或通过 WhatsApp 询价。',
+      es:rate+' por vehículo de Santa Bárbara a LAX. Sienna privada para hasta 6, con estacionamiento y peajes. Reserva en línea o por WhatsApp.',
+      ja:'サンタバーバラと LAX 間の貸切送迎は片道1台 '+rate+'。6名まで乗車できるシエナで、駐車料金と通行料込み。オンライン予約または WhatsApp でお見積もり。',
+      ko:'샌타바버라와 LAX 간 전용 차량은 편도 한 대 '+rate+'. 최대 6명까지 이용 가능하며 주차료와 통행료가 포함됩니다. 온라인 예약 또는 WhatsApp 문의.'
+    };
+    return {title:lang==='en'?'Santa Barbara to LAX Private Car Service from $'+fare+' | JasperLAX':name+' ↔ LAX '+areaLabels[lang].title+' · '+rate+' | JasperLAX',description:description[lang]};
+  }
   return {title:name+' ↔ LAX '+areaLabels[lang].title+' · '+areaRate(path,lang)+' | JasperLAX',description:name+' ↔ LAX · '+areaRate(path,lang)+' · '+fareNote[lang]};
 }
