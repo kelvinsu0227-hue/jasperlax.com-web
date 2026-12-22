@@ -89,7 +89,10 @@ for (const route of paths) {
     const article=graph['@graph'].find(item=>item['@type']==='Article');
     assert.equal(article?.inLanguage,lang,`${route}: structured article language`);
     assert.ok(html.includes(`id="family-guide-title">${article.headline}</h1>`),`${route}: article/schema headline parity`);
-    assert.equal(article.headline==='LAX Airport Transfers with Kids',lang==='en',`${route}: no English headline fallback`);
+    assert.equal(article.headline==='LAX Car Service with Car Seats for Kids',lang==='en',`${route}: no English headline fallback`);
+    const breadcrumb=graph['@graph'].find(item=>item['@type']==='BreadcrumbList');
+    assert.equal(breadcrumb.itemListElement.at(-1).name,article.headline,`${route}: family breadcrumb`);
+    assert.ok(html.match(/<title>(.*?)<\/title>/)[1].includes({en:'Car Seats',zh:'儿童安全座椅',es:'sillas de auto',ja:'チャイルドシート',ko:'카시트'}[lang]),route);
     assert.match(html, /id="family-seat-title"[\s\S]+?<strong>[^<]*30[^<]*<\/strong>/, `${route}: published seat fee`);
     assert.ok(html.includes(`class="primary" href="${localePath('/contact/',lang)}"`),`${route}: existing contact page`);
   }

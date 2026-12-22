@@ -7,8 +7,8 @@ import {disneylandRoundTripSeatOffer,tripPaths} from './disneyland-trip-copy.js'
 export const familyGuidePath = '/guides/lax-airport-transfers-with-kids/';
 
 export function familyGuideMetadata(lang) {
-  const {title, description} = familyGuideCopy[lang];
-  return {title: `${title} | ${familyGuideCopy[lang].topic}`, description, articleTitle: title};
+  const {title, seoTitle, description} = familyGuideCopy[lang];
+  return {title: seoTitle, description, articleTitle: title, breadcrumbTitle: title};
 }
 
 export function FamilyGuideLink() {
