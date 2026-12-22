@@ -1,6 +1,6 @@
 {
-  "name": "JasperLAX.com Web 1.4.52",
-  "version": "1.4.52",
+  "name": "JasperLAX.com Web 1.4.53",
+  "version": "1.4.53",
   "release_date": "2026-12-21",
   "changes": [
     "Five-county service coverage and Irvine, Anaheim and Pasadena landing pages in five languages",
@@ -77,9 +77,10 @@
     "Unify route starting fares and two-way booking information in five languages, expand local travel guidance, add Sienna reference images and use navy route inquiry and LINE buttons.",
     "Expand Los Angeles, San Bernardino and Orange County route guides in five languages with trip summaries, driving estimates, pickup advice and matching FAQ structured data.",
     "Add Santa Barbara to LAX private transfers from $279, pickup and flight planning, route links and FAQs in five languages.",
-    "Highlight car seat options and pricing in family transfer guides across five languages with matching article and breadcrumb metadata."
+    "Highlight car seat options and pricing in family transfer guides across five languages with matching article and breadcrumb metadata.",
+    "Add a five-language LAX rental car center pickup guide with shuttle, meeting and waiting instructions."
   ],
-  "revision": 40,
+  "revision": 41,
   "integration_notes": [
     "Full portal iframe is a compatibility integration outside Moovs documented supported embed options.",
     "Flight fields and responsive presentation verified; login, payment and completed reservations not verified.",

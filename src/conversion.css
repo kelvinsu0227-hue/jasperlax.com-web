@@ -146,3 +146,13 @@
  .regional-guide section{padding:22px 0}
  .regional-summary{padding:16px;gap:5px}
 }
+
+#rental-car-center{grid-column:1/-1;min-width:0;scroll-margin-top:6rem}
+@media(min-width:701px){#rental-car-center{grid-row:2}}
+#rental-car-center table{border-collapse:collapse;width:100%;line-height:1.5}
+#rental-car-center th,#rental-car-center td{padding:.7rem 0;text-align:start;vertical-align:top;border-bottom:1px solid #d7dfea;overflow-wrap:anywhere}
+#rental-car-center th{width:21%;padding-right:1rem}
+#rental-car-center td a{color:#004dc4;text-decoration:underline}
+.rental-action{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem;margin:1rem 0}
+#rental-car-center .fine-print{font-size:.875rem}
+@media(max-width:700px){#rental-car-center tr{display:grid}#rental-car-center th{width:auto;border:0;padding-bottom:0}#rental-car-center td{padding-top:.25rem}}
